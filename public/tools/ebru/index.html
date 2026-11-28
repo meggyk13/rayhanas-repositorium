@@ -546,7 +546,7 @@ body.cb .pgrid .nonec{align-self:start}
     <p>Ebru (the name is usually traced to Persian) was part of the Ottoman book arts by the 1500s: marbled sheets for album pages, borders and bindings, and sometimes as the ground under calligraphy. <b>Battal</b>, plain "stone" ebru made by sprinkling color after color, is the base every other pattern is built on. Combed forms like <b>gelgit</b> (back and forth) and <b>tarak</b> (comb) are drawn through a battal ground.</p>
     <p>The physics is the mathematical marbling of Lu, Jaffer and colleagues: every drop, tine and swirl is an exact, area-preserving deformation, so colors never blend. They only stretch, as they do on sized water.<sup>1</sup></p>
     <p><b>Top bar.</b> Undo and Redo step back and forward (Ctrl+Z and Ctrl+Shift+Z on a computer). Clear empties the tray to fresh water; you can undo it. Lift print makes a print.</p>
-    <p><b>Ink.</b> Pick a pigment and tap the tray. Sprinkle the tray covers the whole tray in drops of that color; sprinkle three or four, largest size first, for your own battal. The palette button beside Size switches between Period (historical pigments), Modern (bright colors), Primary (bold red, yellow, blue and friends), Colorblind (colors that stay easy to tell apart, each named in the color sheet) and Your colors. + mixes your own: each one goes first in Your colors, which keeps your last 12. To remove some, tap the pencil after + and tap each color with an &times;, then the check; or clear them all from the palette list. Opacity sets how solid new ink is; lower lets the water, and the paper of a print, show through.</p>
+    <p><b>Ink.</b> Pick a pigment and tap the tray. Sprinkle the tray covers the whole tray in drops of that color; sprinkle three or four, largest size first, for your own battal. The palette button beside Size switches between Period (historical pigments), Modern (bright colors), Primary (bold red, yellow, blue and friends), Neon (glowing colors, printed on black paper), Pastel (soft colors), Colorblind (colors that stay easy to tell apart, each named in the color sheet) and Your colors. + mixes your own: each one goes first in Your colors, which keeps your last 12. To remove some, tap the pencil after + and tap each color with an &times;, then the check; or clear them all from the palette list. Opacity sets how solid new ink is; lower lets the water, and the paper of a print, show through.</p>
     <p><b>Settings</b> (the gear). Sound: off, on, or on with gentle water sounds. Water sets how thin or thick the size is: thin water spreads drops wider and lets tools pull further. Tray color changes the water behind the ink: sea glass, pale, plain white, white with grey grid lines to help place your drops (the grid never shows on a print), or black. Calm water stills the moving light and ripples, and Tips on the tray hides the hints. Your name is filled in when you share, Paper sets the paper new prints start on, and Clear all removes the prints kept on this device. Auto mode has its own pace and timing.</p>
     <p><b>Tools.</b> Drop: tap, or hold to spread. Stylus: drag one needle. Rake: drag a row of tines, each drawing its own line; set how many beside Size. Swirl: hold to turn the water, clockwise or counter-clockwise (pick beside the ink). Mist: drag to spray fine drops. Rings: tap for concentric drops in your ink and a second color (pick it with the &ldquo;with&rdquo; button, or leave it on Auto), and set how many rings a tap lays (up to 24) beside Size; pull a stylus through the middle for a tulip. Drop, Mist and Rings lay ink and show its color; Stylus, Rake and Swirl only move the water. Size sets the scale of all of them.</p>
     <p><b>Combs.</b> Pick a direction, set the tine spacing and strength, then tap a comb to draw it through the whole tray.</p>
@@ -569,12 +569,17 @@ const PALS={
  primary:[["Red","#e3120b"],["Light red","#ff7a70"],["Dark red","#9c0a06"],["Yellow","#ffd500"],["Light yellow","#fff07a"],["Dark yellow","#c99a00"],
   ["Blue","#1340c8"],["Light blue","#5c8cff"],["Dark blue","#0a2275"],["Green","#00a03c"],["Light green","#5fd67e"],["Dark green","#006024"],
   ["Orange","#ff7300"],["Light orange","#ffaa5c"],["Dark orange","#b84a00"],["Purple","#6b1fb1"],["Light purple","#a978e6"],["Dark purple","#3f0f6e"],["Black","#111111"],["White","#ffffff"]],
+ neon:[["Neon pink","#ff2bd6"],["Hot magenta","#ff00a8"],["Electric purple","#b026ff"],["Ultraviolet","#7a2cff"],["Electric blue","#2979ff"],["Cyan","#00f0ff"],["Aqua","#00ffc6"],["Neon green","#39ff14"],["Laser lime","#ccff00"],["Laser lemon","#fff700"],["Neon orange","#ff6a00"],["Neon red","#ff1744"],["Midnight","#0d0d12"],["White","#ffffff"]],
+ pastel:[["Blush","#f7b6c8"],["Peach","#ffc8a2"],["Butter","#fbe79b"],["Mint","#b5e8c9"],["Seafoam","#9fdcd6"],["Powder blue","#a9d4f5"],["Periwinkle","#b9b8f2"],["Lavender","#d4b8ec"],["Lilac","#e6c3e0"],["Dove grey","#c9c6cf"],["Cocoa","#8a6f68"],["White","#ffffff"]],
  modern:[["Cobalt","#1f5fff"],["Sky","#4fc3ff"],["Turquoise","#00b5b8"],["Teal","#0b7a75"],["Lime","#8fd13b"],["Lemon","#ffd60a"],["Tangerine","#ff7a1a"],["Coral","#ff6b5e"],["Hot pink","#ff3d8b"],["Magenta","#d01b8f"],["Violet","#7b3fe4"],["Ink black","#141414"],["White","#ffffff"]]
 };
-const LIGHT={period:"#f4ecda",modern:"#ffffff",primary:"#ffffff",distinct:"#ffffff"},DARK={period:'#2a2521',modern:'#141414',primary:'#111111',distinct:'#000000'},PAPER={period:'#efe5cf',modern:'#fbfaf5',primary:'#fbfaf5',distinct:'#fbfaf5'};
+const LIGHT={period:"#f4ecda",modern:"#ffffff",primary:"#ffffff",distinct:"#ffffff",neon:"#ffffff",pastel:"#ffffff"},DARK={period:'#2a2521',modern:'#141414',primary:'#111111',distinct:'#000000',neon:'#0d0d12',pastel:'#8a6f68'},
+ PAPER={period:'#efe5cf',modern:'#fbfaf5',primary:'#fbfaf5',distinct:'#fbfaf5',neon:'#1c1b1d',pastel:'#fbfaf5'};
 const SETS={period:[["#c8923a","#2c4d8e","#b4475a","#f4ecda"],["#1f2b52","#3a8c7b","#e1bf4c","#f4ecda"],["#a6492e","#e1bf4c","#2a2521","#f4ecda"],["#6f7d55","#8a1f33","#e0a22e","#f4ecda"],["#3f6fae","#cf4630","#e1bf4c","#f4ecda"],["#8a1f33","#1f2b52","#c8923a","#f4ecda"],["#3f9a6b","#c45a74","#e0a22e","#f4ecda"]],
  distinct:[["#0072b2","#e69f00","#cc79a7","#ffffff"],["#000000","#56b4e9","#f0e442","#ffffff"],["#d55e00","#009e73","#f0e442","#ffffff"],["#0072b2","#d55e00","#56b4e9","#ffffff"],["#009e73","#cc79a7","#e69f00","#ffffff"]],
  primary:[["#1340c8","#e3120b","#ffd500","#ffffff"],["#e3120b","#ffd500","#111111","#ffffff"],["#00a03c","#ff7300","#1340c8","#ffffff"],["#6b1fb1","#ffd500","#e3120b","#ffffff"],["#111111","#1340c8","#ff7300","#ffffff"],["#0a2275","#ffaa5c","#5c8cff","#ffffff"],["#9c0a06","#fff07a","#006024","#ffffff"]],
+ neon:[["#ff2bd6","#00f0ff","#ccff00","#0d0d12"],["#b026ff","#39ff14","#ff6a00","#0d0d12"],["#2979ff","#ff00a8","#fff700","#0d0d12"],["#00ffc6","#ff1744","#7a2cff","#0d0d12"],["#ff6a00","#00f0ff","#ff2bd6","#ffffff"]],
+ pastel:[["#a9d4f5","#f7b6c8","#fbe79b","#ffffff"],["#b5e8c9","#d4b8ec","#ffc8a2","#ffffff"],["#9fdcd6","#f7b6c8","#8a6f68","#ffffff"],["#b9b8f2","#fbe79b","#e6c3e0","#ffffff"],["#ffc8a2","#9fdcd6","#d4b8ec","#ffffff"]],
  modern:[["#1f5fff","#ff3d8b","#ffd60a","#ffffff"],["#00b5b8","#7b3fe4","#ff7a1a","#ffffff"],["#d01b8f","#8fd13b","#4fc3ff","#ffffff"],["#141414","#ff6b5e","#00b5b8","#ffffff"],["#0b7a75","#ffd60a","#ff3d8b","#ffffff"]]};
 // settings (the gear): water consistency and tray color; kept on this device
 const VISC={thin:1.45,medium:1,thick:.65};
@@ -590,7 +595,7 @@ try{const s=JSON.parse(localStorage.getItem('ebru-settings')||'{}');if(VISC[s.vi
  if(/^#[0-9a-f]{6}$/i.test(s.paper||''))cfg.paper=s.paper;if(PACE[s.pace])cfg.pace=s.pace;if(HOLD[s.hold])cfg.hold=s.hold;if(WATERS[s.water])cfg.water=s.water;}catch(_){}
 const saveCfg=()=>{try{localStorage.setItem('ebru-settings',JSON.stringify(cfg));}catch(_){}};
 let visc=VISC[cfg.visc];
-let mode='period';try{const m=localStorage.getItem('ebru-mode');if(m=='modern'||m=='primary'||m=='distinct')mode=m;}catch(e){}
+let mode='period';try{const m=localStorage.getItem('ebru-mode');if(Object.hasOwn(PALS,m||""))mode=m;}catch(e){}
 let PIG=PALS[mode];
 let color=PIG[0][1],tool="drop",size=1,opac=1; // opac: how solid new ink is (1 = fully opaque)
 let inks=[];
@@ -673,6 +678,8 @@ const yoursInk=()=>customs.map(c=>['Your color',c]);
 const viewInk=()=>view=='yours'?yoursInk():PALS[mode];
 const allInk=()=>[...PALS[mode],...yoursInk()]; // the color sheet (Tools ink, ring color, recipe layers) offers both
 const PALINFO={period:['Period','Historical pigments'],modern:['Modern','Bright modern colors'],primary:['Primary','Bold primary colors: true red, yellow and blue, with green, orange and purple, each also light and dark'],
+ neon:['Neon','Glowing electric colors. Prints lift onto black paper, unless you choose another'],
+ pastel:['Pastel','Soft, chalky colors, with cocoa for a darker vein'],
  distinct:['Colorblind','Colors that stay easy to tell apart with most kinds of color blindness, each named in the color sheet'],
  yours:['Your colors','The last '+KEEP_YOURS+' colors you mixed with +, newest first']};
 const dotsOf=(L,n)=>L.length?L.slice(0,n).map(p=>'<i style="background:'+p[1]+'"></i>').join(''):'<i class="mt"></i>';
@@ -697,7 +704,7 @@ function swatches(){PIG=PALS[mode];const first=viewInk()[0];
  document.body.classList.toggle('cb',mode=='distinct');
  document.querySelector('.sheetP').style.background=cfg.paper||PAPER[mode];}
 swatches();
-function drawPalList(){$('palList').innerHTML=['period','modern','primary','distinct','yours'].map(k=>{const L=k=='yours'?yoursInk():PALS[k];
+function drawPalList(){$('palList').innerHTML=['period','modern','primary','neon','pastel','distinct','yours'].map(k=>{const L=k=='yours'?yoursInk():PALS[k];
   return '<button class="palrow" data-v="'+k+'" aria-pressed="'+(k==view)+'"><b>'+PALINFO[k][0]+'</b><span class="palz">'+dotsOf(L,8)+'</span><small>'+(k=='yours'&&!L.length?'Empty for now. Mix a color with + and it&rsquo;s kept here.':PALINFO[k][1])+'</small></button>';}).join('')+
  (customs.length?'<button class="palclr" id="palClr">Clear your colors</button>':'');}
 $('palB').onclick=()=>{pickFor='pal';$('pickT').textContent='Palette';$('pgrid').hidden=true;$('palList').hidden=false;drawPalList();$('picker').classList.add('on');};
@@ -1603,7 +1610,7 @@ $('waterSeg').innerHTML=Object.entries(WATERS).map(([k,v])=>`<button data-v="${k
 function drawSet(){$('sndSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==sound));
  $('calmT').setAttribute('aria-checked',cfg.calm);$('wallsT').setAttribute('aria-checked',cfg.walls);$('tipsT').setAttribute('aria-checked',cfg.tips);
  try{$('setName').value=localStorage.getItem('ebru-name')||'';}catch(_){}
- $('setPaper').innerHTML=`<button class="auto" data-v="" aria-pressed="${!cfg.paper}" title="Ivory for Period colors, white for the others">Match colors</button>`+PAPERS.map(p=>`<button class="pdot" style="background:${p[1]}" data-v="${p[1]}" aria-label="${p[0]} paper" title="${p[0]}" aria-pressed="${p[1]==cfg.paper}"></button>`).join('');
+ $('setPaper').innerHTML=`<button class="auto" data-v="" aria-pressed="${!cfg.paper}" title="Ivory for Period colors, black for Neon, white for the others">Match colors</button>`+PAPERS.map(p=>`<button class="pdot" style="background:${p[1]}" data-v="${p[1]}" aria-label="${p[0]} paper" title="${p[0]}" aria-pressed="${p[1]==cfg.paper}"></button>`).join('');
  for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==cfg[key]));
  const mine=prints.filter(p=>!p.auto).length;$('clearMine').disabled=!prints.length;
  $('mineNote').textContent=(mine?`${mine} print${mine==1?'':'s'} kept on this device.`:'None kept on this device yet.')+' Prints you added to the gallery stay there.';
