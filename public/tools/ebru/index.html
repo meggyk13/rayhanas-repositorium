@@ -64,6 +64,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",system-
 .stage{flex:1;position:relative;margin:0 10px;background:linear-gradient(160deg,var(--wood2),var(--wood));border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.4)}
 .tray{position:absolute;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 4px 14px rgba(0,0,0,.3)}
 .tray canvas{width:100%;height:100%;display:block;touch-action:none}
+/* no double-tap zoom anywhere (a quick second tap on an iPhone zoomed into the tray); pinching outside the tray still zooms */
+html,body{touch-action:manipulation}
 .hint{position:absolute;inset:auto 0 16px;text-align:center;color:#f6f1e4;text-shadow:0 1px 6px rgba(40,35,25,.6);font:italic 17px Amiri,serif;pointer-events:none;transition:opacity .5s;padding:0 12px}
 .hint.flash span{display:inline-block;padding:5px 14px;border-radius:16px;background:rgba(33,24,19,.78);text-shadow:none}
 .dock{padding:8px 10px 6px}
@@ -342,6 +344,11 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .gear2{display:none;padding:0 8px}.gear2 svg{width:21px;height:21px}
 @media(max-width:420px){.top .gear{display:none}.gear2{display:inline-flex}}
 .setcard{width:min(100%,460px);padding-bottom:16px}
+/* the title row stays at the top as the settings scroll, with a close button */
+.sethead{position:sticky;top:-18px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-18px -18px 6px;padding:14px 12px 8px 18px;background:var(--wood);border-bottom:1px solid var(--line)}
+.sethead h2{margin:0}
+.sclose{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(0,0,0,.2);color:var(--ink);cursor:pointer}
+.sclose svg{width:20px;height:20px}.sclose:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .srow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .srow.col{flex-direction:column;align-items:stretch;gap:10px}
 .srow b{display:block;color:var(--ink);font:700 17px "Alegreya Sans",sans-serif}
@@ -531,7 +538,7 @@ body.cb .pgrid .nonec{align-self:start}
 
 <div class="modal" id="setM" role="dialog" aria-modal="true" aria-labelledby="setT">
   <div class="card setcard">
-    <h2 id="setT">Settings</h2>
+    <div class="sethead"><h2 id="setT">Settings</h2><button class="sclose" data-close aria-label="Close settings" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <h3 class="sh">Sound</h3>
     <div class="srow col" style="border-top:0"><div><span class="sd">Gentle drips as ink lands, the swish of combs and the rustle of paper. With water, a soft lapping plays underneath.</span></div><div class="seg" id="sndSeg" role="group" aria-label="Sound"><button data-v="0">Off</button><button data-v="1">On</button><button data-v="2">On + water</button></div></div>
     <h3 class="sh">Tray</h3>
