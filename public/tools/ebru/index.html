@@ -545,6 +545,7 @@ body.cb .pgrid .nonec{align-self:start}
     <div class="srow col"><div><b>Paper</b><span class="sd">The paper every new print starts on. You can still change it on each print.</span></div><div class="pdots" id="setPaper" role="group" aria-label="Default paper"></div></div>
     <div class="srow"><div><b>Your prints</b><span class="sd" id="mineNote">Kept on this device. Prints you added to the gallery stay there.</span></div><button class="btn warn" id="clearMine">Clear all</button></div>
     <h3 class="sh">Auto mode</h3>
+    <div class="srow col"><div><b>Colors</b><span class="sd">Stay with the palette you&rsquo;re using, or wander through all of them, each on its own paper.</span></div><div class="seg" id="autoPalSeg" role="group" aria-label="Auto mode colors"><button data-v="mine">This palette</button><button data-v="all">All palettes</button></div></div>
     <div class="srow col"><div><b>Pace</b><span class="sd">How quickly the tray marbles itself.</span></div><div class="seg" id="paceSeg" role="group" aria-label="Auto mode pace"><button data-v="slow">Slow</button><button data-v="medium">Medium</button><button data-v="fast">Fast</button></div></div>
     <div class="srow col"><div><b>Each print shows for</b><span class="sd">How long a finished print stays on the tray before it starts again.</span></div><div class="seg" id="holdSeg" role="group" aria-label="How long each print shows"><button data-v="short">4 seconds</button><button data-v="medium">8 seconds</button><button data-v="long">15 seconds</button></div></div>
     <p style="text-align:center;margin:0"><button class="btn" data-close>Done</button></p>
@@ -573,7 +574,7 @@ body.cb .pgrid .nonec{align-self:start}
     <p><b>Tools.</b> Drop: tap, or hold to spread. Stylus: drag one needle. Rake: drag a row of tines, each drawing its own line; set how many beside Size. Swirl: hold to turn the water, clockwise or counter-clockwise (pick beside the ink). Mist: drag to spray fine drops. Rings: tap for concentric drops in your ink and a second color (pick it with the &ldquo;with&rdquo; button, or leave it on Auto), and set how many rings a tap lays (up to 24) beside Size; pull a stylus through the middle for a tulip. Drop, Mist and Rings lay ink and show its color; Stylus, Rake and Swirl only move the water. Size sets the scale of all of them.</p>
     <p><b>Combs.</b> Pick a direction, set the tine spacing and strength, then tap a comb to draw it through the whole tray.</p>
     <p><b>Recipes.</b> Choose a pattern, set the four layer colors (layer 1 is the largest drops; tap a color to change it, or Shuffle for another set), and tap Make it. It starts on a fresh tray.</p>
-    <p><b>Auto mode.</b> Switch it on, confirm that the water can be cleared, and the tray marbles itself: it sprinkles, combs, lifts a print into Gallery &rsaquo; Yours for this visit, and starts again. Tap the tray or the switch to stop. Settings sets its pace and how long each print shows.</p>
+    <p><b>Auto mode.</b> Switch it on, confirm that the water can be cleared, and the tray marbles itself: it sprinkles a battal, then makes one of the recipes, improvises with the combs, or works the water by hand with swirls, rings, tulips, needle and rake lines and mist; it lifts a print into Gallery &rsaquo; Yours for this visit, and starts again. Tap the tray or the switch to stop. Settings sets its colors (this palette, or all of them), its pace, and how long each print shows.</p>
     <p><b>Printing.</b> Lift print lays a sheet on the water and shows the print. Under Shape, layout &amp; paper, choose a shape, a layout (full, album page with a ruled gold or silver center panel, mounted, a deckle-edged sheet, or framed) and a paper color, then Share: Save to Photos or Download keep the picture, and once a print is in the gallery, Share can also send its link by Messages, WhatsApp, Facebook, Pinterest or email (More apps opens your phone&rsquo;s full list). You can also press and hold the print to save it. Start over clears the tray; Keep editing goes back to it. Gallery &rsaquo; Yours keeps your newest 24 prints on this device, even after you close the page; open one to remove it.</p>
     <p><b>Gallery.</b> Add to gallery shares a print with everyone. You can give it a title and your name; both are optional. Prints are kept for as long as there&rsquo;s room, each with the date and time it was made. Gallery &rsaquo; Everyone&rsquo;s shows the latest 24; the gallery page has them all. There anyone can heart the prints they like, sort them newest, oldest or most hearted, and show only prints in one or two color families (blues, or reds with blues, say). Open anyone&rsquo;s print to cut it to another shape or layout and download it; the design and paper stay as its maker made them.</p>
     <p class="fn">1. Shufang Lu, Aubrey Jaffer, Xiaogang Jin, Hanli Zhao, and Xiaoyang Mao, &ldquo;Mathematical Marbling,&rdquo; <i>IEEE Computer Graphics and Applications</i> 32, no. 6 (2012): 26&ndash;35, <a href="https://doi.org/10.1109/MCG.2011.51">https://doi.org/10.1109/MCG.2011.51</a>.</p>
@@ -612,9 +613,9 @@ const WATERS={
  grid:{n:'Grid',g:['#fcfcfa','#fcfcfa','#fcfcfa'],blot:0,shim:0,rip:'120,120,120',wall:'rgba(0,0,0,.07)',grid:1},
  black:{n:'Black',g:['#1d1d20','#151517','#0d0d0f'],blot:0,shim:.3,rip:'255,255,248',wall:'rgba(0,0,0,.45)'}};
 const PACE={slow:{gap:1.7,every:8},medium:{gap:1,every:5},fast:{gap:.5,every:3}},HOLD={short:4000,medium:8000,long:15000};
-const cfg={visc:'medium',water:'sea',sound:0,calm:false,tips:true,paper:null,pace:'medium',hold:'medium',walls:false};
+const cfg={visc:'medium',water:'sea',sound:0,calm:false,tips:true,paper:null,pace:'medium',hold:'medium',walls:false,autoPal:'mine'};
 try{const s=JSON.parse(localStorage.getItem('ebru-settings')||'{}');if(VISC[s.visc])cfg.visc=s.visc;if([0,1,2].includes(s.sound))cfg.sound=s.sound;if(s.calm===true)cfg.calm=true;if(s.walls===true)cfg.walls=true;if(s.tips===false)cfg.tips=false;
- if(/^#[0-9a-f]{6}$/i.test(s.paper||''))cfg.paper=s.paper;if(PACE[s.pace])cfg.pace=s.pace;if(HOLD[s.hold])cfg.hold=s.hold;if(WATERS[s.water])cfg.water=s.water;}catch(_){}
+ if(/^#[0-9a-f]{6}$/i.test(s.paper||''))cfg.paper=s.paper;if(PACE[s.pace])cfg.pace=s.pace;if(HOLD[s.hold])cfg.hold=s.hold;if(s.autoPal=='all')cfg.autoPal='all';if(WATERS[s.water])cfg.water=s.water;}catch(_){}
 const saveCfg=()=>{try{localStorage.setItem('ebru-settings',JSON.stringify(cfg));}catch(_){}};
 let visc=VISC[cfg.visc];
 let mode='period';try{const m=localStorage.getItem('ebru-mode');if(Object.hasOwn(PALS,m||""))mode=m;}catch(e){}
@@ -1296,7 +1297,7 @@ function renderPrints(){const el=$('prints');
  el.innerHTML=prints.length?prints.map((p,i)=>`<button class="pthumb" data-i="${i}" aria-label="Your print from ${stamp(p.t)}"><img src="${p.thumb}" alt=""></button>`).join(''):'<div class="pempty">No prints yet. Lift one and it&rsquo;ll be kept here.</div>';}
 renderPrints();loadMine();
 $('prints').addEventListener('click',e=>{const b=e.target.closest('.pthumb');if(!b)return;const p=prints[+b.dataset.i];histI=+b.dataset.i;histId=p.id;
- printT.forEach(clearTimeout);restorePo();subject=p.inks;fmtOpen();drawOpts();showPrint();pressEl.className='press done';
+ printT.forEach(clearTimeout);restorePo();subject=p.inks;if(p.paper){poSaved={...po};po.paper=p.paper;}fmtOpen();drawOpts();showPrint();pressEl.className='press done';
  cap.textContent=ONSITE?stamp(p.t):`${stamp(p.t)} · press and hold to save`;$('clearAfter').hidden=true;$('keep').hidden=true;$('restore').hidden=false;$('delMine').hidden=false;$('liftM').classList.add('on');});
 $('delMine').onclick=()=>{histI=prints.findIndex(x=>x.id==histId);const p=prints[histI];if(!p||!confirm('Remove this print from Yours? This can’t be undone.'))return;
  prints.splice(histI,1);if(!p.auto)mineDo(st=>st.delete(p.id));renderPrints();$('liftM').classList.remove('on');};
@@ -1654,18 +1655,77 @@ function setSound(v){sound=v;try{if(sound){ac();if(sound==1)drip(20);}ambience(s
 // drift: the tray marbles itself, lifts a print into Prints, and starts again
 let drifting=false,driftT=0,driftPlan=[];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-function planCycle(){const set=SETS[mode][Math.floor(Math.random()*SETS[mode].length)].slice();
- const pal=PALS[mode];if(Math.random()<.5)set[Math.floor(Math.random()*3)]=rnd(pal)[1];
- const plan=battal(set,PACE[cfg.pace].every),moves=['gel','comb','fine','wave','chev'],n=1+Math.floor(Math.random()*3);
- for(let i=0;i<n;i++){const k=rnd(moves),d=rnd(Object.keys(DIRS)),o={sp:.7+Math.random()*.8,st:.7+Math.random()*.6};plan.push(lazy(()=>PAT[k](d,o)));}
- if(Math.random()<.25){const d=rnd(Object.keys(DIRS)),o={sp:.8+Math.random()*.6,st:.6+Math.random()*.5};plan.push(lazy(()=>PAT.spiral(d,o)));}
+// Each cycle sprinkles a battal, then does one of three things:
+//  a recipe (4 in 10): Gelgit, Tarak, Şal, Chevron or Spiral as the Recipes tab makes them, sometimes mirrored;
+//  improvising (a third): a comb sequence that suits itself, or random combs that never run straight back over the last;
+//  by hand (the rest): swirls, bullseye rings, tulips, needle and rake lines, mist, sometimes over a comb.
+// Recipes and improvising get a touch by hand now and then too. Its colors come from the palette in use, or with
+// Settings > Colors: All palettes, from any palette, and its print lifts onto that palette's paper.
+let dm=mode; // the palette this cycle uses
+const AUTO_RECIPES=[[['gel','down']],[['gel','down'],['fine','right']],[['comb','down'],['wave','right'],['wave','down']],[['gel','right'],['chev','down']],[['comb','down'],['spiral','down']]];
+const AUTO_RUNS=[[['gel','down'],['fine','right']],[['comb','down'],['wave','right']],[['gel','right'],['chev','down']],[['comb','right'],['comb','down']],
+ [['wave','down'],['fine','right']],[['fine','down'],['wave','right'],['gel','down']],[['chev','right'],['fine','down']],[['gel','down'],['gel','right']]];
+const OPP={down:'up',up:'down',left:'right',right:'left'},AUTO_COMBS=['gel','comb','fine','wave','chev'];
+const mirror=()=>{const fv=Math.random()<.5,fh=Math.random()<.5;return d=>(d=='down'||d=='up')?(fv?OPP[d]:d):(fh?OPP[d]:d);};
+const combOp=(k,d,o)=>lazy(()=>PAT[k](d,{...o,v:visc}));
+function improv(max){const out=[];
+ if(Math.random()<.5){const f=mirror();for(const [k,d] of rnd(AUTO_RUNS).slice(0,max))out.push([k,f(d)]);}
+ else{const n=1+Math.floor(Math.random()*max);let pk=null,pd=null;
+  for(let i=0;i<n;i++){let k,d,g=0;do{k=rnd(AUTO_COMBS);d=rnd(Object.keys(DIRS));}while(k==pk&&(d==pd||d==OPP[pd])&&g++<20);out.push([k,d]);pk=k;pd=d;}}
+ const ops=out.map(([k,d])=>combOp(k,d,{sp:.75+Math.random()*.6,st:.75+Math.random()*.5}));
+ if(Math.random()<.2)ops.push(combOp('spiral',rnd(Object.keys(DIRS)),{sp:.8+Math.random()*.6,st:.6+Math.random()*.5}));
+ return ops;}
+// Auto's own hand: the hand tools' moves, with their own colors and sizes, so yours are left as they were
+const spot=(m=150)=>[m+Math.random()*(W-2*m),m+Math.random()*(H-2*m)];
+function aSwirl(x,y,R,frames,dir){let f=0;return{step(){if(f==0)swish(frames/60);
+ const om=dir*.072*visc*Math.min(1,(f+1)/12,(frames-f)/12+.1);rotate(x,y,d=>om*Math.exp(-d*d/(R*R)),R*3.2);f++;if(f%4==0)refine();return f>=frames;}};}
+function aRings(x,y,r,N,c1,c2){let n=0,fr=0;const gap=N>8?4:5;return{step(){if(fr++%gap)return false;
+ drop(x,y,r);inks.push({c:n%2?c2:c1,a:1,p:circle(x,y,r)});ripple(x,y,r);lastDrip=0;drip(r+n*4,.8);n++;if(n%6==0)refine();return n>=N;}};}
+function aDraw(pts,tines){let i=1,x=pts[0][0],y=pts[0][1],nx=null,ny=null;return{step(){boxes();let n=0;
+ while(i<pts.length&&n<(tines?2:3)){const [tx,ty]=pts[i++];const dx=tx-x,dy=ty-y,L=Math.hypot(dx,dy);if(L<.5)continue;const m=Math.max(1,Math.ceil(L/5)),ux=dx/m,uy=dy/m;
+  if(tines){let ex=-dy/L,ey=dx/L;if(nx==null){nx=ex;ny=ey;}else{if(ex*nx+ey*ny<0){ex=-ex;ey=-ey;}const k=Math.min(1,L/60);nx+=(ex-nx)*k;ny+=(ey-ny)*k;const h=Math.hypot(nx,ny)||1;nx/=h;ny/=h;}}
+  for(let s=0;s<m;s++){const bx=x+ux,by=y+uy;
+   if(tines){const tp=[],h=(tines-1)/2;for(let t=0;t<tines;t++)tp.push([bx+nx*30*(t-h),by+ny*30*(t-h)]);pullMany(tp,ux,uy,6*visc,15,true);}
+   else pullMany([[bx,by]],ux,uy,10*visc,260*visc);
+   x=bx;y=by;}n++;}
+ refine();for(const k of inks)k.cb=null;return i>=pts.length;}};}
+function aMist(pts,c){let i=0;return{step(){if(i>=pts.length)return true;const [x,y]=pts[i];i+=2;
+ for(let j=0;j<3;j++){const a=Math.random()*6.283,d=Math.random()*45*Math.sqrt(visc);addDrop(x+Math.cos(a)*d,y+Math.sin(a)*d,2.5+Math.random()*6,c,1);}
+ if(i%12<2)refine();return i>=pts.length;}};}
+// paths for the needle and rake, a point every 8 units
+function pathOf(f,n){const p=[];for(let i=0;i<=n;i++)p.push(f(i/n));return p;}
+function waveLine(){const across=Math.random()<.5,L=across?W:H,o=(across?H:W)*(.25+Math.random()*.5),A=40+Math.random()*90,P=180+Math.random()*260,ph=Math.random()*6.3,n=Math.ceil((L+80)/8);
+ return pathOf(t=>{const u=-40+t*(L+80),v=o+A*Math.sin(u/P*6.283+ph);return across?[u,v]:[v,u];},n);}
+function loops(){const y0=H*(.25+Math.random()*.5),r=35+Math.random()*30,turns=5+Math.floor(Math.random()*4),n=turns*48;
+ return pathOf(t=>{const a=t*turns*6.283;return [-30+t*(W+60)+r*Math.cos(a),y0+r*Math.sin(a)];},n);}
+function spiralPath(){const [x,y]=spot(260),R=160+Math.random()*120,turns=3+Math.random()*2,n=Math.ceil(turns*70),dir=Math.random()<.5?1:-1;
+ return pathOf(t=>{const a=dir*t*turns*6.283,r=8+t*R;return [x+r*Math.cos(a),y+r*Math.sin(a)];},n);}
+function byHand(set){const c=()=>rnd(set.slice(0,3)),other=a=>{const L=LIGHT[dm];return a==L?DARK[dm]:L;},k=Math.random(),out=[];
+ if(k<.2){const n=1+(Math.random()<.4);for(let i=0;i<n;i++){const [x,y]=spot(200);out.push(lazy(()=>aSwirl(x,y,80+Math.random()*90,70+Math.floor(Math.random()*80),Math.random()<.5?1:-1)));}}
+ else if(k<.38){const n=1+Math.floor(Math.random()*4),N=5+Math.floor(Math.random()*7);for(let i=0;i<n;i++){const [x,y]=spot(),a=c(),b=Math.random()<.6?other(a):rnd(set);out.push(lazy(()=>aRings(x,y,13+Math.random()*6,N,a,b)));}}
+ else if(k<.58){ // tulips: a few rings, then the needle drawn up through them from below
+  const n=2+Math.floor(Math.random()*3),y=H*(.3+Math.random()*.4),gap=W/(n+1);
+  for(let i=0;i<n;i++){const x=gap*(i+1)+(Math.random()-.5)*40,a=c(),b=other(a);
+   out.push(lazy(()=>aRings(x,y,21,5,a,b)),lazy(()=>aDraw(pathOf(t=>[x,y+220-t*265],33),0)));}}
+ else if(k<.76){const p=rnd([waveLine,loops,spiralPath])();out.push(lazy(()=>aDraw(p,0)));}
+ else if(k<.9){const p=waveLine(),tn=5+Math.floor(Math.random()*5);out.push(lazy(()=>aDraw(p,tn)));}
+ else{const pal=PALS[dm],p=Math.random()<.5?waveLine():pathOf(t=>{const [x,y]=spot();return [x,y];},6);out.push(lazy(()=>aMist(p,rnd(pal)[1])));}
+ return out;}
+function planCycle(){dm=cfg.autoPal=='all'?rnd(Object.keys(PALS)):mode;
+ const set=SETS[dm][Math.floor(Math.random()*SETS[dm].length)].slice();
+ const pal=PALS[dm];if(Math.random()<.5)set[Math.floor(Math.random()*3)]=rnd(pal)[1];
+ const plan=battal(set,PACE[cfg.pace].every),r=Math.random();
+ if(r<.4){const f=mirror();for(const [k,d] of rnd(AUTO_RECIPES))plan.push(combOp(k,f(d),{sp:1,st:1}));if(Math.random()<.3)plan.push(...byHand(set));}
+ else if(r<.73){plan.push(...improv(3));if(Math.random()<.3)plan.push(...byHand(set));}
+ else{if(Math.random()<.5)plan.push(...improv(1));plan.push(...byHand(set));if(Math.random()<.35)plan.push(...byHand(set));}
  plan.push('rest','lift');return plan;}
 let dT=[],dSaved=null;
 function driftLift(){ // lay paper, show the print a while, then fresh water
- const tc=document.createElement('canvas');tc.width=180;tc.height=252;paper(tc.getContext('2d'),180,252);
- const big=document.createElement('canvas');big.width=1000;big.height=1400;paper(big.getContext('2d'),1000,1400);
- dSaved=clone();addPrint({id:newId(),t:Date.now(),thumb:tc.toDataURL('image/jpeg',.8),inks:dSaved,auto:true});
- const v=$('veil');v.style.background=cfg.paper||PAPER[mode];$('veilImg').src=big.toDataURL('image/jpeg',.9);
+ const pc=cfg.paper||PAPER[dm];
+ const tc=document.createElement('canvas');tc.width=180;tc.height=252;paper(tc.getContext('2d'),180,252,pc);
+ const big=document.createElement('canvas');big.width=1000;big.height=1400;paper(big.getContext('2d'),1000,1400,pc);
+ dSaved=clone();addPrint({id:newId(),t:Date.now(),thumb:tc.toDataURL('image/jpeg',.8),inks:dSaved,auto:true,paper:cfg.paper?null:pc});
+ const v=$('veil');v.style.background=pc;$('veilImg').src=big.toDataURL('image/jpeg',.9);
  rustle();v.classList.add('on');
  dT=[setTimeout(()=>{v.classList.add('show');inks=[];dirty=true;},1500),
      setTimeout(()=>{v.classList.remove('on','show');dSaved=null;},1500+HOLD[cfg.hold])];}
@@ -1692,7 +1752,7 @@ function drawSet(){$('sndSeg').querySelectorAll('button').forEach(b=>b.setAttrib
  $('calmT').setAttribute('aria-checked',cfg.calm);$('wallsT').setAttribute('aria-checked',cfg.walls);$('tipsT').setAttribute('aria-checked',cfg.tips);
  try{$('setName').value=localStorage.getItem('ebru-name')||'';}catch(_){}
  $('setPaper').innerHTML=`<button class="auto" data-v="" aria-pressed="${!cfg.paper}" title="Ivory for Period colors, black for Neon, white for the others">Match colors</button>`+PAPERS.map(p=>`<button class="pdot" style="background:${p[1]}" data-v="${p[1]}" aria-label="${p[0]} paper" title="${p[0]}" aria-pressed="${p[1]==cfg.paper}"></button>`).join('');
- for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==cfg[key]));
+ for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold'],['autoPalSeg','autoPal']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==cfg[key]));
  const mine=prints.filter(p=>!p.auto).length;$('clearMine').disabled=!prints.length;
  $('mineNote').textContent=(mine?`${mine} print${mine==1?'':'s'} kept on this device.`:'None kept on this device yet.')+' Prints you added to the gallery stay there.';
  $('viscSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==cfg.visc));
@@ -1708,7 +1768,7 @@ $('tipsT').onclick=()=>{cfg.tips=!cfg.tips;saveCfg();drawSet();clearTimeout(hint
 $('setName').addEventListener('input',e=>{try{localStorage.setItem('ebru-name',e.target.value.trim().slice(0,40));}catch(_){}});
 $('setPaper').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg.paper=b.dataset.v||null;saveCfg();drawSet();
  document.querySelector('.sheetP').style.background=cfg.paper||PAPER[mode];});
-for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold']])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg[key]=b.dataset.v;saveCfg();drawSet();});
+for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold'],['autoPalSeg','autoPal']])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg[key]=b.dataset.v;saveCfg();drawSet();});
 // clears Yours on this device (IndexedDB, plus this visit's Auto mode prints); the shared gallery is untouched
 $('clearMine').onclick=()=>{if(!prints.length||!confirm('Remove all your prints from this device? This can’t be undone. Prints you added to the gallery stay there.'))return;
  prints.length=0;mineDo(st=>st.clear());renderPrints();drawSet();};
