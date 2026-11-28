@@ -1756,13 +1756,15 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // Settings > Colors: All palettes, from any palette, and its print lifts onto that palette's paper.
 let dm=mode; // the palette this cycle uses
 // a flower: rings of two colors, then: a tulip has the needle pulled up through them from below, a carnation is notched
-// by short pulls in from all around, a rose is turned in a small swirl so its rings wind into petals. s scales it.
+// by short straight pulls in from all around, a rose by curved ones that sweep round as they go in, layering its petals. s scales it.
 function flowerOps(kind,x,y,s,c1,c2){
  if(kind=='carnation'){const N=6,r=19*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
   for(let i=0;i<10;i++){const a=i/10*6.283+.2;out.push(lazy(()=>aDraw(pathOf(t=>{const d=R*(1.3-t*.55);return [x+d*Math.cos(a),y+d*Math.sin(a)];},Math.ceil(R*.55/5)),0,3*s)));}
   return out;}
  if(kind=='rose'){const N=7,r=16*s,R=r*Math.sqrt(N);
-  return [lazy(()=>aRings(x,y,r,N,c1,c2)),lazy(()=>aSwirl(x+R*.3,y-R*.15,R*.8,90,1))];} // a swirl a little off its heart winds the rings into petals (centered, circles would only turn as circles)
+  const out=[lazy(()=>aRings(x,y,r,N,c1,c2))]; // five curved strokes from outside in, each sweeping round as it goes: layered petals
+  for(let i=0;i<5;i++){const a0=i/5*6.283;out.push(lazy(()=>aDraw(pathOf(t=>{const a=a0+t*1.8,d=R*(1.3-t*.95);return [x+d*Math.cos(a),y+d*Math.sin(a)];},40),0,3*s)));}
+  return out;}
  const N=5,r=22*s; // tulip
  return [lazy(()=>aRings(x,y,r,N,c1,c2)),lazy(()=>aDraw(pathOf(t=>[x,y+200*s-t*235*s],Math.ceil(235*s/6)),0))];}
 const AUTO_RECIPES=[[['gel','down']],[['gel','down'],['fine','right']],[['comb','down'],['wave','right'],['wave','down']],[['gel','right'],['chev','down']],[['comb','down'],['spiral','down']],[['nest','down']]];
