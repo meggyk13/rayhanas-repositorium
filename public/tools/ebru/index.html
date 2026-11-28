@@ -1109,7 +1109,7 @@ const RECIPE={
  "r-nest":s=>[...battal(s),P('nest','down')],
  "r-tulips":s=>{const c=s.filter(Boolean),L=LIGHT[mode],out=[...battal(s),P('gel','down')];
   for(const [row,y] of [[3,H*.3],[2,H*.58],[3,H*.84]].map(([n,y])=>[n,y]))for(let i=0;i<row;i++){const x=W/(row+1)*(i+1),a=c[(i+row)%Math.min(3,c.length)]||c[0];
-   out.push(...flowerOps('tulip',x,y,1.1,a,a==L?DARK[mode]:L));}
+   out.push(...flowerOps('tulip',x,y,1.4,a,a==L?DARK[mode]:L));}
   return out;}
 };
 let si=Math.floor(Math.random()*7);
@@ -1193,7 +1193,7 @@ function footprint(g,sx,sy,t){if(drifting||active||(!ghost.hover&&t>ghost.until)
  if(tool=='drop')ring(34*size*visc);
  else if(tool=='rings'){const r0=15*size;ring(r0);ring(r0*Math.sqrt(ringN));} // the first ring and the outer edge of the set
  else if(tool=='mist')ring(50*size*Math.sqrt(visc)+6*size);
- else if(tool=='flower')ring((flowerKind=='rose'?16*Math.sqrt(7):flowerKind=='carnation'?19*Math.sqrt(6):28*Math.sqrt(5))*size); // the flower's rings
+ else if(tool=='flower')ring(FLOWER_R*size); // the flower's rings
  else if(tool=='swirl'){const r=110*size*k,a=Math.max(7,r*.16);ring(110*size); // and an arrowhead on top showing which way it turns
   g.moveTo(x-swirlDir*a*.2,y-r-a*.8);g.lineTo(x+swirlDir*a*.6,y-r);g.lineTo(x-swirlDir*a*.2,y-r+a*.8);}
  else if(tool=='stylus')dot(x,y,Math.max(3,4*size*k));
@@ -1755,21 +1755,24 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // Recipes and improvising get a touch by hand now and then too. Its colors come from the palette in use, or with
 // Settings > Colors: All palettes, from any palette, and its print lifts onto that palette's paper.
 let dm=mode; // the palette this cycle uses
-// a flower: rings of two colors, then: a tulip gets three petal tips and a pointed base on a stem, a carnation is notched
-// by short straight pulls in from all around, a rose by curved ones that sweep round as they go in, layering its petals. s scales it.
+// Flowers, as in Turkish flower ebru: rings of two colors laid with drops (the ink outermost, so its heart is the ink too),
+// then shaped with the same fine needle (FN):
+//  tulip (lale): three petal tips drawn out from the top of the cup, and a pointed base drawn down into a stem;
+//  carnation (karanfil): short pulls out from inside the edge all the way round, fringing it like a carnation's petals;
+//  rose (gül): curved strokes in from outside that sweep round as they go, layering petals toward the heart.
+// Each is sized so its head comes out the same width (about 100 tray units at Size 1); s scales them all alike.
+const FN=3.5,FLOWER_R=50; // the needle's width; the head's radius, for the size preview
 function flowerOps(kind,x,y,s,c1,c2){
- if(kind=='carnation'){const N=6,r=19*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
-  for(let i=0;i<10;i++){const a=i/10*6.283+.2;out.push(lazy(()=>aDraw(pathOf(t=>{const d=R*(1.3-t*.55);return [x+d*Math.cos(a),y+d*Math.sin(a)];},Math.ceil(R*.55/5)),0,3*s)));}
+ const line=(x0,y0,x1,y1,lam)=>lazy(()=>aDraw(pathOf(t=>[x0+(x1-x0)*t,y0+(y1-y0)*t],Math.max(2,Math.ceil(Math.hypot(x1-x0,y1-y0)/6))),0,lam));
+ if(kind=='carnation'){const N=7,r=14*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
+  for(let i=0;i<16;i++){const a=i/16*6.283+.2,c=Math.cos(a),sn=Math.sin(a);out.push(line(x+R*.75*c,y+R*.75*sn,x+R*1.25*c,y+R*1.25*sn,FN*.85*s));}
   return out;}
- if(kind=='rose'){const N=7,r=16*s,R=r*Math.sqrt(N);
-  const out=[lazy(()=>aRings(x,y,r,N,c1,c2))]; // five curved strokes from outside in, each sweeping round as it goes: layered petals
-  for(let i=0;i<5;i++){const a0=i/5*6.283;out.push(lazy(()=>aDraw(pathOf(t=>{const a=a0+t*1.8,d=R*(1.3-t*.95);return [x+d*Math.cos(a),y+d*Math.sin(a)];},40),0,3*s)));}
+ if(kind=='rose'){const N=7,r=22*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
+  for(let i=0;i<5;i++){const a0=i/5*6.283;out.push(lazy(()=>aDraw(pathOf(t=>{const a=a0+t*1.8,d=R*(1.3-t*.95);return [x+d*Math.cos(a),y+d*Math.sin(a)];},40),0,FN*s)));}
   return out;}
- // tulip (lale): a striped cup, three petal tips drawn out from the top, and a pointed base drawn down into a stem
- const N=5,r=28*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
- const line=(x0,y0,x1,y1,lam)=>lazy(()=>aDraw(pathOf(t=>[x0+(x1-x0)*t,y0+(y1-y0)*t],Math.ceil(Math.hypot(x1-x0,y1-y0)/6)),0,lam));
- for(const da of [-.62,0,.62]){const a=-Math.PI/2+da,c=Math.cos(a),sn=Math.sin(a);out.push(line(x+R*.4*c,y+R*.4*sn,x+R*1.5*c,y+R*1.5*sn,5*s));}
- out.push(line(x,y,x,y+R*2.5,6*s));
+ const N=5,r=22*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))]; // tulip
+ for(const da of [-.62,0,.62]){const a=-Math.PI/2+da,c=Math.cos(a),sn=Math.sin(a);out.push(line(x+R*.4*c,y+R*.4*sn,x+R*1.5*c,y+R*1.5*sn,FN*s));}
+ out.push(line(x,y,x,y+R*2.5,FN*1.2*s));
  return out;}
 const AUTO_RECIPES=[[['gel','down']],[['gel','down'],['fine','right']],[['comb','down'],['wave','right'],['wave','down']],[['gel','right'],['chev','down']],[['comb','down'],['spiral','down']],[['nest','down']]];
 const AUTO_RUNS=[[['gel','down'],['fine','right']],[['comb','down'],['wave','right']],[['gel','right'],['chev','down']],[['comb','right'],['comb','down']],
@@ -1816,7 +1819,7 @@ function byHand(set){const c=()=>rnd(set.slice(0,3)),other=a=>{const L=LIGHT[dm]
  else if(k<.58){ // a row of flowers: tulips mostly, sometimes carnations or roses
   const n=2+Math.floor(Math.random()*3),y=H*(.3+Math.random()*.4),gap=W/(n+1),kind=Math.random()<.6?'tulip':rnd(['carnation','rose']);
   for(let i=0;i<n;i++){const x=gap*(i+1)+(Math.random()-.5)*40,a=c(),b=other(a);
-   out.push(...flowerOps(kind,x,y,1.15,a,b));}}
+   out.push(...flowerOps(kind,x,y,1.35,a,b));}}
  else if(k<.76){const p=rnd([waveLine,loops,spiralPath])();out.push(lazy(()=>aDraw(p,0)));}
  else if(k<.9){const p=waveLine(),tn=5+Math.floor(Math.random()*5);out.push(lazy(()=>aDraw(p,tn)));}
  else{const pal=PALS[dm],p=Math.random()<.5?waveLine():pathOf(t=>{const [x,y]=spot();return [x,y];},6);out.push(lazy(()=>aMist(p,rnd(pal)[1])));}
