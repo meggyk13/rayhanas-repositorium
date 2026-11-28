@@ -252,6 +252,15 @@ input[type=range]{flex:1;accent-color:var(--gold);height:30px;margin:0}
 @media(hover:hover){.inkpick:hover{border-color:rgba(210,172,85,.7)}}
 .inknote{font-size:14px;color:var(--mute);font-style:italic;line-height:1.2}
 .turnseg{margin-left:auto}
+/* the flower button beside the ink, and the sheet it opens: a tile for each flower */
+.flowerb{flex:none} /* everything about the flower is in its sheet, so the row holds just this button and Size stays in view */
+.flowerb .fd{width:16px;height:16px;margin-left:-2px}.flowerb .fd.r2{margin-left:-9px}
+.fcolors{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fcolors>span{color:var(--mute);font-size:14px;width:52px}.flowerb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.flowerb .chev{width:16px;height:16px;opacity:.7}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.fgrid .tile[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
+.fgrid .tile{width:auto;height:78px;padding:0 4px}.fgrid .tile span{text-align:center;line-height:1.1}
 .turnseg button{display:inline-flex;align-items:center;gap:5px;min-height:36px}
 .turnseg svg{width:18px;height:18px;flex:none}
 @media(max-width:400px){.turnseg span{display:none}.turnseg button{padding:0 12px}}
@@ -332,6 +341,8 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .pdots{display:flex;gap:8px;flex-wrap:wrap}
 .pdot{width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,0,0,.35);cursor:pointer}
 .pdot[data-v="#1c1b1d"]{border-color:rgba(255,255,255,.4)} /* black paper shows against the dark panels */
+/* clear water: a dot of pale water with a glint, its edge dashed */
+.sw.water{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 9%,transparent 11%),linear-gradient(160deg,#dcebe8,#9cbfbb);border:2px dashed rgba(255,255,255,.55)}
 .pdot[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
 .seg button[aria-pressed=true]{background:var(--wood2);color:var(--ink)}
 .pact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -473,7 +484,7 @@ body.cb .pgrid .nonec{align-self:start}
 
     <div class="panel" id="p-hand" role="tabpanel">
       <div class="strip" id="hand"></div>
-      <div class="meta inkrow"><button class="inkpick" id="inkPick"><span class="inkdot"></span><span id="inkName"></span></button><button class="inkpick" id="ring2B" hidden>with<span class="inkdot r2"></span><span id="ring2Name">Auto</span></button><span class="inknote" id="inkNote" hidden>This tool moves the water; it adds no ink.</span><div class="seg turnseg" id="turnSeg" role="group" aria-label="Swirl direction" hidden><button data-v="1" aria-pressed="true" aria-label="Turn clockwise" title="Turn clockwise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/></svg><span>Clockwise</span></button><button data-v="-1" aria-pressed="false" aria-label="Turn counter-clockwise" title="Turn counter-clockwise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4.5h4.5"/></svg><span>Counter</span></button></div></div>
+      <div class="meta inkrow"><button class="inkpick" id="inkPick"><span class="inkdot"></span><span id="inkName"></span></button><button class="inkpick" id="ring2B" hidden>with<span class="inkdot r2"></span><span id="ring2Name">Auto</span></button><span class="inknote" id="inkNote" hidden>This tool moves the water; it adds no ink.</span><button class="inkpick flowerb" id="flowerB" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" id="flowerIc"></svg><span id="flowerName">Tulip</span><span class="inkdot fd" aria-hidden="true"></span><span class="inkdot r2 fd" aria-hidden="true"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="seg turnseg" id="turnSeg" role="group" aria-label="Swirl direction" hidden><button data-v="1" aria-pressed="true" aria-label="Turn clockwise" title="Turn clockwise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/></svg><span>Clockwise</span></button><button data-v="-1" aria-pressed="false" aria-label="Turn counter-clockwise" title="Turn counter-clockwise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4.5h4.5"/></svg><span>Counter</span></button></div></div>
       <div class="meta csl"><label>Size <input type="range" id="size2" min="0.5" max="4" step="0.05" value="1" aria-label="Tool size"></label><label class="cnt" id="cntL" hidden><span id="cntT">Rings</span> <input type="range" id="cnt" min="2" max="24" step="1" value="8"><output id="cntV" for="cnt">8</output></label></div>
     </div>
 
@@ -569,7 +580,7 @@ body.cb .pgrid .nonec{align-self:start}
 </div>
 
 <div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickT">
-  <div class="pcard"><div class="ptitle" id="pickT"></div><div class="pgrid" id="pgrid"></div><div class="pallist" id="palList" hidden></div></div>
+  <div class="pcard"><div class="ptitle" id="pickT"></div><div class="pgrid" id="pgrid"></div><div class="pallist" id="palList" hidden></div><div id="flowerSheet" hidden><div class="fgrid" id="flowerGrid"></div><div class="fcolors"><span>Colors</span><button class="inkpick" id="fInk"><span class="inkdot"></span><span id="fInkName"></span></button><button class="inkpick" id="fRing">with<span class="inkdot r2"></span><span id="fRingName">Auto</span></button></div></div></div>
 </div>
 
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourT" aria-describedby="tourX">
@@ -585,11 +596,11 @@ body.cb .pgrid .nonec{align-self:start}
     <p>Ebru (the name is usually traced to Persian) was part of the Ottoman book arts by the 1500s: marbled sheets for album pages, borders and bindings, and sometimes as the ground under calligraphy. <b>Battal</b>, plain "stone" ebru made by sprinkling color after color, is the base every other pattern is built on. Combed forms like <b>gelgit</b> (back and forth) and <b>tarak</b> (comb) are drawn through a battal ground.</p>
     <p>The physics is the mathematical marbling of Lu, Jaffer and colleagues: every drop, tine and swirl is an exact, area-preserving deformation, so colors never blend. They only stretch, as they do on sized water.<sup>1</sup></p>
     <p><b>Top bar.</b> Undo and Redo step back and forward (Ctrl+Z and Ctrl+Shift+Z on a computer). Clear empties the tray to fresh water; you can undo it. Lift print makes a print.</p>
-    <p><b>Ink.</b> Pick a pigment and tap the tray. Sprinkle the tray covers the whole tray in drops of that color; sprinkle three or four, largest size first, for your own battal. The palette button beside Size switches between Period (historical pigments), Modern (bright colors), Primary (bold red, yellow, blue and friends), Neon (glowing colors, printed on black paper), Pastel (soft colors), Colorblind (colors that stay easy to tell apart, each named in the color sheet) and Your colors. + mixes your own: each one goes first in Your colors, which keeps your last 12. To remove some, tap the pencil after + and tap each color with an &times;, then the check; or clear them all from the palette list. Opacity sets how solid new ink is; lower lets the water, and the paper of a print, show through.</p>
+    <p><b>Ink.</b> Pick a pigment and tap the tray. Sprinkle the tray covers the whole tray in drops of that color; sprinkle three or four, largest size first, for your own battal. The palette button beside Size switches between Period (historical pigments), Modern (bright colors), Primary (bold red, yellow, blue and friends), Neon (glowing colors, printed on black paper), Pastel (soft colors), Colorblind (colors that stay easy to tell apart, each named in the color sheet) and Your colors. + mixes your own: each one goes first in Your colors, which keeps your last 12. To remove some, tap the pencil after + and tap each color with an &times;, then the check; or clear them all from the palette list. Opacity sets how solid new ink is; lower lets the water, and the paper of a print, show through. Clear water, after the colors, drops plain water: it pushes the colors aside and leaves bare water, with any tool that lays ink.</p>
     <p><b>Settings</b> (the gear). Sound: off, on, or on with gentle water sounds. Water sets how thin or thick the size is: thin water spreads drops wider and lets tools pull further. Tray color changes the water behind the ink: sea glass, pale, plain white, white with grey grid lines to help place your drops (the grid never shows on a print), or black. Tray walls make ink press against the sides instead of floating off. Calm water stills the moving light and ripples, and Tips on the tray hides the hints. Your name is filled in when you share. Paper, Shape and layout set what new prints start as; Saved picture size Large makes a bigger picture for printing; Clear all removes the prints kept on this device. Auto mode has its own colors, pace and timing, and can keep the screen on while it runs. Reset settings puts everything back as it started.</p>
-    <p><b>Tools.</b> Drop: tap, or hold to spread. Stylus: drag one needle. Rake: drag a row of tines, each drawing its own line; set how many beside Size. Swirl: hold to turn the water, clockwise or counter-clockwise (pick beside the ink). Mist: drag to spray fine drops. Rings: tap for concentric drops in your ink and a second color (pick it with the &ldquo;with&rdquo; button, or leave it on Auto), and set how many rings a tap lays (up to 24) beside Size; pull a stylus through the middle for a tulip. Drop, Mist and Rings lay ink and show its color; Stylus, Rake and Swirl only move the water. Size sets the scale of all of them.</p>
-    <p><b>Combs.</b> Pick a direction, set the tine spacing and strength, then tap a comb to draw it through the whole tray.</p>
-    <p><b>Recipes.</b> Choose a pattern, set the four layer colors (layer 1 is the largest drops; tap a color to change it, or Shuffle for another set), and tap Make it. It starts on a fresh tray.</p>
+    <p><b>Tools.</b> Drop: tap, or hold to spread. Stylus: drag one needle. Rake: drag a row of tines, each drawing its own line; set how many beside Size. Swirl: hold to turn the water, clockwise or counter-clockwise (pick beside the ink). Mist: drag to spray fine drops. Rings: tap for concentric drops in your ink and a second color (pick it with the &ldquo;with&rdquo; button, or leave it on Auto), and set how many rings a tap lays (up to 24) beside Size; pull a stylus through the middle for a tulip. Drop, Mist and Rings lay ink and show its color; Stylus, Rake and Swirl only move the water. Size sets the scale of all of them. Flower: tap for a flower in the ink and its ring color; the flower button chooses which, and its two colors: tulip, carnation (from above or the side), rose, hyacinth, daisy, or a leaf to set beside them.</p>
+    <p><b>Combs.</b> Pick a direction, set the tine spacing and strength, then tap a comb to draw it through the whole tray. Nest makes a grid of small swirls, the bülbül yuvası (nightingale&rsquo;s nest).</p>
+    <p><b>Recipes.</b> Choose a pattern, set the four layer colors (layer 1 is the largest drops; tap a color to change it, or Shuffle for another set), and tap Make it. It starts on a fresh tray. Peacock gives rows of fans, Nest a grid of swirls, and Tulips a garden of tulips over gelgit.</p>
     <p><b>Auto mode.</b> Switch it on, confirm that the water can be cleared, and the tray marbles itself: it sprinkles a battal, then makes one of the recipes, improvises with the combs, or works the water by hand with swirls, rings, tulips, needle and rake lines and mist; it lifts a print into Gallery &rsaquo; Yours for this visit, and starts again. Tap the tray or the switch to stop. Settings sets its colors (this palette, or all of them), its pace, and how long each print shows.</p>
     <p><b>Printing.</b> Lift print lays a sheet on the water and shows the print. Under Shape, layout &amp; paper, choose a shape, a layout (full, album page with a ruled gold or silver center panel, mounted, a deckle-edged sheet, or framed) and a paper color, then Share: Save to Photos or Download keep the picture, and once a print is in the gallery, Share can also send its link by Messages, WhatsApp, Facebook, Pinterest or email (More apps opens your phone&rsquo;s full list). You can also press and hold the print to save it. Start over clears the tray; Keep editing goes back to it. Gallery &rsaquo; Yours keeps your newest 24 prints on this device, even after you close the page; open one to remove it.</p>
     <p><b>Gallery.</b> Add to gallery shares a print with everyone. You can give it a title and your name; both are optional. Prints are kept for as long as there&rsquo;s room, each with the date and time it was made. Gallery &rsaquo; Everyone&rsquo;s shows the latest 24; the gallery page has them all. There anyone can heart the prints they like, sort them newest, oldest or most hearted, and show only prints in one or two color families (blues, or reds with blues, say). Open anyone&rsquo;s print to cut it to another shape or layout and download it; the design and paper stay as its maker made them.</p>
@@ -601,7 +612,7 @@ body.cb .pgrid .nonec{align-self:start}
 
 <script>
 {
-const W=1000,H=1400;
+const W=1000,H=1400,WATER='water'; // WATER: the clear-water "color" (see lay())
 const PALS={
  period:[["Lapis","#2c4d8e"],["Azurite","#3f6fae"],["Indigo","#1f2b52"],["Vermilion","#cf4630"],["Rose madder","#b4475a"],["Brazilwood rose","#c45a74"],["Lac crimson","#8a1f33"],["Red ochre","#a6492e"],["Saffron","#e0a22e"],["Yellow ochre","#c8923a"],["Orpiment","#e1bf4c"],["Malachite","#3f9a6b"],["Verdigris","#3a8c7b"],["Terre verte","#6f7d55"],["Umber","#5b3f2c"],["Lamp black","#2a2521"],["Ivory","#f4ecda"]],
  distinct:[["Black","#000000"],["Orange","#e69f00"],["Sky blue","#56b4e9"],["Bluish green","#009e73"],["Yellow","#f0e442"],["Blue","#0072b2"],["Vermillion","#d55e00"],["Reddish purple","#cc79a7"],["Grey","#999999"],["White","#ffffff"]],
@@ -652,6 +663,15 @@ const I={
  swirl:'<path d="M12 12a1.5 1.5 0 1 1 1.5 1.5A3.5 3.5 0 1 1 15.5 9a5.5 5.5 0 1 1-8 7.3"/>',
  mist:'<circle cx="6" cy="7" r="1"/><circle cx="12" cy="5" r="1.4"/><circle cx="17" cy="9" r="1"/><circle cx="8" cy="13" r="1.6"/><circle cx="15" cy="15" r="1.2"/><circle cx="10" cy="19" r="1"/><circle cx="18" cy="19" r="1.5"/>',
  rings:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/>',
+ flower:'<path d="M12 14c-3.6 0-5.5-2.8-5.5-7 1.8.2 3.4 1.2 4.3 2.6L12 5l1.2 4.6c.9-1.4 2.5-2.4 4.3-2.6 0 4.2-1.9 7-5.5 7z"/><path d="M12 14v7M12 18c-1.5-1.6-3.3-2.2-5-2"/>',
+ carnTop:'<circle cx="12" cy="12" r="3"/><path d="M12 4l1.3 2 2.3-.8.2 2.4 2.4.2-.8 2.3 2 1.3-2 1.3.8 2.3-2.4.2-.2 2.4-2.3-.8L12 20l-1.3-2-2.3.8-.2-2.4-2.4-.2.8-2.3-2-1.3 2-1.3-.8-2.3 2.4-.2.2-2.4 2.3.8z"/>',
+ carnSide:'<path d="M6 5l1.5 1.5L9 4.5l1.5 2L12 4l1.5 2.5L15 4.5l1.5 2L18 5c0 4.5-2.5 8-6 8S6 9.5 6 5z"/><path d="M12 13v8M12 17.5c1.5-1.5 3-2 4.5-2"/>',
+ rose:'<circle cx="12" cy="12" r="8"/><path d="M12.5 12c1.5-.2 1.6-2 .5-2.7s-3.2-.2-3.5 1.8.9 3.9 3.3 3.7 4.3-2.3 3.6-5"/>',
+ hyacinth:'<path d="M12 21V3"/><circle cx="10" cy="6.5" r="1.7"/><circle cx="14" cy="9.5" r="2"/><circle cx="10" cy="12.7" r="2.2"/><circle cx="14" cy="16" r="2.4"/>',
+ daisy:'<circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v4.5M12 16v4.5M3.5 12H8M16 12h4.5M6 6l3.2 3.2M14.8 14.8 18 18M18 6l-3.2 3.2M9.2 14.8 6 18"/>',
+ leaf:'<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M4 20 15 9"/>',
+ nest:'<path d="M7.5 7.5a1.3 1.3 0 1 1 1.3 1.3A2.8 2.8 0 1 1 9.7 5M16.5 7.5a1.3 1.3 0 1 0-1.3 1.3A2.8 2.8 0 1 0 14.3 5M7.5 16.5a1.3 1.3 0 1 0 1.3-1.3A2.8 2.8 0 1 0 9.7 19M16.5 16.5a1.3 1.3 0 1 1-1.3-1.3A2.8 2.8 0 1 1 14.3 19"/>',
+ peacock:'<path d="M3 12c3.5-5.5 14.5-5.5 18 0-3.5 5.5-14.5 5.5-18 0z"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".8"/>',
  sprinkle:'<path d="M4 4l7 7"/><path d="M11 11l2 2"/><circle cx="16" cy="9" r="1"/><circle cx="19" cy="14" r="1.2"/><circle cx="14" cy="17" r="1"/><circle cx="9" cy="19" r="1.3"/><circle cx="19" cy="20" r="1"/>',
  gelV:'<path d="M5 3v18M12 3v18M19 3v18"/><path d="m3 7 2-2 2 2M10 17l2 2 2-2M17 7l2-2 2 2"/>',
  gelH:'<path d="M3 5h18M3 12h18M3 19h18"/><path d="m7 3-2 2 2 2M17 10l2 2-2 2M7 17l-2 2 2 2"/>',
@@ -671,7 +691,10 @@ const I={
 };
 // hover descriptions for every tile
 const TIPS={drop:'Tap to drop ink; hold to let it spread',stylus:'Drag one needle through the ink',rake:'Drag a row of tines through the ink',
- swirl:'Hold to turn the water; drag to move the swirl',mist:'Drag to spray fine drops of ink',rings:'Tap for rings of ink in two colors',
+ swirl:'Hold to turn the water; drag to move the swirl',mist:'Drag to spray fine drops of ink',rings:'Tap for rings of ink in two colors',flower:'Tap for a flower in two colors: tulip, carnation, rose, hyacinth, daisy, or a leaf',
+ nest:'Nest (bülbül yuvası): a grid of small swirls, turning in turn one way and the other',
+ 'r-peacock':'Peacock: a fine-combed gelgit, a wavy comb down, then straight back up, for rows of fans','r-nest':'Nest: stone drops turned into a grid of small swirls',
+ 'r-tulips':'Tulips: gelgit with a garden of tulips over it',
  gel:'Gelgit: a wide back-and-forth comb, drawn through the whole tray',comb:'Comb: evenly spaced tines, drawn through the whole tray',
  fine:'Fine comb: close tines for a feathered look',wave:'Wave: a gentle S-curve through the tray',chev:'Chevron: sharp zigzags',
  spiral:'Spiral: turns the whole tray around its center',
@@ -680,31 +703,55 @@ const TIPS={drop:'Tap to drop ink; hold to let it spread',stylus:'Drag one needl
  'r-chev':'Chevron: combed, then zigzagged','r-spiral':'Spiral: combed, then turned'};
 const tile=(id,label,ic,attr='')=>`<button class="tile" data-id="${id}" title="${TIPS[id]||label}" ${attr}><svg viewBox="0 0 24 24">${I[ic]}</svg><span>${label}</span></button>`;
 
-const HAND=[["drop","Drop","drop"],["stylus","Stylus","stylus"],["rake","Rake","rake"],["swirl","Swirl","swirl"],["mist","Mist","mist"],["rings","Rings","rings"]];
+const HAND=[["drop","Drop","drop"],["stylus","Stylus","stylus"],["rake","Rake","rake"],["swirl","Swirl","swirl"],["mist","Mist","mist"],["rings","Rings","rings"],["flower","Flower","flower"]];
 // tools that lay ink carry a dot in the current ink (Rings: both of its colors)
-const INKY={drop:'<span class="tdot" aria-hidden="true"></span>',mist:'<span class="tdot" aria-hidden="true"></span>',rings:'<span class="tdot r2" aria-hidden="true"></span><span class="tdot" aria-hidden="true"></span>'};
+const INKY={drop:'<span class="tdot" aria-hidden="true"></span>',mist:'<span class="tdot" aria-hidden="true"></span>',rings:'<span class="tdot r2" aria-hidden="true"></span><span class="tdot" aria-hidden="true"></span>'};INKY.flower=INKY.rings;
 $('hand').innerHTML=HAND.map(h=>tile(h[0],h[1],h[2],`aria-pressed="${h[0]=='drop'}"`).replace('</button>',(INKY[h[0]]||'')+'</button>')).join('');
 let inkLabel='',ring2=null,ring2Label='';
 // what Rings alternate with: your choice, or (Auto) ivory/white, or dark when the ink itself is light
 function ringOther(){const L=LIGHT[mode];return ring2||(color==L?DARK[mode]:L);}
-function syncInk(name){if(name)inkLabel=name;const r=document.documentElement.style;r.setProperty('--pig',color);r.setProperty('--pig2',ringOther());
+const pigOf=c=>c==WATER?'rgba(205,228,225,.55)':c; // clear water shows as a pale, see-through dot
+function syncInk(name){if(name)inkLabel=name;const r=document.documentElement.style;r.setProperty('--pig',pigOf(color));r.setProperty('--pig2',pigOf(ringOther()));
  $('inkName').textContent=inkLabel;$('inkPick').setAttribute('aria-label',`Ink color: ${inkLabel}. Tap to change`);
- $('ring2Name').textContent=ring2?ring2Label:'Auto';$('ring2B').setAttribute('aria-label',`Rings alternate with: ${ring2?ring2Label:'Auto'}. Tap to change`);}
+ $('ring2Name').textContent=ring2?ring2Label:'Auto';$('ring2B').setAttribute('aria-label',`Rings alternate with: ${ring2?ring2Label:'Auto'}. Tap to change`);
+ if(flowersReady)syncFlower();} // the flower button shows the colors too, once it exists
 // the count beside Size: how many rings a tap lays (Rings) or how many tines the rake has
 let ringN=8,rakeN=7;
 const CNT={rings:{t:'Rings',min:2,max:24,get:()=>ringN,set:v=>ringN=v},rake:{t:'Tines',min:3,max:12,get:()=>rakeN,set:v=>rakeN=v}};
 function syncCnt(){const c=CNT[tool];$('cntL').hidden=!c;if(!c)return;const s=$('cnt');s.min=c.min;s.max=c.max;s.value=c.get();
  $('cntT').textContent=c.t;$('cntV').textContent=c.get();s.setAttribute('aria-label',tool=='rings'?'Rings per tap':'Number of tines');}
 $('cnt').addEventListener('input',e=>{const c=CNT[tool];if(!c)return;const v=Math.round(+e.target.value);c.set(v);$('cntV').textContent=v;peek();});
-function syncTool(){$('ring2B').hidden=tool!='rings';$('inkNote').hidden=!!INKY[tool];$('inkPick').hidden=tool=='swirl';$('turnSeg').hidden=tool!='swirl';syncCnt();}
+function syncTool(){$('ring2B').hidden=tool!='rings';$('flowerB').hidden=tool!='flower';$('inkNote').hidden=!!INKY[tool];$('inkPick').hidden=tool=='swirl'||tool=='flower';$('turnSeg').hidden=tool!='swirl';syncCnt();}
+// Which flower the Flower tool makes: the button beside the ink shows it and opens a sheet with one tile for each.
+const FLOWERS=[["tulip","Tulip","flower"],["carnation","Carnation","carnTop"],["carnation2","Carnation, side","carnSide"],["rose","Rose","rose"],
+ ["hyacinth","Hyacinth","hyacinth"],["daisy","Daisy","daisy"],["leaf","Leaf","leaf"]];
+const FTIPS={tulip:'Tulip (lale): a striped cup with three petal tips, on a stem',carnation:'Carnation (karanfil) from above: a round flower with a fringed edge',
+ carnation2:'Carnation from the side: a fringed fan on a pointed base',rose:'Rose (gül): petals layered round into its heart',
+ hyacinth:'Hyacinth (sümbül): a spike of small bells on a stem',daisy:'Daisy (papatya): petals of the ring color around a heart of the ink',
+ leaf:'Leaf: the ink, pointed, with a vein of the ring color, to set beside your flowers'};
+let flowerKind='tulip';
+function syncFlower(){const f=FLOWERS.find(f=>f[0]==flowerKind);$('flowerIc').innerHTML=I[f[2]];$('flowerName').textContent=f[1];
+ $('flowerB').setAttribute('aria-label','Flower: '+f[1]+', in '+inkLabel+(ringOther()?' with '+(ring2?ring2Label:'Auto'):'')+'. Tap to change the flower or its colors');}
+var flowersReady=true;syncFlower(); // var, so syncInk (which runs earlier) finds it unset rather than unreachable
+// the flower sheet holds all of the Flower tool: which flower, and its two colors. A color is chosen on the color
+// sheet, which then comes back here.
+let backToFlower=false;
+function openFlowers(){pickFor='flower';$('pickT').textContent='Flower';$('pgrid').hidden=true;$('palList').hidden=true;$('flowerSheet').hidden=false;
+ $('fInkName').textContent=inkLabel;$('fRingName').textContent=ring2?ring2Label:'Auto';
+ $('flowerGrid').innerHTML=FLOWERS.map(f=>`<button class="tile" data-f="${f[0]}" title="${FTIPS[f[0]]}" aria-pressed="${f[0]==flowerKind}"><svg viewBox="0 0 24 24">${I[f[2]]}</svg><span>${f[1]}</span></button>`).join('');
+ $('picker').classList.add('on');$('flowerGrid').querySelector('[aria-pressed=true]').focus();}
+$('flowerB').onclick=openFlowers;
+$('fInk').onclick=()=>{backToFlower=true;pickColor('ink','Flower color',color,waterSw(color));};
+$('fRing').onclick=()=>{backToFlower=true;pickColor('ring2','Flower ring color',ring2,waterSw(ring2)+'<button class="nonec" data-c="">Auto</button>');};
+$('flowerGrid').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;flowerKind=b.dataset.f;syncFlower();$('picker').classList.remove('on');peek();});
 // which way Swirl turns the water: 1 clockwise, -1 counter-clockwise
 let swirlDir=1;
 $('turnSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;swirlDir=+b.dataset.v;
  $('turnSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));peek();});
-const COMBS=[["gel","Gelgit","gelV"],["comb","Comb","combV"],["fine","Fine","fineV"],["wave","Wave","waveV"],["chev","Chevron","chev"],["spiral","Spiral","spiral"]];
+const COMBS=[["gel","Gelgit","gelV"],["comb","Comb","combV"],["fine","Fine","fineV"],["wave","Wave","waveV"],["chev","Chevron","chev"],["spiral","Spiral","spiral"],["nest","Nest","nest"]];
 $('combs').innerHTML=COMBS.map(c=>tile(c[0],c[1],c[2])).join('');
 $('combs').dataset.dir='down';
-const RECS=[["r-battal","Battal","battal"],["r-gelgit","Gelgit","gelV"],["r-tarak","Tarak","fineH"],["r-sal","Şal","waveV"],["r-chev","Chevron","chev"],["r-spiral","Spiral","spiral"]];
+const RECS=[["r-battal","Battal","battal"],["r-gelgit","Gelgit","gelV"],["r-tarak","Tarak","fineH"],["r-sal","Şal","waveV"],["r-chev","Chevron","chev"],["r-spiral","Spiral","spiral"],["r-peacock","Peacock","peacock"],["r-nest","Nest","nest"],["r-tulips","Tulips","flower"]];
 $('sheet').innerHTML=RECS.map(r=>tile(r[0],r[1],r[2],`aria-pressed="${r[0]=='r-gelgit'}"`)).join('');
 
 // Your colors: the colors you mix with +, newest first, the last KEEP_YOURS kept. It is a palette of its own,
@@ -736,7 +783,8 @@ function drawSw(sel){const L=viewInk(),sw=$('sw'),add=sw.querySelector('.addc');
  if(view!='yours'||!L.length)swEdit=false;sw.classList.toggle('editing',swEdit);
  [...sw.children].forEach(n=>{if(n!==add)n.remove();});
  add.insertAdjacentHTML('beforebegin',L.map((p,i)=>'<button class="sw" style="background:'+p[1]+'" aria-label="'+(swEdit?'Remove '+p[0].toLowerCase()+' '+p[1]:p[0])+'"'+(swEdit?'':' aria-pressed="'+(p[1]==sel)+'"')+' data-i="'+i+'"></button>').join('')+
-  (view=='yours'&&!L.length?'<span class="swnote">Mix a color with + and it&rsquo;s kept here</span>':''));
+  (view=='yours'&&!L.length?'<span class="swnote">Mix a color with + and it&rsquo;s kept here</span>':'')+
+  (swEdit?'':'<button class="sw water" data-w="1" aria-label="Clear water" title="Clear water: pushes the colors aside and leaves bare water" aria-pressed="'+(sel==WATER)+'"></button>'));
  if(view=='yours'&&L.length)add.insertAdjacentHTML('afterend','<button class="sw swedit" id="swEdit" aria-pressed="'+swEdit+'" aria-label="'+(swEdit?'Done removing colors':'Remove some of your colors')+'" title="'+(swEdit?'Done':'Remove colors')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(swEdit?TICK:PEN)+'</svg></button>');}
 // show the palette in view and take its first color as the ink
 function swatches(){PIG=PALS[mode];const first=viewInk()[0];
@@ -748,7 +796,7 @@ swatches();
 function drawPalList(){$('palList').innerHTML=['period','modern','primary','neon','pastel','distinct','yours'].map(k=>{const L=k=='yours'?yoursInk():PALS[k];
   return '<button class="palrow" data-v="'+k+'" aria-pressed="'+(k==view)+'"><b>'+PALINFO[k][0]+'</b><span class="palz">'+dotsOf(L,8)+'</span><small>'+(k=='yours'&&!L.length?'Empty for now. Mix a color with + and it&rsquo;s kept here.':PALINFO[k][1])+'</small></button>';}).join('')+
  (customs.length?'<button class="palclr" id="palClr">Clear your colors</button>':'');}
-$('palB').onclick=()=>{pickFor='pal';$('pickT').textContent='Palette';$('pgrid').hidden=true;$('palList').hidden=false;drawPalList();$('picker').classList.add('on');
+$('palB').onclick=()=>{pickFor='pal';$('pickT').textContent='Palette';$('pgrid').hidden=true;$('palList').hidden=false;$('flowerSheet').hidden=true;drawPalList();$('picker').classList.add('on');
  $('palList').closest('.pcard').scrollTop=0;$('palList').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});};
 $('palList').addEventListener('click',e=>{
  if(e.target.id=='palClr'){if(!confirm('Clear your '+customs.length+' mixed color'+(customs.length==1?'':'s')+'? This can’t be undone.'))return;
@@ -761,6 +809,7 @@ $('sw').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b||b.cl
  if(swEdit){customs.splice(+b.dataset.i,1);saveYours();drawSw(color);syncPal();
   const next=$('sw').querySelector('[data-i="'+Math.min(+b.dataset.i,customs.length-1)+'"]')||$('swEdit')||$('cpick');next.focus();return;}
  $('sw').querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+ if(b.dataset.w){color=WATER;$('cname').textContent='Clear water';syncInk('Clear water');return;}
  const p=viewInk()[+b.dataset.i];color=p[1];$('cname').textContent=p[0];syncInk(p[0]);});
 // the mixer opens on the ink in use now, so a custom color can start from it
 // one visit to the mixer keeps one color, even if the picker reports every step of a slide as a change
@@ -842,7 +891,11 @@ function drop(cx,cy,r,skip){const r2=r*r,wl=walled(cx,cy);if(wl){cx=wIn(cx,W);cy
   for(let i=0;i<p.length;i+=2){let x=p[i],y=p[i+1];if(wl){if(!walled(x,y))continue;x=wIn(x,W);y=wIn(y,H);}
    let dx=x-cx,dy=y-cy,d2=dx*dx+dy*dy;if(d2<1e-6){dx=1e-3;d2=1e-6;}
    const s=Math.sqrt(1+r2/d2);x=cx+dx*s;y=cy+dy*s;if(wl){x=wOut(x,W);y=wOut(y,H);}p[i]=x;p[i+1]=y;}}}
-function addDrop(x,y,r,c,a=1){drop(x,y,r);inks.push({c,a,p:circle(x,y,r)});if(Math.random()<.35){ripple(x,y,r);drip(r,.7);}}
+// Clear water is dropped like any ink, and kept like one, but where it lies it erases the ink beneath it (see inkShapes),
+// so the water (and on a print, the paper) shows through: inside a drop of color it opens a clear ring. It is a color,
+// so every tool that lays ink can lay it: drops, sprinkles, rings, mist, flowers.
+const lay=k=>inks.push(k);
+function addDrop(x,y,r,c,a=1){drop(x,y,r);lay({c,a,p:circle(x,y,r)});if(Math.random()<.35){ripple(x,y,r);drip(r,.7);}}
 function totalVerts(){let t=0;for(const k of inks)t+=k.p.length/2;return t;}
 // Ink pushed off the edge of the tray can't be seen, so it is kept with fewer points there than a point every few units.
 // offTray() is how far a point lies outside the tray (a lower bound on its true distance). Distance to the tray changes
@@ -993,6 +1046,14 @@ function tines(axis,spacing,z,alt,lam){
 function wave(axis,amp,period){const w=2*Math.PI/period;shear(axis!='v',u=>amp*Math.sin(u*w));}
 function chevron(axis,amp,period){ // triangle-wave shear, area-preserving
  shear(axis=='v',u=>{const t=u/period;return amp*(2*Math.abs(2*(t-Math.floor(t+.5)))-1);});}
+// Nest (bülbül yuvası, the nightingale's nest): a grid of small swirls, each in its own round cell, neighbors turning
+// opposite ways. Each point turns about the middle of its cell by an angle that depends only on its distance from it
+// and falls to nothing at the cell's edge, so like every tool it keeps each color's area, and nothing leaves its cell.
+function nest(sp,th,off){const R=sp*.5,R2=R*R,wl=cfg.walls;
+ for(const k of inks){const p=k.p;for(let i=0;i<p.length;i+=2){let x=p[i],y=p[i+1];if(wl){if(!walled(x,y))continue;x=wIn(x,W);y=wIn(y,H);}
+  const gi=Math.floor(x/sp-off),gj=Math.floor(y/sp),cx=(gi+.5+off)*sp,cy=(gj+.5)*sp,dx=x-cx,dy=y-cy,q=dx*dx+dy*dy;if(q>=R2)continue;
+  const f=1-q/R2,a=th*f*f*((gi+gj)&1?-1:1),c=Math.cos(a),sn=Math.sin(a);x=cx+dx*c-dy*sn;y=cy+dx*sn+dy*c;
+  if(wl){x=wOut(x,W);y=wOut(y,H);}p[i]=x;p[i+1]=y;}}}
 function rotate(cx,cy,fn,reach=Infinity){ // angle depends only on distance: area-preserving; points beyond reach don't turn, so skip them cheaply
  const r2=reach*reach,wl=walled(cx,cy);if(wl){cx=wIn(cx,W);cy=wIn(cy,H);}
  for(const k of inks){const p=k.p;for(let i=0;i<p.length;i+=2){let x=p[i],y=p[i+1];if(wl){if(!walled(x,y))continue;x=wIn(x,W);y=wIn(y,H);}
@@ -1045,7 +1106,7 @@ const queue=[];let cur=null,active=null;
 const busy=()=>!!(cur||queue.length||active);
 function sprinkleOp(c,count,rmin,rmax,every=1,a=1){let left=count,f=0;return{step(){if(every>1&&f++%every)return false;const per=Math.min(left,every>1?1:2);
  for(let j=0;j<per;j++){const x=Math.random()*W,y=Math.random()*H,r=rmin+Math.random()*(rmax-rmin);
-  if(every>1){drop(x,y,r);inks.push({c,a,p:circle(x,y,r)});ripple(x,y,r);if(Math.random()<.5)drip(r,.6);}else addDrop(x,y,r,c,a);}
+  if(every>1){drop(x,y,r);lay({c,a,p:circle(x,y,r)});ripple(x,y,r);if(Math.random()<.5)drip(r,.6);}else addDrop(x,y,r,c,a);}
  left-=per;if(left%12<per)refine();return left<=0;}};}
 const ease=x=>.5-.5*Math.cos(Math.PI*x);
 function stepsOp(n,fn){let s=0;return{step(){if(s==0)swish(n/60);const w=ease((s+1)/n)-ease(s/n);fn(w);s++;if(s%3==0)refine();return s>=n;}};}
@@ -1058,9 +1119,10 @@ const PAT={ // weights w sum to 1, so each stroke lands exactly; easing just mak
  fine:(d,o=cs)=>{const [ax,sg]=DIRS[d];return stepsOp(70,w=>tines(ax,16*o.sp,sg*40*o.st*w,false,3*Math.sqrt(o.sp)*(o.v||1)));},
  wave:(d,o=cs)=>{const [ax,sg]=DIRS[d];return stepsOp(80,w=>wave(ax,sg*55*o.st*w,(ax=='v'?260:220)*o.sp));},
  chev:(d,o=cs)=>{const [ax,sg]=DIRS[d];return stepsOp(80,w=>chevron(ax,sg*120*o.st*w,180*o.sp));},
+ nest:(d,o=cs)=>{const [ax,sg]=DIRS[d];return stepsOp(110,w=>nest(150*o.sp,sg*2.4*Math.PI*o.st*w,ax=='h'?.5:0));},
  spiral:(d,o=cs)=>{const sg=DIRS[d][1];return stepsOp(130,w=>rotate(W/2,H/2,r=>sg*(2.6*Math.PI*o.st*w)*170*o.sp/(r+170*o.sp)));}
 };
-const PNAME={gel:'gelgit',comb:'the comb',fine:'the fine comb',wave:'a wave',chev:'a chevron',spiral:'a spiral'};
+const PNAME={gel:'gelgit',comb:'the comb',fine:'the fine comb',wave:'a wave',chev:'a chevron',spiral:'a spiral',nest:'a nest'};
 const STD={sp:1,st:1};
 const P=(k,d)=>lazy(()=>PAT[k](d,STD),`Drawing ${PNAME[k]}`);
 const LAYERS=[[60,38,70],[55,26,55],[45,20,44],[55,12,32]];
@@ -1072,7 +1134,17 @@ const RECIPE={
  "r-tarak":s=>[...battal(s),P('gel','down'),P('fine','right')],
  "r-sal":s=>[...battal(s),P('comb','down'),P('wave','right'),P('wave','down')],
  "r-chev":s=>[...battal(s),P('gel','right'),P('chev','down')],
- "r-spiral":s=>[...battal(s),P('comb','down'),P('spiral','down')]
+ "r-spiral":s=>[...battal(s),P('comb','down'),P('spiral','down')],
+ // peacock: a nonpareil (gelgit, fine comb across), then a wide comb pulled down along a wavy path (the bouquet), then
+ // straight back up through it. The wavy comb is the comb seen through a sideways wave: wave, comb, unwave.
+ "r-peacock":s=>[...battal(s),P('gel','down'),P('fine','right'),
+  lazy(()=>stepsOp(80,w=>{wave('v',40,180);tines('v',90,150*w,false,10);wave('v',-40,180);}),'Drawing the wavy comb down'),
+  lazy(()=>stepsOp(80,w=>tines('v',90,-150*w,false,10)),'Drawing the comb back up')],
+ "r-nest":s=>[...battal(s),P('nest','down')],
+ "r-tulips":s=>{const c=s.filter(Boolean),L=LIGHT[mode],out=[...battal(s),P('gel','down')];
+  for(const [row,y] of [[3,H*.3],[2,H*.58],[3,H*.84]].map(([n,y])=>[n,y]))for(let i=0;i<row;i++){const x=W/(row+1)*(i+1),a=c[(i+row)%Math.min(3,c.length)]||c[0];
+   out.push(...flowerOps('tulip',x,y,1.4,a,a==L?DARK[mode]:L));}
+  return out;}
 };
 let si=Math.floor(Math.random()*7);
 function lazy(f,label){let op=null;return{label,step(){if(!op)op=f();return op.step();}};}
@@ -1092,17 +1164,19 @@ $('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)
  $('pgrid').innerHTML=allInk().map(p=>`<button class="sw" style="background:${p[1]}" data-c="${p[1]}" aria-label="${p[0]}" aria-pressed="${slots[pickI]==p[1]}"></button>`).join('')+(pickI>0?'<button class="nonec" data-c="">None</button>':'');
  $('picker').classList.add('on');});
 // the same color sheet also picks the ink (from the Tools tab) and what Rings alternate with
-function pickColor(forWhat,title,current,extra){pickFor=forWhat;$('pgrid').hidden=false;$('palList').hidden=true;$('pickT').textContent=title;
+function pickColor(forWhat,title,current,extra){pickFor=forWhat;$('pgrid').hidden=false;$('palList').hidden=true;$('flowerSheet').hidden=true;$('pickT').textContent=title;
  $('pgrid').innerHTML=allInk().map(p=>`<button class="sw" style="background:${p[1]}" data-c="${p[1]}" aria-label="${p[0]}" aria-pressed="${current==p[1]}"></button>`).join('')+(extra||'');
  $('picker').classList.add('on');}
-$('inkPick').onclick=()=>pickColor('ink','Ink color',color);
-$('ring2B').onclick=()=>pickColor('ring2','Rings alternate with',ring2,'<button class="nonec" data-c="">Auto</button>');
-$('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,hit=allInk().find(p=>p[1]==c),nm=hit?hit[0]:'Your color';
+const waterSw=cur=>'<button class="sw water" data-c="'+WATER+'" aria-label="Clear water" title="Clear water" aria-pressed="'+(cur==WATER)+'"></button>';
+$('inkPick').onclick=()=>pickColor('ink','Ink color',color,waterSw(color));
+$('ring2B').onclick=()=>pickColor('ring2','Rings alternate with',ring2,waterSw(ring2)+'<button class="nonec" data-c="">Auto</button>');
+$('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,hit=allInk().find(p=>p[1]==c),nm=c==WATER?'Clear water':hit?hit[0]:'Your color';
  if(pickFor=='ink'){if(!c)return;color=c;drawSw(c);$('cname').textContent=nm;syncInk(nm);}
  else if(pickFor=='ring2'){ring2=c||null;ring2Label=nm;syncInk();}
  else{slots[pickI]=c||null;drawSlots();}
+ if(backToFlower){backToFlower=false;openFlowers();return;} // a flower's color: back to the flower sheet
  $('picker').classList.remove('on');});
-$('picker').addEventListener('click',e=>{if(e.target.id=='picker')$('picker').classList.remove('on');});
+$('picker').addEventListener('click',e=>{if(e.target.id=='picker'){$('picker').classList.remove('on');backToFlower=false;}});
 $('shuffle').onclick=resetSlots;
 $('go').onclick=()=>{settleNow();if(busy())return;const set=slots.filter(Boolean);if(!set.length)return;
  snap();hideHint();inks=[];dirty=true;for(const op of RECIPE[recipe](set))queue.push(op);};
@@ -1112,7 +1186,7 @@ $('hand').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)r
 syncTool();
 
 // ---------- pointer ----------
-const HINTS={drop:"tap to drop ink · hold to let it spread",stylus:"drag a needle through the ink",rake:"drag a row of tines through the ink",swirl:"hold to turn the water · drag to move",mist:"drag to spray fine drops",rings:"tap for concentric rings"};
+const HINTS={drop:"tap to drop ink · hold to let it spread",stylus:"drag a needle through the ink",rake:"drag a row of tines through the ink",swirl:"hold to turn the water · drag to move",mist:"drag to spray fine drops",rings:"tap for concentric rings",flower:"tap for a flower · pick which, and its colors, below"};
 // data-fresh marks an untouched tray: the hint shows, and so does the "See the gallery" button
 function showHint(){hint.textContent=HINTS[tool];hint.style.opacity=inks.length||!cfg.tips?0:1;document.body.toggleAttribute('data-fresh',!inks.length);}
 function hideHint(){clearTimeout(hintT);hint.classList.remove('flash');hint.style.opacity=0;document.body.removeAttribute('data-fresh');}
@@ -1127,11 +1201,12 @@ function settleNow(){const a=active;if(!a||a.t!='drop'||a.hold)return;
  if(a.target>a.r){drop(a.x,a.y,Math.sqrt(a.target*a.target-a.r*a.r),a.k);a.r=a.target;a.k.p=circle(a.x,a.y,a.r,a.sd);}refine();active=null;dirty=true;}
 cv.addEventListener('pointerdown',e=>{if(drifting){setDrift(false);return;}settleNow();if(cur||queue.length||active)return;e.preventDefault();cv.setPointerCapture(e.pointerId);hideHint();snap();
  const [x,y]=toTray(e);
- if(tool=='drop'){const r0=6,sd=Math.random(),k={c:color,a:opac,p:circle(x,y,r0,sd)};drop(x,y,r0,k);inks.push(k);ripple(x,y,10);drip(14*size);active={t:'drop',x,y,r:r0,target:34*size*visc,hold:true,k,sd};}
+ if(tool=='drop'){const r0=6,sd=Math.random(),k={c:color,a:opac,p:circle(x,y,r0,sd)};drop(x,y,r0,k);lay(k);ripple(x,y,10);drip(14*size);active={t:'drop',x,y,r:r0,target:34*size*visc,hold:true,k,sd};}
  else if(tool=='rings'){const other=ringOther();let n=0;const r=15*size;
   const N=ringN,op=opac,gap=N>12?3:N>6?4:5; // many rings come a little faster
-  let fr=0;queue.push({step(){if(fr++%gap)return false;drop(x,y,r);inks.push({c:n%2?other:color,a:op,p:circle(x,y,r)});ripple(x,y,r);lastDrip=0;drip(r+n*4,.8);n++;if(n%6==0)refine();return n>=N;}});}
+  let fr=0;queue.push({step(){if(fr++%gap)return false;drop(x,y,r);lay({c:n%2?other:color,a:op,p:circle(x,y,r)});ripple(x,y,r);lastDrip=0;drip(r+n*4,.8);n++;if(n%6==0)refine();return n>=N;}});}
  else if(tool=='mist'){active={t:'mist',x,y,acc:0,hold:true};spray(x,y,4);}
+ else if(tool=='flower')queue.push(...flowerOps(flowerKind,x,y,size,color,ringOther()));
  else active={t:tool,x,y,pts:[],hold:true};
  dirty=true;});
 cv.addEventListener('pointermove',e=>{if(!active)return;const [x,y]=toTray(e);
@@ -1153,6 +1228,7 @@ function footprint(g,sx,sy,t){if(drifting||active||(!ghost.hover&&t>ghost.until)
  if(tool=='drop')ring(34*size*visc);
  else if(tool=='rings'){const r0=15*size;ring(r0);ring(r0*Math.sqrt(ringN));} // the first ring and the outer edge of the set
  else if(tool=='mist')ring(50*size*Math.sqrt(visc)+6*size);
+ else if(tool=='flower')ring(FLOWER_R*size); // the flower's rings
  else if(tool=='swirl'){const r=110*size*k,a=Math.max(7,r*.16);ring(110*size); // and an arrowhead on top showing which way it turns
   g.moveTo(x-swirlDir*a*.2,y-r-a*.8);g.lineTo(x+swirlDir*a*.6,y-r);g.lineTo(x-swirlDir*a*.2,y-r+a*.8);}
  else if(tool=='stylus')dot(x,y,Math.max(3,4*size*k));
@@ -1200,6 +1276,7 @@ function makeShimmer(){ // tileable caustic network from Worley noise (F2-F1)
  g.putImageData(im,0,0);return c;}
 const shimmer=makeShimmer();
 function inkShapes(g,list){for(const k of list){const p=k.p;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();
+ if(k.c===WATER){g.globalCompositeOperation='destination-out';g.fillStyle='#000';g.fill();g.globalCompositeOperation='source-over';continue;} // clear water
  if(k.a<1){g.globalCompositeOperation='destination-out';g.fillStyle='#000';g.fill();g.globalCompositeOperation='source-over';g.globalAlpha=k.a;}
  g.fillStyle=k.c;g.fill();g.globalAlpha=1;}}
 const layer=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -1713,10 +1790,49 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // Recipes and improvising get a touch by hand now and then too. Its colors come from the palette in use, or with
 // Settings > Colors: All palettes, from any palette, and its print lifts onto that palette's paper.
 let dm=mode; // the palette this cycle uses
-const AUTO_RECIPES=[[['gel','down']],[['gel','down'],['fine','right']],[['comb','down'],['wave','right'],['wave','down']],[['gel','right'],['chev','down']],[['comb','down'],['spiral','down']]];
+// Flowers, as in Turkish flower ebru: rings of two colors laid with drops (the ink outermost, so its heart is the ink too),
+// then shaped with the same fine needle (FN):
+//  tulip (lale): three petal tips drawn out from the top of the cup, and a pointed base drawn down into a stem;
+//  carnation (karanfil): short pulls out from inside the edge all the way round, fringing it like a carnation's petals;
+//  rose (gül): curved strokes in from outside that sweep round as they go, layering petals toward the heart;
+//  carnation from the side: a striped cup drawn down to a point (the calyx), its shoulders flared up and its top fringed;
+//  hyacinth (sümbül): small two-color drops up a column, smaller as they rise, then one long pull down through them all,
+//   which turns each into a bell hanging from the stem it draws;
+//  daisy (papatya): a drop of the ring color with a heart of the ink, pulled in from all round into separate petals;
+//  leaf: a drop of the ink with a little of the ring color in it, pulled out to a tip and back to a stalk, the ring color
+//   left as its vein.
+// Each is sized so its head comes out the same width (about 100 tray units at Size 1; hyacinth and tulip stand taller);
+// s scales them all alike.
+const FN=3.5,FLOWER_R=50; // the needle's width; the head's radius, for the size preview
+function flowerOps(kind,x,y,s,c1,c2){
+ const line=(x0,y0,x1,y1,lam)=>lazy(()=>aDraw(pathOf(t=>[x0+(x1-x0)*t,y0+(y1-y0)*t],Math.max(2,Math.ceil(Math.hypot(x1-x0,y1-y0)/6))),0,lam));
+ if(kind=='carnation'){const N=7,r=14*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
+  for(let i=0;i<16;i++){const a=i/16*6.283+.2,c=Math.cos(a),sn=Math.sin(a);out.push(line(x+R*.75*c,y+R*.75*sn,x+R*1.25*c,y+R*1.25*sn,FN*.85*s));}
+  return out;}
+ if(kind=='rose'){const N=7,r=22*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
+  for(let i=0;i<5;i++){const a0=i/5*6.283;out.push(lazy(()=>aDraw(pathOf(t=>{const a=a0+t*1.8,d=R*(1.3-t*.95);return [x+d*Math.cos(a),y+d*Math.sin(a)];},40),0,FN*s)));}
+  return out;}
+ const pol=(R,a,f,cx=x,cy=y)=>[cx+R*f*Math.cos(a),cy+R*f*Math.sin(a)],dot=(cx,cy,r,c)=>({step(){drop(cx,cy,r);lay({c,a:1,p:circle(cx,cy,r)});return true;}});
+ if(kind=='carnation2'){const N=5,r=16*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2)),line(x,y-R*.3,x,y+R*2.3,FN*1.2*s)];
+  for(const sg of [-1,1])out.push(line(x+sg*R*.7,y+R*.5,x+sg*R*1.25,y-R*.35,FN*s));
+  for(let i=0;i<11;i++){const a=-Math.PI/2+(i/10-.5)*2.4;out.push(line(...pol(R,a,.7,x,y-R*.15),...pol(R,a,1.35,x,y-R*.15),FN*.85*s));}
+  return out;}
+ if(kind=='hyacinth'){const out=[];let yy=y+110*s;
+  for(let i=0;i<6;i++){const r=(24-i*2)*s,xx=x+(i%2?7:-7)*s,cy=yy;out.push(lazy(()=>aRings(xx,cy,r,2,c2,c1)));yy-=r*1.75;}
+  out.push(line(x,yy-10*s,x,y+190*s,FN*s));return out;}
+ if(kind=='daisy'){const R=61*s,out=[dot(x,y,R,c2),dot(x,y,R*.38,c1)];
+  for(let i=0;i<12;i++){const a=i/12*6.283;out.push(line(...pol(R,a,1.25),...pol(R,a,.45),FN*s));}
+  return out;}
+ if(kind=='leaf'){const R=45*s,a=-Math.PI/3,out=[dot(x,y,R,c1),dot(x,y,R*.3,c2)];
+  out.push(line(x,y,...pol(R,a,2.4),FN*1.2*s),line(x,y,...pol(R,a+Math.PI,1.7),FN*1.2*s));return out;}
+ const N=5,r=22*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))]; // tulip
+ for(const da of [-.62,0,.62]){const a=-Math.PI/2+da,c=Math.cos(a),sn=Math.sin(a);out.push(line(x+R*.4*c,y+R*.4*sn,x+R*1.5*c,y+R*1.5*sn,FN*s));}
+ out.push(line(x,y,x,y+R*2.5,FN*1.2*s));
+ return out;}
+const AUTO_RECIPES=[[['gel','down']],[['gel','down'],['fine','right']],[['comb','down'],['wave','right'],['wave','down']],[['gel','right'],['chev','down']],[['comb','down'],['spiral','down']],[['nest','down']]];
 const AUTO_RUNS=[[['gel','down'],['fine','right']],[['comb','down'],['wave','right']],[['gel','right'],['chev','down']],[['comb','right'],['comb','down']],
  [['wave','down'],['fine','right']],[['fine','down'],['wave','right'],['gel','down']],[['chev','right'],['fine','down']],[['gel','down'],['gel','right']]];
-const OPP={down:'up',up:'down',left:'right',right:'left'},AUTO_COMBS=['gel','comb','fine','wave','chev'];
+const OPP={down:'up',up:'down',left:'right',right:'left'},AUTO_COMBS=['gel','comb','fine','wave','chev','nest'];
 const mirror=()=>{const fv=Math.random()<.5,fh=Math.random()<.5;return d=>(d=='down'||d=='up')?(fv?OPP[d]:d):(fh?OPP[d]:d);};
 const combOp=(k,d,o)=>lazy(()=>PAT[k](d,{...o,v:visc}));
 function improv(max){const out=[];
@@ -1731,13 +1847,14 @@ const spot=(m=150)=>[m+Math.random()*(W-2*m),m+Math.random()*(H-2*m)];
 function aSwirl(x,y,R,frames,dir){let f=0;return{step(){if(f==0)swish(frames/60);
  const om=dir*.072*visc*Math.min(1,(f+1)/12,(frames-f)/12+.1);rotate(x,y,d=>om*Math.exp(-d*d/(R*R)),R*3.2);f++;if(f%4==0)refine();return f>=frames;}};}
 function aRings(x,y,r,N,c1,c2){let n=0,fr=0;const gap=N>8?4:5;return{step(){if(fr++%gap)return false;
- drop(x,y,r);inks.push({c:n%2?c2:c1,a:1,p:circle(x,y,r)});ripple(x,y,r);lastDrip=0;drip(r+n*4,.8);n++;if(n%6==0)refine();return n>=N;}};}
-function aDraw(pts,tines){let i=1,x=pts[0][0],y=pts[0][1],nx=null,ny=null;return{step(){boxes();let n=0;
+ drop(x,y,r);lay({c:n%2?c2:c1,a:1,p:circle(x,y,r)});ripple(x,y,r);lastDrip=0;drip(r+n*4,.8);n++;if(n%6==0)refine();return n>=N;}};}
+// lam: how wide the needle pulls (the Stylus tool's is 10)
+function aDraw(pts,tines,lam=10){let i=1,x=pts[0][0],y=pts[0][1],nx=null,ny=null;return{step(){boxes();let n=0;
  while(i<pts.length&&n<(tines?2:3)){const [tx,ty]=pts[i++];const dx=tx-x,dy=ty-y,L=Math.hypot(dx,dy);if(L<.5)continue;const m=Math.max(1,Math.ceil(L/5)),ux=dx/m,uy=dy/m;
   if(tines){let ex=-dy/L,ey=dx/L;if(nx==null){nx=ex;ny=ey;}else{if(ex*nx+ey*ny<0){ex=-ex;ey=-ey;}const k=Math.min(1,L/60);nx+=(ex-nx)*k;ny+=(ey-ny)*k;const h=Math.hypot(nx,ny)||1;nx/=h;ny/=h;}}
   for(let s=0;s<m;s++){const bx=x+ux,by=y+uy;
    if(tines){const tp=[],h=(tines-1)/2;for(let t=0;t<tines;t++)tp.push([bx+nx*30*(t-h),by+ny*30*(t-h)]);pullMany(tp,ux,uy,6*visc,15,true);}
-   else pullMany([[bx,by]],ux,uy,10*visc,260*visc);
+   else pullMany([[bx,by]],ux,uy,lam*visc,260*visc);
    x=bx;y=by;}n++;}
  refine();for(const k of inks)k.cb=null;return i>=pts.length;}};}
 function aMist(pts,c){let i=0;return{step(){if(i>=pts.length)return true;const [x,y]=pts[i];i+=2;
@@ -1754,10 +1871,10 @@ function spiralPath(){const [x,y]=spot(260),R=160+Math.random()*120,turns=3+Math
 function byHand(set){const c=()=>rnd(set.slice(0,3)),other=a=>{const L=LIGHT[dm];return a==L?DARK[dm]:L;},k=Math.random(),out=[];
  if(k<.2){const n=1+(Math.random()<.4);for(let i=0;i<n;i++){const [x,y]=spot(200);out.push(lazy(()=>aSwirl(x,y,80+Math.random()*90,70+Math.floor(Math.random()*80),Math.random()<.5?1:-1)));}}
  else if(k<.38){const n=1+Math.floor(Math.random()*4),N=5+Math.floor(Math.random()*7);for(let i=0;i<n;i++){const [x,y]=spot(),a=c(),b=Math.random()<.6?other(a):rnd(set);out.push(lazy(()=>aRings(x,y,13+Math.random()*6,N,a,b)));}}
- else if(k<.58){ // tulips: a few rings, then the needle drawn up through them from below
-  const n=2+Math.floor(Math.random()*3),y=H*(.3+Math.random()*.4),gap=W/(n+1);
+ else if(k<.58){ // a row of flowers: tulips mostly, sometimes carnations or roses
+  const n=2+Math.floor(Math.random()*3),y=H*(.3+Math.random()*.4),gap=W/(n+1),kind=Math.random()<.5?'tulip':rnd(['carnation','carnation2','rose','hyacinth','daisy']);
   for(let i=0;i<n;i++){const x=gap*(i+1)+(Math.random()-.5)*40,a=c(),b=other(a);
-   out.push(lazy(()=>aRings(x,y,21,5,a,b)),lazy(()=>aDraw(pathOf(t=>[x,y+220-t*265],33),0)));}}
+   out.push(...flowerOps(kind,x,y,1.35,a,b));}}
  else if(k<.76){const p=rnd([waveLine,loops,spiralPath])();out.push(lazy(()=>aDraw(p,0)));}
  else if(k<.9){const p=waveLine(),tn=5+Math.floor(Math.random()*5);out.push(lazy(()=>aDraw(p,tn)));}
  else{const pal=PALS[dm],p=Math.random()<.5?waveLine():pathOf(t=>{const [x,y]=spot();return [x,y];},6);out.push(lazy(()=>aMist(p,rnd(pal)[1])));}
