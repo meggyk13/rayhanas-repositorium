@@ -217,7 +217,7 @@ input[type=range]{flex:1;accent-color:var(--gold);height:30px;margin:0}
 .tour{position:fixed;inset:0;z-index:30}
 .tour[hidden]{display:none}
 .tour-dim{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.tour-dim path{fill:rgba(15,10,7,.74);fill-rule:evenodd}.tour-dim rect{fill:none;stroke:var(--gold);stroke-width:2}
+.tour-dim .dimr{fill:rgba(15,10,7,.74)}.tour-dim .ol{fill:none;stroke:var(--gold);stroke-width:2}
 .tour-card{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--wood);border:1px solid rgba(210,172,85,.45);border-radius:14px;padding:12px 16px 10px;box-shadow:0 14px 34px rgba(0,0,0,.55);transition:left .35s ease,top .35s ease}
 .tour-n{margin:0;color:var(--mute);font-size:13px;letter-spacing:.04em}
 .tour-card h2{font:700 23px/1.15 Amiri,serif;margin:2px 0 4px;color:var(--gold)}
@@ -1533,18 +1533,30 @@ async function openShared(p){if(!p.sheetUrl){openSimple(p);return;}shareGal=p;
  cap.textContent=byline(p);$('clearAfter').hidden=true;$('keep').hidden=true;$('restore').hidden=true;$('delMine').hidden=true;$('liftM').classList.add('on');}
 $('gallery').addEventListener('click',e=>{const b=e.target.closest('.pthumb');if(!b)return;const p=gal[+b.dataset.i];if(p)openShared(p);});
 // ----- first-visit tour -----
-// Seven short steps, each lighting one part of the tray: the water, the Ink, Tools, Combs and Recipes tabs (each
-// opened as it is shown), the top bar, then Settings and How it works, where the tour can be seen again.
+// Seven short steps. Each lights one part of the tray (the water, the Ink, Tools, Combs and Recipes tabs, each opened
+// as it is shown, the top bar, then Settings and How it works) and shows it at work on the water, so the tour builds an
+// example design: drops, a sprinkle, a swirl, a gelgit comb, a fine comb across to make tarak, then a print of it.
+// The tray stays lit throughout. Next finishes a step's demo at once; Back puts the tray as it was and plays it again.
+// The example stays on the tray at the end; a design that was there before the tour comes back instead.
 // It runs once per device, never over a print opened from the gallery or in Auto mode; Skip counts as seen.
+function tDrop(x,y,R,c){const sd=Math.random(),k={c,a:1,p:circle(x,y,6,sd)};let r=6,on=false;return{step(){
+ if(!on){drop(x,y,6,k);inks.push(k);ripple(x,y,12);drip(18,.8);on=true;return false;}
+ const nr=Math.min(R,r+Math.max(.9,(R-r)*.07));drop(x,y,Math.sqrt(nr*nr-r*r),k);r=nr;k.p=circle(x,y,r,sd);if(Math.random()<.3)refine();return R-r<.3;}};}
 const TOUR=[
- {el:['#tray'],t:'The water',x:'Tap the water to drop ink. Hold to let a drop spread. Each new drop pushes the others aside, as on real ebru water.'},
- {tab:'ink',t:'Ink',x:'Pick a color, then tap the water. The palette button switches color sets: Period pigments, Modern, Neon and more. Sprinkle the tray covers it in drops.'},
- {tab:'hand',t:'Tools',x:'Stylus and Rake drag lines through the ink. Swirl turns the water. Rings and Mist lay ink down in other ways.'},
- {tab:'comb',t:'Combs',x:'Pick a direction and tap a comb to pull it through the whole tray at once.'},
- {tab:'sheet',t:'Recipes',x:'Short on ideas? Choose a traditional pattern, set its four layer colors, and tap Make it.'},
- {el:['.top .grp','#done'],t:'Undo, clear and print',x:'Undo steps back, and Clear gives you fresh water. When you love it, Lift print lays paper on the water and gives you the print to save, share or add to the gallery.'},
+ {el:['#tray'],t:'The water',x:'Tap the water to drop ink, or hold to let a drop spread. Each new drop pushes the others aside, as on real ebru water.',
+  demo:c=>[[270,420,150],[720,380,130],[480,830,165],[290,1130,125],[730,1150,110]].map(([x,y,r])=>lazy(()=>tDrop(x,y,r,c[0])))},
+ {tab:'ink',t:'Ink',x:'Pick a color and tap the water. Sprinkle the tray covers it in drops, like these. The palette button switches color sets: Period, Modern, Neon and more.',
+  demo:c=>battal([c[1],c[2],c[3]])},
+ {tab:'hand',t:'Tools',x:'Swirl turns the water, like this. Stylus and Rake drag lines through the ink, and Rings and Mist lay ink down in other ways.',
+  demo:c=>[lazy(()=>aSwirl(W*.5,H*.46,150,120,1))]},
+ {tab:'comb',t:'Combs',x:'A comb pulls through the whole tray at once. This is gelgit, pulled down.',
+  demo:c=>[combOp('gel','down',{sp:1,st:1})]},
+ {tab:'sheet',t:'Recipes',x:'A fine comb across finishes this as tarak. Recipes make whole patterns like it for you: pick one, set its colors, and tap Make it.',
+  demo:c=>[combOp('fine','right',{sp:1,st:1})]},
+ {el:['.top .grp','#done'],t:'Undo, clear and print',x:'Undo steps back, and Clear gives you fresh water. When you love it, Lift print lays paper on the water and gives you the print to save, share or add to the gallery, like this one.',
+  lift:true},
  {el:['#setB','#setB2','#aboutB'],t:'Settings and help',x:'The gear holds settings such as water, tray color and tray walls. Tap the title any time for how everything works, or to take this tour again.'}];
-let tourI=-1,tourBack=null;
+let tourI=-1,tourBack=null,tourMine=null,tourSnap=[],tourTO=[];
 const shown=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0;};
 function tourBox(st){let els=[];
  if(st.tab)els=[document.querySelector('.tabs [data-tab='+st.tab+']'),$('p-'+st.tab)];
@@ -1554,28 +1566,44 @@ function tourBox(st){let els=[];
   bs.push(b);}
  return bs;}
 function tourPlace(){if(tourI<0)return;const bs=tourBox(TOUR[tourI]),cd=$('tourCard'),vw=innerWidth,vh=innerHeight,pad=6;
- const hs=bs.map(b=>{const L=Math.max(4,b.l-pad),T=Math.max(4,b.t-pad);return [L,T,Math.min(vw-4,b.r+pad)-L,Math.min(vh-4,b.b+pad)-T];});
- const rr=([x,y,w,h])=>{const r=Math.min(14,w/2,h/2);return 'M'+(x+r)+' '+y+'h'+(w-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-2*r)+'a'+r+' '+r+' 0 0 1 '+(-r)+' '+r+'h'+(2*r-w)+'a'+r+' '+r+' 0 0 1 '+(-r)+' '+(-r)+'v'+(2*r-h)+'a'+r+' '+r+' 0 0 1 '+r+' '+(-r)+'z';};
- $('tourDim').innerHTML='<path d="M0 0H'+vw+'V'+vh+'H0z'+hs.map(rr).join('')+'"/>'+hs.map(([x,y,w,h])=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+Math.min(14,w/2,h/2)+'"/>').join('');
- if(hs.length!=1){cd.style.left=Math.max(12,(vw-cd.offsetWidth)/2)+'px';cd.style.top=Math.max(12,(vh-cd.offsetHeight)/2)+'px';return;} // parts far apart: the card sits between them
- const [L,T]=hs[0],R=L+hs[0][2],B=T+hs[0][3];
- // the card goes below the lit part if it fits, else above, else beside it; failing all, over it, at the bottom
- const cw=cd.offsetWidth,ch=cd.offsetHeight,g=12,cx=Math.min(vw-cw-g,Math.max(g,(L+R)/2-cw/2));let x=cx,y;
- if(vh-B>=ch+2*g)y=B+g;else if(T>=ch+2*g)y=T-g-ch;
- else if(vw-R>=cw+2*g){x=R+g;y=Math.min(vh-ch-g,Math.max(g,(T+B)/2-ch/2));}
- else if(L>=cw+2*g){x=L-g-cw;y=Math.min(vh-ch-g,Math.max(g,(T+B)/2-ch/2));}
- else y=vh-ch-g;
+ const box=b=>{const L=Math.max(4,b.l-pad),T=Math.max(4,b.t-pad);return [L,T,Math.min(vw-4,b.r+pad)-L,Math.min(vh-4,b.b+pad)-T];};
+ const hs=bs.map(box),tr=$('tray').getBoundingClientRect(),lit=hs.concat([box({l:tr.left,t:tr.top,r:tr.right,b:tr.bottom})]); // the tray always shows, without the gold line
+ const R=([x,y,w,h],a)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+Math.min(14,w/2,h/2)+'"'+a+'/>';
+ $('tourDim').innerHTML='<defs><mask id="tourMask"><rect width="100%" height="100%" fill="#fff"/>'+lit.map(h=>R(h,' fill="#000"')).join('')+'</mask></defs>'+
+  '<rect class="dimr" width="100%" height="100%" mask="url(#tourMask)"/>'+hs.map(h=>R(h,' class="ol"')).join('');
+ const freeOf=(x,y,w,h)=>x+w<=tr.left||x>=tr.right||y+h<=tr.top||y>=tr.bottom;
+ if(hs.length!=1){const cw=cd.offsetWidth,ch=cd.offsetHeight,x=Math.max(12,(vw-cw)/2),y=freeOf(x,vh-ch-12,cw,ch)?vh-ch-12:Math.max(12,(vh-ch)/2); // parts far apart: below the tray if there's room, else between them
+  cd.style.left=x+'px';cd.style.top=y+'px';return;}
+ const [L,T]=hs[0],Rt=L+hs[0][2],B=T+hs[0][3];
+ // the card goes below the lit part if it fits, else above, else beside it, wherever it leaves the tray (and its demo)
+ // in view; failing all, it sits over the lower part of what it describes
+ const cw=cd.offsetWidth,ch=cd.offsetHeight,g=12,cx=Math.min(vw-cw-g,Math.max(g,(L+Rt)/2-cw/2)),onTray=TOUR[tourI].el&&TOUR[tourI].el[0]=='#tray';
+ const clear=(x,y)=>onTray||freeOf(x,y,cw,ch),my=Math.min(vh-ch-g,Math.max(g,(T+B)/2-ch/2));
+ const tries=[[cx,B+g,vh-B>=ch+2*g],[cx,T-g-ch,T>=ch+2*g],[Rt+g,my,vw-Rt>=cw+2*g],[L-g-cw,my,L>=cw+2*g],[cx,vh-ch-g,true],[cx,g,true]];
+ let [x,y]=(tries.find(([x,y,fit])=>fit&&clear(x,y))||[cx,Math.max(g,Math.min(vh-ch-g,B-ch))]);
  cd.style.left=x+'px';cd.style.top=y+'px';}
-function tourGo(i){tourI=i;const st=TOUR[i];
- if(st.tab){document.querySelector('.tabs [data-tab='+st.tab+']').click();hideHint();}
- $('tourN').textContent='Step '+(i+1)+' of '+TOUR.length;$('tourT').textContent=st.t;$('tourX').textContent=st.x;
+// finish whatever the step was still doing: its ink lands at once, and the print goes back off the water
+function tourStop(){tourTO.forEach(clearTimeout);tourTO=[];$('veil').classList.remove('on','show');finishAll();}
+function tourGo(i){const back=i<tourI;tourStop();
+ if(back&&tourSnap[i]){inks=tourSnap[i].map(copyInk);dirty=true;}
+ tourI=i;tourSnap[i]=clone();const st=TOUR[i],c=SETS[mode][0];
+ if(st.tab)document.querySelector('.tabs [data-tab='+st.tab+']').click();hideHint();
+ if(st.demo)setTimeout(()=>{if(tourI==i)for(const op of st.demo(c))queue.push(op);},450); // a moment to read first
+ if(st.lift){const pc=cfg.paper||PAPER[mode],big=document.createElement('canvas');big.width=1000;big.height=1400;paper(big.getContext('2d'),1000,1400,pc);
+  const v=$('veil');v.style.background=pc;$('veilImg').src=big.toDataURL('image/jpeg',.9);
+  tourTO=[setTimeout(()=>{rustle();v.classList.add('on');},900),setTimeout(()=>v.classList.add('show'),2400),setTimeout(()=>v.classList.remove('on','show'),7000)];}
+ $('tourN').textContent='Step '+(i+1)+' of '+TOUR.length;$('tourT').textContent=st.t;
+ $('tourX').textContent=st.x+(i==TOUR.length-1?(tourMine?' Your own design comes back when you finish.':' The example stays on the tray: play with it, or tap Clear for fresh water.'):'');
  $('tourDots').innerHTML=TOUR.map((_,k)=>'<i'+(k==i?' class="on"':'')+'></i>').join('');
  $('tourBack').hidden=i==0;$('tourNext').textContent=i==TOUR.length-1?'Start marbling':'Next';
  const b=st.tab?$('p-'+st.tab):null;if(b)b.scrollIntoView({block:'nearest'});
  requestAnimationFrame(tourPlace);$('tourNext').focus();}
-function tourStart(){if(drifting)return;tourBack=document.activeElement;setCollapsed(false);hideHint();
- document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));$('tour').hidden=false;tourGo(0);}
-function tourEnd(){if(tourI<0)return;tourI=-1;$('tour').hidden=true;try{localStorage.setItem('ebru-tour','1');}catch(_){}
+function tourStart(){if(drifting)return;tourBack=document.activeElement;setCollapsed(false);hideHint();finishAll();
+ document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));
+ tourMine=inks.length?clone():null;inks=[];dirty=true;tourSnap=[];tourI=-1; // the example starts on fresh water
+ $('tour').hidden=false;tourGo(0);}
+function tourEnd(){if(tourI<0)return;tourStop();tourI=-1;$('tour').hidden=true;try{localStorage.setItem('ebru-tour','1');}catch(_){}
+ if(tourMine){inks=tourMine;dirty=true;}tourMine=null;tourSnap=[];
  document.querySelector('.tabs [data-tab=ink]').click();showHint();if(tourBack&&tourBack.focus)tourBack.focus();}
 $('tourNext').onclick=()=>tourI<TOUR.length-1?tourGo(tourI+1):tourEnd();
 $('tourBack').onclick=()=>tourI>0&&tourGo(tourI-1);
