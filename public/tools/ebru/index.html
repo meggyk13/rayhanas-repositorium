@@ -307,6 +307,7 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .prow .seg button{padding:0 4px}
 .pdots{display:flex;gap:8px;flex-wrap:wrap}
 .pdot{width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,0,0,.35);cursor:pointer}
+.pdot[data-v="#1c1b1d"]{border-color:rgba(255,255,255,.4)} /* black paper shows against the dark panels */
 .pdot[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
 .seg button[aria-pressed=true]{background:var(--wood2);color:var(--ink)}
 .pact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -1266,7 +1267,7 @@ $('delMine').onclick=()=>{histI=prints.findIndex(x=>x.id==histId);const p=prints
  prints.splice(histI,1);if(!p.auto)mineDo(st=>st.delete(p.id));renderPrints();$('liftM').classList.remove('on');};
 $('restore').onclick=()=>{const p=prints.find(x=>x.id==histId);$('liftM').classList.remove('on');if(!p)return;if(drifting)setDrift(false);finishAll();snap();inks=p.inks.map(copyInk);dirty=true;hideHint();};
 // ----- print options -----
-const PAPERS=[["Ivory (polished)","#efe5cf"],["White","#fbfaf5"],["Tea","#e4cfa6"],["Rose","#eed6cf"],["Sky","#dbe3e6"],["Sage","#dfe3cc"]];
+const PAPERS=[["Ivory (polished)","#efe5cf"],["White","#fbfaf5"],["Tea","#e4cfa6"],["Rose","#eed6cf"],["Sky","#dbe3e6"],["Sage","#dfe3cc"],["Black","#1c1b1d"]];
 const CROPS={portrait:[0,0,1000,1400],square:[0,200,1000,1000],landscape:[0,343,1000,714],strip:[325,0,350,1400]};
 const po={shape:'portrait',layout:'full',paper:null};let subject=null;
 function paperCol(){return po.paper||cfg.paper||PAPER[mode];}
