@@ -7,7 +7,10 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // A browser opening a page (Sec-Fetch-Mode: navigate) is otherwise answered from the files alone, with the 404 page,
+    // and never reaches the worker: shared print links (/tools/ebru/p/<id>) opened from Messages or a pasted link failed.
+    "run_worker_first": ["/api/*", "/tools/ebru/p/*"]
   },
   "d1_databases": [
     {
