@@ -42,7 +42,7 @@ const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 6; // shares per visitor per 10 minutes
 const HEART_RATE_MAX = 120; // hearts per visitor per 10 minutes
 const SHAPES = new Set(['portrait', 'square', 'landscape', 'strip']);
-const LAYOUTS = new Set(['full', 'album', 'mount']);
+const LAYOUTS = new Set(['full', 'album', 'album-s', 'mount', 'deckle', 'frame']);
 const HEX_RE = /^#[0-9a-f]{6}$/i;
 
 const ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;

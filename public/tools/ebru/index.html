@@ -283,11 +283,14 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .pfmt[open]{padding-bottom:10px}
 .pfmt summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-size:15px;color:var(--ink)}
 .pfmt summary::-webkit-details-marker{display:none}
-.pfmt summary::after{content:"";width:8px;height:8px;margin-left:auto;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
-.pfmt[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+/* closed, the box has to say it opens: a tinted box and a gold Change pill (Jude missed the old small arrow) */
+.pfmt:not([open]){background:rgba(210,172,85,.07);border-color:rgba(210,172,85,.4)}
+.pfmt summary::after{content:"Change";margin-left:auto;flex:none;padding:5px 13px;border-radius:15px;border:1px solid rgba(210,172,85,.55);background:rgba(210,172,85,.16);color:var(--gold);font:600 13px "Alegreya Sans",sans-serif;letter-spacing:.02em}
+.pfmt[open] summary::after{content:"Done";background:none;border-color:var(--line);color:var(--mute)}
+.pfmt:not([open]) summary:hover::after{background:rgba(210,172,85,.28)}
 .pfmt summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
 .pfl{white-space:nowrap;flex:none}
-.pfv{min-width:0;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfv{min-width:0;color:var(--ink);opacity:.75;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plinks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
 .lnk{min-height:40px;padding:0 10px;border:0;background:none;color:var(--mute);font:500 15px "Alegreya Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer}
 .lnk.warn{color:#e79a8a}
@@ -305,8 +308,10 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .prow>span{width:52px;flex:none;font-size:14px;color:var(--mute)}
 .prow .seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .prow .seg button{padding:0 4px}
+@media(max-width:380px){.prow .seg button{padding:0 2px;font-size:13px}}
 .pdots{display:flex;gap:8px;flex-wrap:wrap}
 .pdot{width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,0,0,.35);cursor:pointer}
+.pdot[data-v="#1c1b1d"]{border-color:rgba(255,255,255,.4)} /* black paper shows against the dark panels */
 .pdot[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:2px}
 .seg button[aria-pressed=true]{background:var(--wood2);color:var(--ink)}
 .pact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -476,7 +481,8 @@ body.cb .pgrid .nonec{align-self:start}
     <details class="pfmt" id="pfmt"><summary><span class="pfl" id="pfl">Shape, layout &amp; paper</span><span class="pfv" id="pfv"></span></summary>
     <div class="popts" id="popts">
       <div class="prow"><span>Shape</span><div class="seg" id="oshape"><button data-v="portrait">Portrait</button><button data-v="square">Square</button><button data-v="landscape">Wide</button><button data-v="strip">Strip</button></div></div>
-      <div class="prow"><span>Layout</span><div class="seg" id="olayout"><button data-v="full">Full</button><button data-v="album">Album</button><button data-v="mount">Mounted</button></div></div>
+      <div class="prow"><span>Layout</span><div class="seg" id="olayout"><button data-v="full">Full</button><button data-v="album">Album</button><button data-v="mount">Mount</button><button data-v="deckle">Deckle</button><button data-v="frame">Frame</button></div></div>
+      <div class="prow" id="trimRow" hidden><span>Trim</span><div class="seg" id="otrim"><button data-v="album">Gold</button><button data-v="album-s">Silver</button></div></div>
       <div class="prow"><span>Paper</span><div class="pdots" id="opaper"></div></div>
     </div>
     </details>
@@ -516,6 +522,7 @@ body.cb .pgrid .nonec{align-self:start}
     <h3 class="sh">Tray</h3>
     <div class="srow col" style="border-top:0"><div><b>Water</b><span class="sd">Thin water lets drops spread wider and tools pull further. Thick water keeps every mark tight.</span></div><div class="seg" id="viscSeg" role="group" aria-label="Water consistency"><button data-v="thin">Thin</button><button data-v="medium">Medium</button><button data-v="thick">Thick</button></div></div>
     <div class="srow col"><div><b>Tray color</b><span class="sd">The water behind the ink. Prints still lift onto the paper you choose.</span></div><div class="wpick" id="waterSeg" role="group" aria-label="Tray color"></div></div>
+    <div class="srow"><div><b>Tray walls</b><span class="sd">Ink pushed to the edge presses up against the side, as in a tub, instead of floating off the tray.</span></div><button class="tog" id="wallsT" role="switch" aria-checked="false" aria-label="Tray walls"><span class="tog-track" aria-hidden="true"><span class="tog-knob"></span></span></button></div>
     <div class="srow"><div><b>Calm water</b><span class="sd">Stills the moving light and ripples on the water.</span></div><button class="tog" id="calmT" role="switch" aria-checked="false" aria-label="Calm water"><span class="tog-track" aria-hidden="true"><span class="tog-knob"></span></span></button></div>
     <div class="srow"><div><b>Tips on the tray</b><span class="sd">The short italic hints that say what a tool does.</span></div><button class="tog" id="tipsT" role="switch" aria-checked="true" aria-label="Tips on the tray"><span class="tog-track" aria-hidden="true"><span class="tog-knob"></span></span></button></div>
     <h3 class="sh">Prints</h3>
@@ -545,7 +552,7 @@ body.cb .pgrid .nonec{align-self:start}
     <p><b>Combs.</b> Pick a direction, set the tine spacing and strength, then tap a comb to draw it through the whole tray.</p>
     <p><b>Recipes.</b> Choose a pattern, set the four layer colors (layer 1 is the largest drops; tap a color to change it, or Shuffle for another set), and tap Make it. It starts on a fresh tray.</p>
     <p><b>Auto mode.</b> Switch it on, confirm that the water can be cleared, and the tray marbles itself: it sprinkles, combs, lifts a print into Gallery &rsaquo; Yours for this visit, and starts again. Tap the tray or the switch to stop. Settings sets its pace and how long each print shows.</p>
-    <p><b>Printing.</b> Lift print lays a sheet on the water and shows the print. Under Shape, layout &amp; paper, choose a shape, a layout (full, album page with a ruled center panel, or mounted) and a paper color, then Share: Save to Photos or Download keep the picture, and once a print is in the gallery, Share can also send its link by Messages, WhatsApp, Facebook, Pinterest or email (More apps opens your phone&rsquo;s full list). You can also press and hold the print to save it. Start over clears the tray; Keep editing goes back to it. Gallery &rsaquo; Yours keeps your newest 24 prints on this device, even after you close the page; open one to remove it.</p>
+    <p><b>Printing.</b> Lift print lays a sheet on the water and shows the print. Under Shape, layout &amp; paper, choose a shape, a layout (full, album page with a ruled gold or silver center panel, mounted, a deckle-edged sheet, or framed) and a paper color, then Share: Save to Photos or Download keep the picture, and once a print is in the gallery, Share can also send its link by Messages, WhatsApp, Facebook, Pinterest or email (More apps opens your phone&rsquo;s full list). You can also press and hold the print to save it. Start over clears the tray; Keep editing goes back to it. Gallery &rsaquo; Yours keeps your newest 24 prints on this device, even after you close the page; open one to remove it.</p>
     <p><b>Gallery.</b> Add to gallery shares a print with everyone. You can give it a title and your name; both are optional. Prints are kept for as long as there&rsquo;s room, each with the date and time it was made. Gallery &rsaquo; Everyone&rsquo;s shows the latest 24; the gallery page has them all. There anyone can heart the prints they like, sort them newest, oldest or most hearted, and show only prints in one or two color families (blues, or reds with blues, say). Open anyone&rsquo;s print to cut it to another shape or layout and download it; the design and paper stay as its maker made them.</p>
     <p class="fn">1. Shufang Lu, Aubrey Jaffer, Xiaogang Jin, Hanli Zhao, and Xiaoyang Mao, &ldquo;Mathematical Marbling,&rdquo; <i>IEEE Computer Graphics and Applications</i> 32, no. 6 (2012): 26&ndash;35, <a href="https://doi.org/10.1109/MCG.2011.51">https://doi.org/10.1109/MCG.2011.51</a>.</p>
     <p style="text-align:center"><button class="btn" data-close>Back to the tray</button></p>
@@ -578,8 +585,8 @@ const WATERS={
  grid:{n:'Grid',g:['#fcfcfa','#fcfcfa','#fcfcfa'],blot:0,shim:0,rip:'120,120,120',wall:'rgba(0,0,0,.07)',grid:1},
  black:{n:'Black',g:['#1d1d20','#151517','#0d0d0f'],blot:0,shim:.3,rip:'255,255,248',wall:'rgba(0,0,0,.45)'}};
 const PACE={slow:{gap:1.7,every:8},medium:{gap:1,every:5},fast:{gap:.5,every:3}},HOLD={short:4000,medium:8000,long:15000};
-const cfg={visc:'medium',water:'sea',sound:0,calm:false,tips:true,paper:null,pace:'medium',hold:'medium'};
-try{const s=JSON.parse(localStorage.getItem('ebru-settings')||'{}');if(VISC[s.visc])cfg.visc=s.visc;if([0,1,2].includes(s.sound))cfg.sound=s.sound;if(s.calm===true)cfg.calm=true;if(s.tips===false)cfg.tips=false;
+const cfg={visc:'medium',water:'sea',sound:0,calm:false,tips:true,paper:null,pace:'medium',hold:'medium',walls:false};
+try{const s=JSON.parse(localStorage.getItem('ebru-settings')||'{}');if(VISC[s.visc])cfg.visc=s.visc;if([0,1,2].includes(s.sound))cfg.sound=s.sound;if(s.calm===true)cfg.calm=true;if(s.walls===true)cfg.walls=true;if(s.tips===false)cfg.tips=false;
  if(/^#[0-9a-f]{6}$/i.test(s.paper||''))cfg.paper=s.paper;if(PACE[s.pace])cfg.pace=s.pace;if(HOLD[s.hold])cfg.hold=s.hold;if(WATERS[s.water])cfg.water=s.water;}catch(_){}
 const saveCfg=()=>{try{localStorage.setItem('ebru-settings',JSON.stringify(cfg));}catch(_){}};
 let visc=VISC[cfg.visc];
@@ -767,14 +774,25 @@ function ambience(on){if(on&&!amb){const a=ac(),s=noiseSrc(1),f=a.createBiquadFi
  if(!on&&amb){const a=AC,x=amb;amb=null;clearTimeout(x.t);x.g.gain.cancelScheduledValues(a.currentTime);x.g.gain.setValueAtTime(x.g.gain.value,a.currentTime);x.g.gain.linearRampToValueAtTime(0,a.currentTime+1.2);setTimeout(()=>{x.s.stop();x.l.stop();},1400);}}
 
 // ---------- geometry ----------
+// Tray walls (Settings): ink that would float off the tray presses up against its sides instead, as in a tub.
+// Every tool still moves ink as on open water, but in a stretched copy of the tray: the middle is the same, and the
+// last WM units by each wall stand for everything beyond, squeezed ever tighter (wIn stretches, wOut squeezes back).
+// So ink pushed outward piles into thinner and thinner bands along the wall, and the thinnest of them pinch off.
+// Ink that was already off the tray when the walls went up stays where it is.
+const WM=50;
+const wIn=(v,S)=>v>=WM&&v<=S-WM?v:v<WM?WM+WM*Math.log(Math.max(1e-3,v)/WM):S-WM-WM*Math.log(Math.max(1e-3,S-v)/WM);
+const wOut=(u,S)=>u>=WM&&u<=S-WM?u:u<WM?WM*Math.exp((u-WM)/WM):S-WM*Math.exp((S-WM-u)/WM);
+const walled=(x,y)=>cfg.walls&&x>0&&x<W&&y>0&&y<H;
 function circle(cx,cy,r,seed=Math.random()){const n=Math.max(40,Math.min(900,Math.ceil(2*Math.PI*r/3)));const a=new Float32Array(n*2);
  const amp=r<6?0:Math.min(.045,.012+r*.0004),p1=seed*6.283,p2=seed*41.7,p3=seed*97.1; // drops never land perfectly round
+ const wl=walled(cx,cy);if(wl){cx=wIn(cx,W);cy=wIn(cy,H);}
  for(let i=0;i<n;i++){const t=i/n*2*Math.PI,rr=r*(1+amp*(.55*Math.sin(3*t+p1)+.3*Math.sin(5*t+p2)+.15*Math.sin(8*t+p3)));
-  a[2*i]=cx+rr*Math.cos(t);a[2*i+1]=cy+rr*Math.sin(t);}return a;}
-function drop(cx,cy,r,skip){const r2=r*r;
+  const x=cx+rr*Math.cos(t),y=cy+rr*Math.sin(t);a[2*i]=wl?wOut(x,W):x;a[2*i+1]=wl?wOut(y,H):y;}return a;}
+function drop(cx,cy,r,skip){const r2=r*r,wl=walled(cx,cy);if(wl){cx=wIn(cx,W);cy=wIn(cy,H);}
  for(const k of inks){if(k===skip)continue;const p=k.p;
-  for(let i=0;i<p.length;i+=2){let dx=p[i]-cx,dy=p[i+1]-cy,d2=dx*dx+dy*dy;if(d2<1e-6){dx=1e-3;d2=1e-6;}
-   const s=Math.sqrt(1+r2/d2);p[i]=cx+dx*s;p[i+1]=cy+dy*s;}}}
+  for(let i=0;i<p.length;i+=2){let x=p[i],y=p[i+1];if(wl){if(!walled(x,y))continue;x=wIn(x,W);y=wIn(y,H);}
+   let dx=x-cx,dy=y-cy,d2=dx*dx+dy*dy;if(d2<1e-6){dx=1e-3;d2=1e-6;}
+   const s=Math.sqrt(1+r2/d2);x=cx+dx*s;y=cy+dy*s;if(wl){x=wOut(x,W);y=wOut(y,H);}p[i]=x;p[i+1]=y;}}}
 function addDrop(x,y,r,c,a=1){drop(x,y,r);inks.push({c,a,p:circle(x,y,r)});if(Math.random()<.35){ripple(x,y,r);drip(r,.7);}}
 function totalVerts(){let t=0;for(const k of inks)t+=k.p.length/2;return t;}
 // Ink pushed off the edge of the tray can't be seen, so it is kept with fewer points there than a point every few units.
@@ -794,8 +812,17 @@ function segD2(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?
 // outlines are rebuilt into one reused buffer, then copied out at their final length
 let RB=new Float32Array(1<<16),bn=0;
 function put(x,y){if(bn+2>RB.length){const t=new Float32Array(RB.length*2);t.set(RB);RB=t;}RB[bn++]=x;RB[bn++]=y;}
+// A long edge is filled in along a curve that leaves each end the way the outline runs through it, not a straight line:
+// ink that was kept with few points (off the tray, or as hairline) and is then stretched back into view comes back
+// smooth instead of faceted. Where the outline turns sharply (a comb's cusp), the edge stays straight.
+function bend(p,n,li,i,ax,ay,bx,by,m){const h=(li+n-1)%n,c=(i+1)%n,dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy);
+ let ux=bx-p[2*h],uy=by-p[2*h+1],vx=p[2*c]-ax,vy=p[2*c+1]-ay;const lu=Math.hypot(ux,uy),lv=Math.hypot(vx,vy);
+ if(!lu||!lv||(ux*dx+uy*dy)<.7*lu*L||(vx*dx+vy*dy)<.7*lv*L){for(let s=1;s<m;s++)put(ax+dx*s/m,ay+dy*s/m);return;}
+ ux*=L/lu;uy*=L/lu;vx*=L/lv;vy*=L/lv;
+ for(let s=1;s<m;s++){const t=s/m,t2=t*t,t3=t2*t,h1=2*t3-3*t2+1,h2=t3-2*t2+t,h3=3*t2-2*t3,h4=t3-t2;
+  put(h1*ax+h2*ux+h3*bx+h4*vx,h1*ay+h2*uy+h3*by+h4*vy);}}
 function refine(){ // keep edges short enough to look smooth, and the total point count within a budget
- const tv=totalVerts(),base=3.2*Math.max(1,(tv/170000)**1.5);scan(tv);
+ pinchAll();const tv=totalVerts(),base=3.2*Math.max(1,(tv/170000)**1.5);scan(tv);
  const a=active,keepR=!a?0:a.t=='swirl'?110*size*3.2:a.t=='stylus'?260*Math.max(1,size)*visc:a.t=='rake'?30*size*(rakeN+1)/2+15*size:0;
  const sw=keepR?a:null,swR2=(keepR+FAR_MAX)**2,tol2=FAR_TOL*FAR_TOL;
  const far=(x,y,o)=>o>FAR_M&&!(sw&&(x-sw.x)**2+(y-sw.y)**2<swR2); // held loosely: off the tray, and not under a held swirl
@@ -819,12 +846,64 @@ function refine(){ // keep edges short enough to look smooth, and the total poin
     const hair=!both&&hk&&hairAt(k,x,y),cap=both?farLim(lo,o):hair?hl:ml;
     if(!both&&L2<(hair?hmin2:minL2)&&i<n)continue;
     if(L2>cap*cap){const m=Math.min(64,Math.ceil(Math.sqrt(L2)/cap));
-     for(let s=1;s<m;s++)put(lx+dx*s/m,ly+dy*s/m);}
+     if(both)for(let s=1;s<m;s++)put(lx+dx*s/m,ly+dy*s/m);else bend(p,n,li,i,lx,ly,x,y,m);}
     if(i<n)put(x,y);lx=x;ly=y;lo=o;li=i;}
    if(bn<60000){if(bn>=6)k.p=RB.slice(0,bn);break;}
    ml*=1.6;}}
  inks=inks.filter(k=>k.p.length>=6);
 }
+// Threads too thin to see pinch off. Combing and swirling one ink again and again stretches it into ever longer, thinner
+// threads (its area never changes), and an outline can only hold so many points: once it ran out, its points spread
+// apart, the outline cut across its own folds, and the ink seemed to grow. In a real tray those threads fade to nothing.
+// Here, where an ink's two sides come within THIN of each other (about a pixel on a print), that stretch of thread is
+// cut out: the outline is rejoined around it, which can part one ink into several, and slivers left behind go too.
+// Sides count only if they face each other across the ink: two parts of an ink touching from outside stay as they are.
+let PCNT=null;const THIN=.7,PM=10,PC=8,PGM=40; // closest two sides may be; points either way that are never paired; grid cell; grid margin
+function pinchAll(){const hold=active&&active.k;let out=null;
+ for(let j=0;j<inks.length;j++){const k=inks[j],n=k.p.length/2;let parts=null;
+  if(k!==hold&&n>=150&&n>=(k.pv||0)*1.25){k.pv=n;parts=pinch(k.p);}
+  if(parts&&!out)out=inks.slice(0,j);
+  if(parts){for(const p of parts)out.push({c:k.c,a:k.a,p,pv:p.length/2});}else if(out)out.push(k);}
+ if(out){inks=out;dirty=true;}}
+function pinch(p){const n=p.length/2,e2=THIN*THIN;
+ let A=0;for(let i=0,j=n-1;i<n;j=i++)A+=p[2*j]*p[2*i+1]-p[2*i]*p[2*j+1];const sg=A>0?1:-1;
+ // every short edge on the tray goes in each grid cell its box (grown by THIN) touches
+ const GX=Math.ceil((W+2*PGM)/PC),GY=Math.ceil((H+2*PGM)/PC),cnt=PCNT||(PCNT=new Int32Array(GX*GY+1));cnt.fill(0);
+ const cell=(v,G)=>Math.max(0,Math.min(G-1,Math.floor((v+PGM)/PC)));
+ const each=(i,f)=>{const j=(i+1)%n,ax=p[2*i],ay=p[2*i+1],bx=p[2*j],by=p[2*j+1];
+  if(offTray(ax,ay)>2||offTray(bx,by)>2||Math.abs(bx-ax)+Math.abs(by-ay)>3*PC)return;
+  const x0=cell(Math.min(ax,bx)-THIN,GX),x1=cell(Math.max(ax,bx)+THIN,GX),y0=cell(Math.min(ay,by)-THIN,GY),y1=cell(Math.max(ay,by)+THIN,GY);
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)f(y*GX+x);};
+ for(let i=0;i<n;i++)each(i,c=>cnt[c+1]++);
+ for(let c=0;c<GX*GY;c++)cnt[c+1]+=cnt[c];
+ const at=cnt.slice(),seg=new Int32Array(cnt[GX*GY]);for(let i=0;i<n;i++)each(i,c=>{seg[at[c]++]=i;});
+ // a point is thin if an edge of the far side lies within THIN of it, inward, running the other way
+ const thin=new Uint8Array(n),mate=new Int32Array(n).fill(-1);let any=false;
+ for(let i=0;i<n;i++){const x=p[2*i],y=p[2*i+1];if(offTray(x,y)>0)continue;
+  const h=(i+n-1)%n,j=(i+1)%n,tx=p[2*j]-p[2*h],ty=p[2*j+1]-p[2*h+1],nx=-sg*ty,ny=sg*tx,c=cell(y,GY)*GX+cell(x,GX);
+  for(let q=cnt[c];q<cnt[c+1];q++){const s=seg[q];let g=Math.abs(s-i);g=Math.min(g,n-g);if(g<PM)continue;
+   const t=(s+1)%n,ax=p[2*s],ay=p[2*s+1],dx=p[2*t]-ax,dy=p[2*t+1]-ay;if(dx*tx+dy*ty>=0)continue;
+   const l=dx*dx+dy*dy;let u=l?((x-ax)*dx+(y-ay)*dy)/l:0;u=u<0?0:u>1?1:u;const ex=ax+u*dx-x,ey=ay+u*dy-y;
+   if(ex*ex+ey*ey<e2&&ex*nx+ey*ny>0){thin[i]=1;mate[i]=u<.5?s:t;any=true;break;}}}
+ if(!any)return null;
+ let z=-1;for(let i=0;i<n;i++)if(!thin[i]){z=i;break;}if(z<0)return []; // thread from end to end: gone
+ // runs of thin points, in order from z; each is paired with the run its middle point faces
+ const rs=[],re=[],runOf=new Int32Array(n).fill(-1);
+ for(let o=1;o<=n;o++){const i=(z+o)%n;if(!thin[i])continue;if(o>1&&thin[(i+n-1)%n]&&rs.length)re[re.length-1]=o;else{rs.push(o);re.push(o);}runOf[i]=rs.length-1;}
+ const m0=rs.length,pi=new Int32Array(m0).fill(-1);
+ for(let r=0;r<m0;r++){const mid=(z+((rs[r]+re[r])>>1))%n,w=runOf[mate[mid]];if(w>=0)pi[r]=w;}
+ const ok=[];for(let r=0;r<m0;r++)if(pi[r]>=0&&pi[pi[r]]==r)ok.push(r); // a pairing both sides agree on
+ const m=ok.length;if(!m)return null;
+ const idx=new Int32Array(m0).fill(-1);ok.forEach((r,i)=>idx[r]=i);
+ const S=ok.map(r=>rs[r]),E=ok.map(r=>re[r]),P=ok.map(r=>idx[pi[r]]);
+ // piece k runs from the end of run k to the start of run k+1; after it, the outline goes on past the run paired with k+1
+ const seen=new Uint8Array(m),parts=[];
+ for(let k0=0;k0<m;k0++){if(seen[k0])continue;bn=0;let k=k0;
+  do{seen[k]=1;const a=E[k]+1,b=k+1<m?S[k+1]:S[0]+n;for(let o=a;o<b;o++){const i=(z+o)%n;put(p[2*i],p[2*i+1]);}k=P[(k+1)%m];}while(k!=k0&&!seen[k]);
+  if(bn<6)continue;const q=RB.slice(0,bn);let a2=0,L=0;const c=bn/2;
+  for(let i=0,j=c-1;i<c;j=i++){a2+=q[2*j]*q[2*i+1]-q[2*i]*q[2*j+1];L+=Math.hypot(q[2*i]-q[2*j],q[2*i+1]-q[2*j+1]);}
+  if(a2*sg>6&&a2*sg>THIN*L)parts.push(q);} // keep pieces that face the right way and are more than a sliver
+ return parts;}
 // Every tool moves every point of every ink, so a busy tray slows down. Most of its points end up in old ink stretched
 // into hairlines a pixel or two wide, kept smooth with a point every few units. Once the tray is busy, those hairlines
 // are kept with far fewer points: at that width a straighter line looks the same. Wide ink, the color you can see, keeps
@@ -840,7 +919,9 @@ let lastScan=0,hairOn=false;
 function hairAt(k,x,y){const cx=(x/PS)|0,cy=(y/PS)|0;if(cx<1||cy<1||cx>=IW-1||cy>=IH-1)return false;
  const id=k.hid;for(let r=cy-1;r<=cy+1;r++){const o=r*IW;if(idAt[o+cx-1]===id||idAt[o+cx]===id||idAt[o+cx+1]===id)return false;}return true;}
 function scan(tv){const now=performance.now(),n=inks.length;
- if(tv<HAIR_FROM||n>=0xffffff){hairOn=false;return;}if(now-lastScan<(active?3000:1500))return;lastScan=now; // the scan costs about a full paint, and hairlines change slowly
+ if(tv<HAIR_FROM||n>=0xffffff){hairOn=false;return;}if(now-lastScan<(busy()?250:1500))return;lastScan=now;
+ // the scan costs about a full paint, but it has to keep up while ink moves: a stale look once had wide ink, carried to
+ // where hairline used to be, kept as hairline (edges 16 units long), and it came out jagged
  idG.setTransform(1,0,0,1,0,0);idG.clearRect(0,0,IW,IH);idG.setTransform(1/PS,0,0,1/PS,0,0);
  for(let j=0;j<n;j++){const k=inks[j],p=k.p,id=j+1;k.hid=id;idG.beginPath();idG.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)idG.lineTo(p[i],p[i+1]);idG.closePath();
   idG.fillStyle='rgb('+(id&255)+','+(id>>8&255)+','+(id>>16)+')';idG.fill();}
@@ -850,22 +931,24 @@ function scan(tv){const now=performance.now(),n=inks.length;
  // specks: ink with many points and barely a pixel wholly its own is hairline from end to end, so it can go
  const hold=active&&active.k,keep=inks.filter((k,j)=>k===hold||shown[j+1]>2||k.p.length<120);
  if(keep.length<n){inks=keep;dirty=true;}}
-function tines(axis,spacing,z,alt,lam){
+// a shear moves each point along one axis by an amount set by where it lies on the other (byX: down by its x)
+function shear(byX,fn){const wl=cfg.walls;
  for(const k of inks){const p=k.p;
-  for(let i=0;i<p.length;i+=2){const u=axis=='v'?p[i]:p[i+1];
-   const f=u/spacing-.5,a=Math.floor(f),t0=(a+.5)*spacing,t1=t0+spacing;
-   const s0=alt&&(a&1)?-1:1,s1=alt&&((a+1)&1)?-1:1;
-   const disp=z*(s0*lam/(Math.abs(u-t0)+lam)+s1*lam/(Math.abs(u-t1)+lam));
-   if(axis=='v')p[i+1]+=disp;else p[i]+=disp;}}}
-function wave(axis,amp,period){const w=2*Math.PI/period;
- for(const k of inks){const p=k.p;for(let i=0;i<p.length;i+=2){if(axis=='v')p[i]+=amp*Math.sin(p[i+1]*w);else p[i+1]+=amp*Math.sin(p[i]*w);}}}
+  if(!wl){if(byX)for(let i=0;i<p.length;i+=2)p[i+1]+=fn(p[i]);else for(let i=0;i<p.length;i+=2)p[i]+=fn(p[i+1]);continue;}
+  for(let i=0;i<p.length;i+=2){const x=p[i],y=p[i+1];if(!walled(x,y))continue;
+   if(byX)p[i+1]=wOut(wIn(y,H)+fn(wIn(x,W)),H);else p[i]=wOut(wIn(x,W)+fn(wIn(y,H)),W);}}}
+function tines(axis,spacing,z,alt,lam){
+ shear(axis=='v',u=>{const f=u/spacing-.5,a=Math.floor(f),t0=(a+.5)*spacing,t1=t0+spacing;
+  const s0=alt&&(a&1)?-1:1,s1=alt&&((a+1)&1)?-1:1;
+  return z*(s0*lam/(Math.abs(u-t0)+lam)+s1*lam/(Math.abs(u-t1)+lam));});}
+function wave(axis,amp,period){const w=2*Math.PI/period;shear(axis!='v',u=>amp*Math.sin(u*w));}
 function chevron(axis,amp,period){ // triangle-wave shear, area-preserving
- const o=axis=='v'?0:1;
- for(const k of inks){const p=k.p;for(let i=0;i<p.length;i+=2){const t=p[i+o]/period;const tri=2*Math.abs(2*(t-Math.floor(t+.5)))-1;p[i+1-o]+=amp*tri;}}}
+ shear(axis=='v',u=>{const t=u/period;return amp*(2*Math.abs(2*(t-Math.floor(t+.5)))-1);});}
 function rotate(cx,cy,fn,reach=Infinity){ // angle depends only on distance: area-preserving; points beyond reach don't turn, so skip them cheaply
- const r2=reach*reach;
- for(const k of inks){const p=k.p;for(let i=0;i<p.length;i+=2){const dx=p[i]-cx,dy=p[i+1]-cy,q=dx*dx+dy*dy;if(q>r2)continue;const d=Math.sqrt(q);const th=fn(d);if(!th)continue;
-  const c=Math.cos(th),s=Math.sin(th);p[i]=cx+dx*c-dy*s;p[i+1]=cy+dx*s+dy*c;}}}
+ const r2=reach*reach,wl=walled(cx,cy);if(wl){cx=wIn(cx,W);cy=wIn(cy,H);}
+ for(const k of inks){const p=k.p;for(let i=0;i<p.length;i+=2){let x=p[i],y=p[i+1];if(wl){if(!walled(x,y))continue;x=wIn(x,W);y=wIn(y,H);}
+  const dx=x-cx,dy=y-cy,q=dx*dx+dy*dy;if(q>r2)continue;const d=Math.sqrt(q);const th=fn(d);if(!th)continue;
+  const c=Math.cos(th),s=Math.sin(th);x=cx+dx*c-dy*s;y=cy+dx*s+dy*c;if(wl){x=wOut(x,W);y=wOut(y,H);}p[i]=x;p[i+1]=y;}}}
 const CH=48; // vertices per chunk for spatial culling of needle strokes
 function boxes(){travel=0;for(const k of inks){const p=k.p,n=p.length/2,nc=Math.ceil(n/CH),cb=new Float32Array(nc*4);
  for(let c=0;c<nc;c++){let a=1e9,b=1e9,e=-1e9,f=-1e9;const end=Math.min(n,(c+1)*CH)*2;
@@ -873,16 +956,20 @@ function boxes(){travel=0;for(const k of inks){const p=k.p,n=p.length/2,nc=Math.
   cb[c*4]=a;cb[c*4+1]=b;cb[c*4+2]=e;cb[c*4+3]=f;}k.cb=cb;}}
 // one pass that applies several needles at once (stylus = 1, rake = 5); each needle drags nearby ink along (dx,dy)
 let travel=0; // how far needles have moved since chunk boxes were measured
-function pullMany(pts,dx,dy,lam,reach,sharp){travel+=Math.hypot(dx,dy);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of pts){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
- const st=Math.abs(dx)+Math.abs(dy)+reach+12;touch(x0-st,y0-st,x1+st,y1+st); // only points within reach of a needle move
- const mg=reach+8+travel;x0-=mg;y0-=mg;x1+=mg;y1+=mg;const np=pts.length;
+function pullMany(pts,dx,dy,lam,reach,sharp){travel+=Math.hypot(dx,dy);const wl=cfg.walls;
+ if(wl)pts=pts.map(([x,y])=>[wIn(Math.min(W-1e-3,Math.max(1e-3,x)),W),wIn(Math.min(H-1e-3,Math.max(1e-3,y)),H)]); // needles too work in the stretched tray
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of pts){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+ const st=Math.abs(dx)+Math.abs(dy)+reach+12;touch(x0-st,y0-st,x1+st,y1+st); // only points within reach of a needle move (with walls, a box a little larger than they do)
+ const np=pts.length;let mg=reach+8;x0-=mg;y0-=mg;x1+=mg;y1+=mg;
+ if(wl){x0=wOut(x0,W);x1=wOut(x1,W);y0=wOut(y0,H);y1=wOut(y1,H);} // chunk boxes are on the tray as it shows, and go stale by up to travel
+ x0-=travel;y0-=travel;x1+=travel;y1+=travel;
  for(const k of inks){const p=k.p,cb=k.cb,n=p.length/2;
   const nc=cb?cb.length/4:1;
   for(let c=0;c<nc;c++){if(cb&&(cb[c*4]>x1||cb[c*4+2]<x0||cb[c*4+1]>y1||cb[c*4+3]<y0))continue;
    const st=cb?c*CH*2:0,end=cb?Math.min(n,(c+1)*CH)*2:p.length;
-   for(let i=st;i<end;i+=2){let w=0;for(let q=0;q<np;q++){const ex=p[i]-pts[q][0],ey=p[i+1]-pts[q][1];if(ex>reach||ex<-reach||ey>reach||ey<-reach)continue;const f=lam/(Math.sqrt(ex*ex+ey*ey)+lam);w+=sharp?f*f:f;}
-    if(w){p[i]+=dx*w;p[i+1]+=dy*w;}}}}}
-
+   for(let i=st;i<end;i+=2){let x=p[i],y=p[i+1];if(wl){if(!walled(x,y))continue;x=wIn(x,W);y=wIn(y,H);}
+    let w=0;for(let q=0;q<np;q++){const ex=x-pts[q][0],ey=y-pts[q][1];if(ex>reach||ex<-reach||ey>reach||ey<-reach)continue;const f=lam/(Math.sqrt(ex*ex+ey*ey)+lam);w+=sharp?f*f:f;}
+    if(w){if(wl){p[i]=wOut(x+dx*w,W);p[i+1]=wOut(y+dy*w,H);}else{p[i]+=dx*w;p[i+1]+=dy*w;}}}}}}
 // ---------- undo / redo ----------
 const copyInk=k=>({c:k.c,a:k.a,p:k.p.slice()});
 const clone=()=>inks.map(copyInk);
@@ -1185,12 +1272,17 @@ $('delMine').onclick=()=>{histI=prints.findIndex(x=>x.id==histId);const p=prints
  prints.splice(histI,1);if(!p.auto)mineDo(st=>st.delete(p.id));renderPrints();$('liftM').classList.remove('on');};
 $('restore').onclick=()=>{const p=prints.find(x=>x.id==histId);$('liftM').classList.remove('on');if(!p)return;if(drifting)setDrift(false);finishAll();snap();inks=p.inks.map(copyInk);dirty=true;hideHint();};
 // ----- print options -----
-const PAPERS=[["Ivory (polished)","#efe5cf"],["White","#fbfaf5"],["Tea","#e4cfa6"],["Rose","#eed6cf"],["Sky","#dbe3e6"],["Sage","#dfe3cc"]];
+const PAPERS=[["Ivory (polished)","#efe5cf"],["White","#fbfaf5"],["Tea","#e4cfa6"],["Rose","#eed6cf"],["Sky","#dbe3e6"],["Sage","#dfe3cc"],["Black","#1c1b1d"]];
 const CROPS={portrait:[0,0,1000,1400],square:[0,200,1000,1000],landscape:[0,343,1000,714],strip:[325,0,350,1400]};
 const po={shape:'portrait',layout:'full',paper:null};let subject=null;
 function paperCol(){return po.paper||cfg.paper||PAPER[mode];}
 // src is either your own ink (an array of shapes) or a shared print from the gallery: {sheet: image of the whole tray, paper}
-function renderPrint(src){const [cx,cy,cw,ch]=CROPS[po.shape],sc=2100/Math.max(cw,ch),w=Math.round(cw*sc),h=Math.round(ch*sc);
+const TRIM={album:['#c49a3c','#2a2018'],'album-s':['#b7bdc4','#2b3036']}; // album frame: its rule, and the fine lines either side
+const LAYOUTS=['full','album','album-s','mount','deckle','frame'];
+function renderPrint(src){
+ if(po.layout=='deckle'||po.layout=='frame'){const L=po.layout;po.layout='full';let flat;try{flat=renderPrint(src);}finally{po.layout=L;}
+  return L=='deckle'?deckled(flat,src.sheet?src.paper:paperCol()):framed(flat);}
+ const [cx,cy,cw,ch]=CROPS[po.shape],sc=2100/Math.max(cw,ch),w=Math.round(cw*sc),h=Math.round(ch*sc);
  const sheet=src.sheet,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),pc=sheet?src.paper:paperCol(),m=Math.min(w,h),b=Math.round(m*.07);
  g.fillStyle=pc;g.fillRect(0,0,w,h);
  const tex=a=>{g.globalCompositeOperation='multiply';g.globalAlpha=a;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';};
@@ -1202,28 +1294,78 @@ function renderPrint(src){const [cx,cy,cw,ch]=CROPS[po.shape],sc=2100/Math.max(c
  else ink(0,0,w,h);
  if(!sheet)tex(.55);
  else if(po.layout=='mount'){g.save();g.beginPath();g.rect(0,0,w,h);g.rect(b,b,w-2*b,h-2*b);g.clip('evenodd');tex(.55);g.restore();} // grain on the mount border only
- if(po.layout=='album'){ // ebru margins around a plain panel with ruled gold frame, as on an album page
+ if(TRIM[po.layout]){ // ebru margins around a plain panel with a ruled gold (or silver) frame, as on an album page
+  const [tc,rc]=TRIM[po.layout];
   const bx=Math.round(m*.17),by=po.shape=='strip'?Math.round(m*.5):Math.round(m*.17);
   g.fillStyle=pc;g.fillRect(bx,by,w-2*bx,h-2*by);
   g.globalCompositeOperation='multiply';g.globalAlpha=.4;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(bx,by,w-2*bx,h-2*by);g.globalAlpha=1;g.globalCompositeOperation='source-over';
   const lw=Math.max(3,m*.006);
-  g.strokeStyle='#2a2018';g.lineWidth=lw*.5;g.strokeRect(bx-lw*2.2,by-lw*2.2,w-2*bx+lw*4.4,h-2*by+lw*4.4);
-  g.strokeStyle='#c49a3c';g.lineWidth=lw*2;g.strokeRect(bx-lw,by-lw,w-2*bx+lw*2,h-2*by+lw*2);
-  g.strokeStyle='#2a2018';g.lineWidth=lw*.5;g.strokeRect(bx+lw*.6,by+lw*.6,w-2*bx-lw*1.2,h-2*by-lw*1.2);}
+  g.strokeStyle=rc;g.lineWidth=lw*.5;g.strokeRect(bx-lw*2.2,by-lw*2.2,w-2*bx+lw*4.4,h-2*by+lw*4.4);
+  g.strokeStyle=tc;g.lineWidth=lw*2;g.strokeRect(bx-lw,by-lw,w-2*bx+lw*2,h-2*by+lw*2);
+  g.strokeStyle=rc;g.lineWidth=lw*.5;g.strokeRect(bx+lw*.6,by+lw*.6,w-2*bx-lw*1.2,h-2*by-lw*1.2);}
  if(po.layout=='mount'){g.strokeStyle='rgba(60,45,30,.25)';g.lineWidth=2;g.strokeRect(b,b,w-2*b,h-2*b);}
+ return c;}
+// draw the whole print into a box, trimmed from the middle to the box's shape (a frame or a deckle sheet shows nearly all of it)
+function fitInto(g,src,x,y,bw,bh){const s=Math.max(bw/src.width,bh/src.height),sw=bw/s,sh=bh/s;g.drawImage(src,(src.width-sw)/2,(src.height-sh)/2,sw,sh,x,y,bw,bh);}
+const lum=hex=>{const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));return .3*v[0]+.59*v[1]+.11*v[2];};
+const seeded=n=>{let sd=n%2147483646+1;return()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};}; // the same print always comes out the same
+// Deckle edge: the sheet as it comes off the bath, with the soft torn edges of handmade paper, lying on a table
+function deckled(flat,pc){const w=flat.width,h=flat.height,m=Math.min(w,h),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ g.fillStyle=lum(pc)>110?'#3a342e':'#d6d0c4';g.fillRect(0,0,w,h); // a dark table under light paper, a pale one under black
+ g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ const d=m*.05,x0=d,y0=d,x1=w-d,y1=h-d,rnd=seeded(w*7+h);
+ // the edge wanders a little in long waves and frays in short ones
+ const edge=amp=>{const pts=[],step=Math.max(4,m/220),ph=[rnd()*6.3,rnd()*6.3,rnd()*6.3,rnd()*6.3];
+  const side=(ax,ay,bx,by,nx,ny,k)=>{const L=Math.hypot(bx-ax,by-ay),n=Math.ceil(L/step);
+   const R=Array.from({length:Math.ceil(n/3)+2},()=>rnd()-.5); // fraying: random, but smooth over a few points
+   for(let i=0;i<n;i++){const t=i/n,u=t*L/m,j=Math.floor(i/3),f=(i%3)/3,e=f*f*(3-2*f),o=amp*(.55*Math.sin(u*9+ph[k])+.3*Math.sin(u*23+ph[k]*2)+.8*(R[j]+(R[j+1]-R[j])*e)+.12*(rnd()-.5));
+    pts.push([ax+(bx-ax)*t+nx*o,ay+(by-ay)*t+ny*o]);}};
+  side(x0,y0,x1,y0,0,-1,0);side(x1,y0,x1,y1,1,0,1);side(x1,y1,x0,y1,0,1,2);side(x0,y1,x0,y0,-1,0,3);
+  const p=new Path2D();p.moveTo(pts[0][0],pts[0][1]);for(const q of pts)p.lineTo(q[0],q[1]);p.closePath();return p;};
+ const fringe=edge(m*.012),sheet=edge(m*.006);
+ g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=m*.03;g.shadowOffsetY=m*.012;g.fillStyle=pc;g.fill(fringe);g.restore();
+ g.save();g.globalAlpha=.6;g.filter='blur('+Math.max(1,m/700).toFixed(1)+'px)';g.fillStyle=pc;g.fill(fringe);g.restore(); // thin fibers at the torn edge, where the ink didn't reach
+ g.save();g.clip(sheet);fitInto(g,flat,x0-m*.012,y0-m*.012,x1-x0+m*.024,y1-y0+m*.024);g.restore();
+ return c;}
+// Framed: a dark walnut molding and a cut mat, behind glass
+function framed(flat){const w=flat.width,h=flat.height,m=Math.min(w,h),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ const fw=Math.round(m*.065),mw=Math.round(m*.1),bv=Math.max(3,Math.round(m*.007)),rnd=seeded(w+h*3);
+ const wood=g.createLinearGradient(0,0,w,h);wood.addColorStop(0,'#4a3424');wood.addColorStop(.5,'#35251a');wood.addColorStop(1,'#2a1d14');g.fillStyle=wood;g.fillRect(0,0,w,h);
+ g.save();g.globalAlpha=.18;g.strokeStyle='#120b06';g.lineWidth=1;g.beginPath(); // grain along each side of the molding
+ for(let i=0;i<70;i++){const t=rnd()*fw;g.moveTo(0,t);g.lineTo(w,t+rnd()*4-2);g.moveTo(0,h-t);g.lineTo(w,h-t+rnd()*4-2);g.moveTo(t,0);g.lineTo(t+rnd()*4-2,h);g.moveTo(w-t,0);g.lineTo(w-t+rnd()*4-2,h);}
+ g.stroke();g.restore();
+ const trap=(pts,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts)g.lineTo(p[0],p[1]);g.closePath();g.fill();};
+ trap([[0,0],[w,0],[w-fw,fw],[fw,fw]],'rgba(255,240,220,.13)');trap([[0,0],[fw,fw],[fw,h-fw],[0,h]],'rgba(255,240,220,.06)'); // light from the top left
+ trap([[0,h],[fw,h-fw],[w-fw,h-fw],[w,h]],'rgba(0,0,0,.32)');trap([[w,0],[w,h],[w-fw,h-fw],[w-fw,fw]],'rgba(0,0,0,.2)');
+ g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=2;g.strokeRect(fw-1,fw-1,w-2*fw+2,h-2*fw+2);
+ g.fillStyle='#f1ede4';g.fillRect(fw,fw,w-2*fw,h-2*fw); // the mat
+ g.globalCompositeOperation='multiply';g.globalAlpha=.25;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(fw,fw,w-2*fw,h-2*fw);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ const ox=fw+mw,oy=fw+mw,ow=w-2*ox,oh=h-2*oy;
+ g.fillStyle='#fbf9f3';g.fillRect(ox-bv,oy-bv,ow+2*bv,oh+2*bv); // the mat's bevel shows its white core
+ g.fillStyle='rgba(0,0,0,.07)';g.beginPath();g.moveTo(ox-bv,oy-bv);g.lineTo(ox,oy);g.lineTo(ox,oy+oh);g.lineTo(ox-bv,oy+oh+bv);g.closePath();g.fill();
+ fitInto(g,flat,ox,oy,ow,oh);
+ const sh=m*.035; // the molding casts a little shadow on the mat
+ let gr=g.createLinearGradient(0,fw,0,fw+sh);gr.addColorStop(0,'rgba(0,0,0,.28)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(fw,fw,w-2*fw,sh);
+ gr=g.createLinearGradient(fw,0,fw+sh,0);gr.addColorStop(0,'rgba(0,0,0,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(fw,fw,sh,h-2*fw);
+ gr=g.createLinearGradient(fw,fw,w*.75,h*.55);gr.addColorStop(0,'rgba(255,255,255,.07)');gr.addColorStop(.5,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(fw,fw,w-2*fw,h-2*fw); // glass
  return c;}
 function showPrint(){if(!subject)return;resetShare();const c=renderPrint(subject);$('out').src=c.toDataURL('image/jpeg',.92);
  const [, ,cw,ch]=CROPS[po.shape];pressEl.style.setProperty('--ar',(cw/ch).toFixed(4));}
-function drawOpts(){for(const [id,key] of [['oshape','shape'],['olayout','layout']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==po[key]));
+function drawOpts(){const lay=TRIM[po.layout]?'album':po.layout;
+ $('oshape').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==po.shape));
+ $('olayout').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==lay));
+ $('otrim').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==po.layout));$('trimRow').hidden=lay!='album';
  $('opaper').innerHTML=PAPERS.map(p=>`<button class="pdot" style="background:${p[1]}" data-v="${p[1]}" aria-label="${p[0]} paper" aria-pressed="${p[1]==paperCol()}"></button>`).join('');
  // the folded summary line says what is chosen now; a shared print keeps its maker's paper, so only shape and layout show
  const shared=!!(subject&&subject.sheet),pick=id=>($(id).querySelector('[aria-pressed=true]')||{}).textContent||'',pp=PAPERS.find(p=>p[1]==paperCol());
  $('pfl').textContent=shared?'Shape & layout':'Shape, layout & paper';
- $('pfv').textContent=[pick('oshape'),pick('olayout'),shared||!pp?'':pp[0].replace(/ (.*)/,'')].filter(Boolean).join(' · ');}
+ $('pfv').textContent=[pick('oshape'),po.layout=='album-s'?'Silver album':pick('olayout'),shared||!pp?'':pp[0].replace(/ (.*)/,'')].filter(Boolean).join(' · ');}
 // the format options start open only where there is room for them (or when a shared print is opened to re-cut)
 function fmtOpen(force){$('pfmt').open=!!force||(innerHeight>=820&&innerWidth>=560);}
-for(const [id,key] of [['oshape','shape'],['olayout','layout'],['opaper','paper']])
- $(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;po[key]=b.dataset.v;drawOpts();showPrint();});
+let trim='album'; // Album remembers gold or silver
+for(const [id,key] of [['oshape','shape'],['olayout','layout'],['otrim','layout'],['opaper','paper']])
+ $(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;let v=b.dataset.v;
+  if(id=='otrim')trim=v;else if(v=='album')v=trim;po[key]=v;drawOpts();showPrint();});
 function lift(){rustle();restorePo();unprinted=false;shareGal=null;
  const c=document.createElement('canvas');c.width=600;c.height=840;paper(c.getContext('2d'),c.width,c.height,paperCol());
  const tc=document.createElement('canvas');tc.width=180;tc.height=252;tc.getContext('2d').drawImage(c,0,0,180,252);
@@ -1334,7 +1476,7 @@ function openSimple(p){$('galM').dataset.i=gal.indexOf(p);$('galImg').src=p.url;
 async function openShared(p){if(!p.sheetUrl){openSimple(p);return;}shareGal=p;
  const im=new Image();try{await loadImg(im,p.sheetUrl);}catch(_){openSimple(p);return;}
  if(!poSaved)poSaved={...po};
- po.shape=CROPS[p.shape]?p.shape:'portrait';po.layout=['full','album','mount'].includes(p.layout)?p.layout:'full';
+ po.shape=CROPS[p.shape]?p.shape:'portrait';po.layout=LAYOUTS.includes(p.layout)?p.layout:'full';
  subject={sheet:im,paper:/^#[0-9a-f]{6}$/i.test(p.paper||'')?p.paper:PAPER.period};
  printT.forEach(clearTimeout);fmtOpen(true);drawOpts();$('opaper').closest('.prow').hidden=true;showPrint();pressEl.className='press done';
  cap.textContent=byline(p);$('clearAfter').hidden=true;$('keep').hidden=true;$('restore').hidden=true;$('delMine').hidden=true;$('liftM').classList.add('on');}
@@ -1459,7 +1601,7 @@ $('aboutB').onclick=()=>$('aboutM').classList.add('on');
 // ----- settings -----
 $('waterSeg').innerHTML=Object.entries(WATERS).map(([k,v])=>`<button data-v="${k}"><i${v.grid?' class="gridsw"':` style="background:linear-gradient(160deg,${v.g[0]},${v.g[2]})"`}></i>${v.n}</button>`).join('');
 function drawSet(){$('sndSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==sound));
- $('calmT').setAttribute('aria-checked',cfg.calm);$('tipsT').setAttribute('aria-checked',cfg.tips);
+ $('calmT').setAttribute('aria-checked',cfg.calm);$('wallsT').setAttribute('aria-checked',cfg.walls);$('tipsT').setAttribute('aria-checked',cfg.tips);
  try{$('setName').value=localStorage.getItem('ebru-name')||'';}catch(_){}
  $('setPaper').innerHTML=`<button class="auto" data-v="" aria-pressed="${!cfg.paper}" title="Ivory for Period colors, white for the others">Match colors</button>`+PAPERS.map(p=>`<button class="pdot" style="background:${p[1]}" data-v="${p[1]}" aria-label="${p[0]} paper" title="${p[0]}" aria-pressed="${p[1]==cfg.paper}"></button>`).join('');
  for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==cfg[key]));
@@ -1472,6 +1614,7 @@ $('setB').onclick=$('setB2').onclick=()=>{drawSet();$('setM').classList.add('on'
 $('viscSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg.visc=b.dataset.v;visc=VISC[cfg.visc];saveCfg();drawSet();});
 $('waterSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg.water=b.dataset.v;saveCfg();drawSet();if(cv.width)makeBase(cv.width,cv.height);dirty=true;});
 $('sndSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;setSound(+b.dataset.v);drawSet();});
+$('wallsT').onclick=()=>{cfg.walls=!cfg.walls;saveCfg();drawSet();};
 $('calmT').onclick=()=>{cfg.calm=!cfg.calm;RM=RMsys||cfg.calm;saveCfg();drawSet();dirty=true;};
 $('tipsT').onclick=()=>{cfg.tips=!cfg.tips;saveCfg();drawSet();clearTimeout(hintT);hint.classList.remove('flash');showHint();};
 $('setName').addEventListener('input',e=>{try{localStorage.setItem('ebru-name',e.target.value.trim().slice(0,40));}catch(_){}});
