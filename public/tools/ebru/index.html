@@ -253,8 +253,10 @@ input[type=range]{flex:1;accent-color:var(--gold);height:30px;margin:0}
 .inknote{font-size:14px;color:var(--mute);font-style:italic;line-height:1.2}
 .turnseg{margin-left:auto}
 /* the flower button beside the ink, and the sheet it opens: a tile for each flower */
-#p-hand .inkrow{flex-wrap:wrap;row-gap:6px} /* on narrow phones the flower button takes its own line rather than squeeze the inks */
-.flowerb{margin-left:auto;flex:none}.flowerb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.flowerb{flex:none} /* everything about the flower is in its sheet, so the row holds just this button and Size stays in view */
+.flowerb .fd{width:16px;height:16px;margin-left:-2px}.flowerb .fd.r2{margin-left:-9px}
+.fcolors{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fcolors>span{color:var(--mute);font-size:14px;width:52px}.flowerb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .flowerb .chev{width:16px;height:16px;opacity:.7}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
 .fgrid .tile[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
@@ -482,7 +484,7 @@ body.cb .pgrid .nonec{align-self:start}
 
     <div class="panel" id="p-hand" role="tabpanel">
       <div class="strip" id="hand"></div>
-      <div class="meta inkrow"><button class="inkpick" id="inkPick"><span class="inkdot"></span><span id="inkName"></span></button><button class="inkpick" id="ring2B" hidden>with<span class="inkdot r2"></span><span id="ring2Name">Auto</span></button><span class="inknote" id="inkNote" hidden>This tool moves the water; it adds no ink.</span><button class="inkpick flowerb" id="flowerB" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" id="flowerIc"></svg><span id="flowerName">Tulip</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="seg turnseg" id="turnSeg" role="group" aria-label="Swirl direction" hidden><button data-v="1" aria-pressed="true" aria-label="Turn clockwise" title="Turn clockwise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/></svg><span>Clockwise</span></button><button data-v="-1" aria-pressed="false" aria-label="Turn counter-clockwise" title="Turn counter-clockwise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4.5h4.5"/></svg><span>Counter</span></button></div></div>
+      <div class="meta inkrow"><button class="inkpick" id="inkPick"><span class="inkdot"></span><span id="inkName"></span></button><button class="inkpick" id="ring2B" hidden>with<span class="inkdot r2"></span><span id="ring2Name">Auto</span></button><span class="inknote" id="inkNote" hidden>This tool moves the water; it adds no ink.</span><button class="inkpick flowerb" id="flowerB" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" id="flowerIc"></svg><span id="flowerName">Tulip</span><span class="inkdot fd" aria-hidden="true"></span><span class="inkdot r2 fd" aria-hidden="true"></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="seg turnseg" id="turnSeg" role="group" aria-label="Swirl direction" hidden><button data-v="1" aria-pressed="true" aria-label="Turn clockwise" title="Turn clockwise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/></svg><span>Clockwise</span></button><button data-v="-1" aria-pressed="false" aria-label="Turn counter-clockwise" title="Turn counter-clockwise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4.5h4.5"/></svg><span>Counter</span></button></div></div>
       <div class="meta csl"><label>Size <input type="range" id="size2" min="0.5" max="4" step="0.05" value="1" aria-label="Tool size"></label><label class="cnt" id="cntL" hidden><span id="cntT">Rings</span> <input type="range" id="cnt" min="2" max="24" step="1" value="8"><output id="cntV" for="cnt">8</output></label></div>
     </div>
 
@@ -578,7 +580,7 @@ body.cb .pgrid .nonec{align-self:start}
 </div>
 
 <div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickT">
-  <div class="pcard"><div class="ptitle" id="pickT"></div><div class="pgrid" id="pgrid"></div><div class="pallist" id="palList" hidden></div><div class="fgrid" id="flowerGrid" hidden></div></div>
+  <div class="pcard"><div class="ptitle" id="pickT"></div><div class="pgrid" id="pgrid"></div><div class="pallist" id="palList" hidden></div><div id="flowerSheet" hidden><div class="fgrid" id="flowerGrid"></div><div class="fcolors"><span>Colors</span><button class="inkpick" id="fInk"><span class="inkdot"></span><span id="fInkName"></span></button><button class="inkpick" id="fRing">with<span class="inkdot r2"></span><span id="fRingName">Auto</span></button></div></div></div>
 </div>
 
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourT" aria-describedby="tourX">
@@ -596,7 +598,7 @@ body.cb .pgrid .nonec{align-self:start}
     <p><b>Top bar.</b> Undo and Redo step back and forward (Ctrl+Z and Ctrl+Shift+Z on a computer). Clear empties the tray to fresh water; you can undo it. Lift print makes a print.</p>
     <p><b>Ink.</b> Pick a pigment and tap the tray. Sprinkle the tray covers the whole tray in drops of that color; sprinkle three or four, largest size first, for your own battal. The palette button beside Size switches between Period (historical pigments), Modern (bright colors), Primary (bold red, yellow, blue and friends), Neon (glowing colors, printed on black paper), Pastel (soft colors), Colorblind (colors that stay easy to tell apart, each named in the color sheet) and Your colors. + mixes your own: each one goes first in Your colors, which keeps your last 12. To remove some, tap the pencil after + and tap each color with an &times;, then the check; or clear them all from the palette list. Opacity sets how solid new ink is; lower lets the water, and the paper of a print, show through. Clear water, after the colors, drops plain water: it pushes the colors aside and leaves bare water, with any tool that lays ink.</p>
     <p><b>Settings</b> (the gear). Sound: off, on, or on with gentle water sounds. Water sets how thin or thick the size is: thin water spreads drops wider and lets tools pull further. Tray color changes the water behind the ink: sea glass, pale, plain white, white with grey grid lines to help place your drops (the grid never shows on a print), or black. Tray walls make ink press against the sides instead of floating off. Calm water stills the moving light and ripples, and Tips on the tray hides the hints. Your name is filled in when you share. Paper, Shape and layout set what new prints start as; Saved picture size Large makes a bigger picture for printing; Clear all removes the prints kept on this device. Auto mode has its own colors, pace and timing, and can keep the screen on while it runs. Reset settings puts everything back as it started.</p>
-    <p><b>Tools.</b> Drop: tap, or hold to spread. Stylus: drag one needle. Rake: drag a row of tines, each drawing its own line; set how many beside Size. Swirl: hold to turn the water, clockwise or counter-clockwise (pick beside the ink). Mist: drag to spray fine drops. Rings: tap for concentric drops in your ink and a second color (pick it with the &ldquo;with&rdquo; button, or leave it on Auto), and set how many rings a tap lays (up to 24) beside Size; pull a stylus through the middle for a tulip. Drop, Mist and Rings lay ink and show its color; Stylus, Rake and Swirl only move the water. Size sets the scale of all of them. Flower: tap for a flower in the ink and its ring color; the button beside the ink chooses which: tulip, carnation (from above or the side), rose, hyacinth, daisy, or a leaf to set beside them.</p>
+    <p><b>Tools.</b> Drop: tap, or hold to spread. Stylus: drag one needle. Rake: drag a row of tines, each drawing its own line; set how many beside Size. Swirl: hold to turn the water, clockwise or counter-clockwise (pick beside the ink). Mist: drag to spray fine drops. Rings: tap for concentric drops in your ink and a second color (pick it with the &ldquo;with&rdquo; button, or leave it on Auto), and set how many rings a tap lays (up to 24) beside Size; pull a stylus through the middle for a tulip. Drop, Mist and Rings lay ink and show its color; Stylus, Rake and Swirl only move the water. Size sets the scale of all of them. Flower: tap for a flower in the ink and its ring color; the flower button chooses which, and its two colors: tulip, carnation (from above or the side), rose, hyacinth, daisy, or a leaf to set beside them.</p>
     <p><b>Combs.</b> Pick a direction, set the tine spacing and strength, then tap a comb to draw it through the whole tray. Nest makes a grid of small swirls, the bülbül yuvası (nightingale&rsquo;s nest).</p>
     <p><b>Recipes.</b> Choose a pattern, set the four layer colors (layer 1 is the largest drops; tap a color to change it, or Shuffle for another set), and tap Make it. It starts on a fresh tray. Peacock gives rows of fans, Nest a grid of swirls, and Tulips a garden of tulips over gelgit.</p>
     <p><b>Auto mode.</b> Switch it on, confirm that the water can be cleared, and the tray marbles itself: it sprinkles a battal, then makes one of the recipes, improvises with the combs, or works the water by hand with swirls, rings, tulips, needle and rake lines and mist; it lifts a print into Gallery &rsaquo; Yours for this visit, and starts again. Tap the tray or the switch to stop. Settings sets its colors (this palette, or all of them), its pace, and how long each print shows.</p>
@@ -711,14 +713,15 @@ function ringOther(){const L=LIGHT[mode];return ring2||(color==L?DARK[mode]:L);}
 const pigOf=c=>c==WATER?'rgba(205,228,225,.55)':c; // clear water shows as a pale, see-through dot
 function syncInk(name){if(name)inkLabel=name;const r=document.documentElement.style;r.setProperty('--pig',pigOf(color));r.setProperty('--pig2',pigOf(ringOther()));
  $('inkName').textContent=inkLabel;$('inkPick').setAttribute('aria-label',`Ink color: ${inkLabel}. Tap to change`);
- $('ring2Name').textContent=ring2?ring2Label:'Auto';$('ring2B').setAttribute('aria-label',`Rings alternate with: ${ring2?ring2Label:'Auto'}. Tap to change`);}
+ $('ring2Name').textContent=ring2?ring2Label:'Auto';$('ring2B').setAttribute('aria-label',`Rings alternate with: ${ring2?ring2Label:'Auto'}. Tap to change`);
+ if(flowersReady)syncFlower();} // the flower button shows the colors too, once it exists
 // the count beside Size: how many rings a tap lays (Rings) or how many tines the rake has
 let ringN=8,rakeN=7;
 const CNT={rings:{t:'Rings',min:2,max:24,get:()=>ringN,set:v=>ringN=v},rake:{t:'Tines',min:3,max:12,get:()=>rakeN,set:v=>rakeN=v}};
 function syncCnt(){const c=CNT[tool];$('cntL').hidden=!c;if(!c)return;const s=$('cnt');s.min=c.min;s.max=c.max;s.value=c.get();
  $('cntT').textContent=c.t;$('cntV').textContent=c.get();s.setAttribute('aria-label',tool=='rings'?'Rings per tap':'Number of tines');}
 $('cnt').addEventListener('input',e=>{const c=CNT[tool];if(!c)return;const v=Math.round(+e.target.value);c.set(v);$('cntV').textContent=v;peek();});
-function syncTool(){$('ring2B').hidden=tool!='rings'&&tool!='flower';$('flowerB').hidden=tool!='flower';$('inkNote').hidden=!!INKY[tool];$('inkPick').hidden=tool=='swirl';$('turnSeg').hidden=tool!='swirl';syncCnt();}
+function syncTool(){$('ring2B').hidden=tool!='rings';$('flowerB').hidden=tool!='flower';$('inkNote').hidden=!!INKY[tool];$('inkPick').hidden=tool=='swirl'||tool=='flower';$('turnSeg').hidden=tool!='swirl';syncCnt();}
 // Which flower the Flower tool makes: the button beside the ink shows it and opens a sheet with one tile for each.
 const FLOWERS=[["tulip","Tulip","flower"],["carnation","Carnation","carnTop"],["carnation2","Carnation, side","carnSide"],["rose","Rose","rose"],
  ["hyacinth","Hyacinth","hyacinth"],["daisy","Daisy","daisy"],["leaf","Leaf","leaf"]];
@@ -728,11 +731,18 @@ const FTIPS={tulip:'Tulip (lale): a striped cup with three petal tips, on a stem
  leaf:'Leaf: the ink, pointed, with a vein of the ring color, to set beside your flowers'};
 let flowerKind='tulip';
 function syncFlower(){const f=FLOWERS.find(f=>f[0]==flowerKind);$('flowerIc').innerHTML=I[f[2]];$('flowerName').textContent=f[1];
- $('flowerB').setAttribute('aria-label','Flower: '+f[1]+'. Tap to choose another');}
-syncFlower();
-$('flowerB').onclick=()=>{pickFor='flower';$('pickT').textContent='Flower';$('pgrid').hidden=true;$('palList').hidden=true;$('flowerGrid').hidden=false;
+ $('flowerB').setAttribute('aria-label','Flower: '+f[1]+', in '+inkLabel+(ringOther()?' with '+(ring2?ring2Label:'Auto'):'')+'. Tap to change the flower or its colors');}
+var flowersReady=true;syncFlower(); // var, so syncInk (which runs earlier) finds it unset rather than unreachable
+// the flower sheet holds all of the Flower tool: which flower, and its two colors. A color is chosen on the color
+// sheet, which then comes back here.
+let backToFlower=false;
+function openFlowers(){pickFor='flower';$('pickT').textContent='Flower';$('pgrid').hidden=true;$('palList').hidden=true;$('flowerSheet').hidden=false;
+ $('fInkName').textContent=inkLabel;$('fRingName').textContent=ring2?ring2Label:'Auto';
  $('flowerGrid').innerHTML=FLOWERS.map(f=>`<button class="tile" data-f="${f[0]}" title="${FTIPS[f[0]]}" aria-pressed="${f[0]==flowerKind}"><svg viewBox="0 0 24 24">${I[f[2]]}</svg><span>${f[1]}</span></button>`).join('');
- $('picker').classList.add('on');$('flowerGrid').querySelector('[aria-pressed=true]').focus();};
+ $('picker').classList.add('on');$('flowerGrid').querySelector('[aria-pressed=true]').focus();}
+$('flowerB').onclick=openFlowers;
+$('fInk').onclick=()=>{backToFlower=true;pickColor('ink','Flower color',color,waterSw(color));};
+$('fRing').onclick=()=>{backToFlower=true;pickColor('ring2','Flower ring color',ring2,waterSw(ring2)+'<button class="nonec" data-c="">Auto</button>');};
 $('flowerGrid').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;flowerKind=b.dataset.f;syncFlower();$('picker').classList.remove('on');peek();});
 // which way Swirl turns the water: 1 clockwise, -1 counter-clockwise
 let swirlDir=1;
@@ -786,7 +796,7 @@ swatches();
 function drawPalList(){$('palList').innerHTML=['period','modern','primary','neon','pastel','distinct','yours'].map(k=>{const L=k=='yours'?yoursInk():PALS[k];
   return '<button class="palrow" data-v="'+k+'" aria-pressed="'+(k==view)+'"><b>'+PALINFO[k][0]+'</b><span class="palz">'+dotsOf(L,8)+'</span><small>'+(k=='yours'&&!L.length?'Empty for now. Mix a color with + and it&rsquo;s kept here.':PALINFO[k][1])+'</small></button>';}).join('')+
  (customs.length?'<button class="palclr" id="palClr">Clear your colors</button>':'');}
-$('palB').onclick=()=>{pickFor='pal';$('pickT').textContent='Palette';$('pgrid').hidden=true;$('palList').hidden=false;$('flowerGrid').hidden=true;drawPalList();$('picker').classList.add('on');
+$('palB').onclick=()=>{pickFor='pal';$('pickT').textContent='Palette';$('pgrid').hidden=true;$('palList').hidden=false;$('flowerSheet').hidden=true;drawPalList();$('picker').classList.add('on');
  $('palList').closest('.pcard').scrollTop=0;$('palList').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});};
 $('palList').addEventListener('click',e=>{
  if(e.target.id=='palClr'){if(!confirm('Clear your '+customs.length+' mixed color'+(customs.length==1?'':'s')+'? This can’t be undone.'))return;
@@ -1154,7 +1164,7 @@ $('slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b)
  $('pgrid').innerHTML=allInk().map(p=>`<button class="sw" style="background:${p[1]}" data-c="${p[1]}" aria-label="${p[0]}" aria-pressed="${slots[pickI]==p[1]}"></button>`).join('')+(pickI>0?'<button class="nonec" data-c="">None</button>':'');
  $('picker').classList.add('on');});
 // the same color sheet also picks the ink (from the Tools tab) and what Rings alternate with
-function pickColor(forWhat,title,current,extra){pickFor=forWhat;$('pgrid').hidden=false;$('palList').hidden=true;$('flowerGrid').hidden=true;$('pickT').textContent=title;
+function pickColor(forWhat,title,current,extra){pickFor=forWhat;$('pgrid').hidden=false;$('palList').hidden=true;$('flowerSheet').hidden=true;$('pickT').textContent=title;
  $('pgrid').innerHTML=allInk().map(p=>`<button class="sw" style="background:${p[1]}" data-c="${p[1]}" aria-label="${p[0]}" aria-pressed="${current==p[1]}"></button>`).join('')+(extra||'');
  $('picker').classList.add('on');}
 const waterSw=cur=>'<button class="sw water" data-c="'+WATER+'" aria-label="Clear water" title="Clear water" aria-pressed="'+(cur==WATER)+'"></button>';
@@ -1164,8 +1174,9 @@ $('pgrid').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
  if(pickFor=='ink'){if(!c)return;color=c;drawSw(c);$('cname').textContent=nm;syncInk(nm);}
  else if(pickFor=='ring2'){ring2=c||null;ring2Label=nm;syncInk();}
  else{slots[pickI]=c||null;drawSlots();}
+ if(backToFlower){backToFlower=false;openFlowers();return;} // a flower's color: back to the flower sheet
  $('picker').classList.remove('on');});
-$('picker').addEventListener('click',e=>{if(e.target.id=='picker')$('picker').classList.remove('on');});
+$('picker').addEventListener('click',e=>{if(e.target.id=='picker'){$('picker').classList.remove('on');backToFlower=false;}});
 $('shuffle').onclick=resetSlots;
 $('go').onclick=()=>{settleNow();if(busy())return;const set=slots.filter(Boolean);if(!set.length)return;
  snap();hideHint();inks=[];dirty=true;for(const op of RECIPE[recipe](set))queue.push(op);};
@@ -1175,7 +1186,7 @@ $('hand').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)r
 syncTool();
 
 // ---------- pointer ----------
-const HINTS={drop:"tap to drop ink · hold to let it spread",stylus:"drag a needle through the ink",rake:"drag a row of tines through the ink",swirl:"hold to turn the water · drag to move",mist:"drag to spray fine drops",rings:"tap for concentric rings",flower:"tap for a flower · choose which beside the ink"};
+const HINTS={drop:"tap to drop ink · hold to let it spread",stylus:"drag a needle through the ink",rake:"drag a row of tines through the ink",swirl:"hold to turn the water · drag to move",mist:"drag to spray fine drops",rings:"tap for concentric rings",flower:"tap for a flower · pick which, and its colors, below"};
 // data-fresh marks an untouched tray: the hint shows, and so does the "See the gallery" button
 function showHint(){hint.textContent=HINTS[tool];hint.style.opacity=inks.length||!cfg.tips?0:1;document.body.toggleAttribute('data-fresh',!inks.length);}
 function hideHint(){clearTimeout(hintT);hint.classList.remove('flash');hint.style.opacity=0;document.body.removeAttribute('data-fresh');}
