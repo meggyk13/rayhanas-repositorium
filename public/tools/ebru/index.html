@@ -110,6 +110,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",system-
 .palrow b{font:700 17px "Alegreya Sans",sans-serif}
 .palrow small{grid-column:1/-1;color:var(--mute);font-size:14px;line-height:1.3}
 .palrow .palz i{width:18px;height:18px;margin-left:-6px}
+/* short phones (iPhone SE): the sheet scrolls, and its rows sit closer so most of them show at once */
+@media(max-height:700px){.pallist{gap:6px}.palrow{padding:7px 12px;gap:2px 12px}.palrow small{font-size:13px;line-height:1.25}.ptitle{margin-bottom:6px}}
 .palclr{justify-self:end;min-height:36px;padding:0 6px;border:0;background:none;color:#e79a8a;font:500 14px "Alegreya Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .swnote{align-self:center;flex:none;max-width:210px;color:var(--mute);font:italic 15px/1.2 Amiri,serif;padding:0 4px}
 .dpad .ib{height:40px}
@@ -279,7 +281,7 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .picker{position:fixed;inset:0;z-index:6;display:none;align-items:flex-end;justify-content:center;background:rgba(15,10,7,.55)}
 .picker.on{display:flex}
-.pcard{width:100%;max-width:600px;background:var(--wood);border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.pcard{width:100%;max-width:600px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--wood);border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);box-shadow:0 -10px 30px rgba(0,0,0,.5)}
 .ptitle{font:700 22px Amiri,serif;margin-bottom:10px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:10px;justify-items:center}
 .pgrid .sw{width:46px;height:46px}
@@ -727,7 +729,8 @@ swatches();
 function drawPalList(){$('palList').innerHTML=['period','modern','primary','neon','pastel','distinct','yours'].map(k=>{const L=k=='yours'?yoursInk():PALS[k];
   return '<button class="palrow" data-v="'+k+'" aria-pressed="'+(k==view)+'"><b>'+PALINFO[k][0]+'</b><span class="palz">'+dotsOf(L,8)+'</span><small>'+(k=='yours'&&!L.length?'Empty for now. Mix a color with + and it&rsquo;s kept here.':PALINFO[k][1])+'</small></button>';}).join('')+
  (customs.length?'<button class="palclr" id="palClr">Clear your colors</button>':'');}
-$('palB').onclick=()=>{pickFor='pal';$('pickT').textContent='Palette';$('pgrid').hidden=true;$('palList').hidden=false;drawPalList();$('picker').classList.add('on');};
+$('palB').onclick=()=>{pickFor='pal';$('pickT').textContent='Palette';$('pgrid').hidden=true;$('palList').hidden=false;drawPalList();$('picker').classList.add('on');
+ $('palList').closest('.pcard').scrollTop=0;$('palList').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});};
 $('palList').addEventListener('click',e=>{
  if(e.target.id=='palClr'){if(!confirm('Clear your '+customs.length+' mixed color'+(customs.length==1?'':'s')+'? This can’t be undone.'))return;
   customs=[];saveYours();if(view=='yours'){view=mode;saveView();swatches();}else syncPal();drawPalList();return;}
