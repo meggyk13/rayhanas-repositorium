@@ -283,11 +283,14 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .pfmt[open]{padding-bottom:10px}
 .pfmt summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-size:15px;color:var(--ink)}
 .pfmt summary::-webkit-details-marker{display:none}
-.pfmt summary::after{content:"";width:8px;height:8px;margin-left:auto;flex:none;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
-.pfmt[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+/* closed, the box has to say it opens: a tinted box and a gold Change pill (Jude missed the old small arrow) */
+.pfmt:not([open]){background:rgba(210,172,85,.07);border-color:rgba(210,172,85,.4)}
+.pfmt summary::after{content:"Change";margin-left:auto;flex:none;padding:5px 13px;border-radius:15px;border:1px solid rgba(210,172,85,.55);background:rgba(210,172,85,.16);color:var(--gold);font:600 13px "Alegreya Sans",sans-serif;letter-spacing:.02em}
+.pfmt[open] summary::after{content:"Done";background:none;border-color:var(--line);color:var(--mute)}
+.pfmt:not([open]) summary:hover::after{background:rgba(210,172,85,.28)}
 .pfmt summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
 .pfl{white-space:nowrap;flex:none}
-.pfv{min-width:0;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfv{min-width:0;color:var(--ink);opacity:.75;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plinks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px}
 .lnk{min-height:40px;padding:0 10px;border:0;background:none;color:var(--mute);font:500 15px "Alegreya Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.25);cursor:pointer}
 .lnk.warn{color:#e79a8a}
@@ -305,6 +308,7 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .prow>span{width:52px;flex:none;font-size:14px;color:var(--mute)}
 .prow .seg{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .prow .seg button{padding:0 4px}
+@media(max-width:380px){.prow .seg button{padding:0 2px;font-size:13px}}
 .pdots{display:flex;gap:8px;flex-wrap:wrap}
 .pdot{width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,0,0,.35);cursor:pointer}
 .pdot[data-v="#1c1b1d"]{border-color:rgba(255,255,255,.4)} /* black paper shows against the dark panels */
@@ -477,7 +481,8 @@ body.cb .pgrid .nonec{align-self:start}
     <details class="pfmt" id="pfmt"><summary><span class="pfl" id="pfl">Shape, layout &amp; paper</span><span class="pfv" id="pfv"></span></summary>
     <div class="popts" id="popts">
       <div class="prow"><span>Shape</span><div class="seg" id="oshape"><button data-v="portrait">Portrait</button><button data-v="square">Square</button><button data-v="landscape">Wide</button><button data-v="strip">Strip</button></div></div>
-      <div class="prow"><span>Layout</span><div class="seg" id="olayout"><button data-v="full">Full</button><button data-v="album">Album</button><button data-v="mount">Mounted</button></div></div>
+      <div class="prow"><span>Layout</span><div class="seg" id="olayout"><button data-v="full">Full</button><button data-v="album">Album</button><button data-v="mount">Mount</button><button data-v="deckle">Deckle</button><button data-v="frame">Frame</button></div></div>
+      <div class="prow" id="trimRow" hidden><span>Trim</span><div class="seg" id="otrim"><button data-v="album">Gold</button><button data-v="album-s">Silver</button></div></div>
       <div class="prow"><span>Paper</span><div class="pdots" id="opaper"></div></div>
     </div>
     </details>
@@ -547,7 +552,7 @@ body.cb .pgrid .nonec{align-self:start}
     <p><b>Combs.</b> Pick a direction, set the tine spacing and strength, then tap a comb to draw it through the whole tray.</p>
     <p><b>Recipes.</b> Choose a pattern, set the four layer colors (layer 1 is the largest drops; tap a color to change it, or Shuffle for another set), and tap Make it. It starts on a fresh tray.</p>
     <p><b>Auto mode.</b> Switch it on, confirm that the water can be cleared, and the tray marbles itself: it sprinkles, combs, lifts a print into Gallery &rsaquo; Yours for this visit, and starts again. Tap the tray or the switch to stop. Settings sets its pace and how long each print shows.</p>
-    <p><b>Printing.</b> Lift print lays a sheet on the water and shows the print. Under Shape, layout &amp; paper, choose a shape, a layout (full, album page with a ruled center panel, or mounted) and a paper color, then Share: Save to Photos or Download keep the picture, and once a print is in the gallery, Share can also send its link by Messages, WhatsApp, Facebook, Pinterest or email (More apps opens your phone&rsquo;s full list). You can also press and hold the print to save it. Start over clears the tray; Keep editing goes back to it. Gallery &rsaquo; Yours keeps your newest 24 prints on this device, even after you close the page; open one to remove it.</p>
+    <p><b>Printing.</b> Lift print lays a sheet on the water and shows the print. Under Shape, layout &amp; paper, choose a shape, a layout (full, album page with a ruled gold or silver center panel, mounted, a deckle-edged sheet, or framed) and a paper color, then Share: Save to Photos or Download keep the picture, and once a print is in the gallery, Share can also send its link by Messages, WhatsApp, Facebook, Pinterest or email (More apps opens your phone&rsquo;s full list). You can also press and hold the print to save it. Start over clears the tray; Keep editing goes back to it. Gallery &rsaquo; Yours keeps your newest 24 prints on this device, even after you close the page; open one to remove it.</p>
     <p><b>Gallery.</b> Add to gallery shares a print with everyone. You can give it a title and your name; both are optional. Prints are kept for as long as there&rsquo;s room, each with the date and time it was made. Gallery &rsaquo; Everyone&rsquo;s shows the latest 24; the gallery page has them all. There anyone can heart the prints they like, sort them newest, oldest or most hearted, and show only prints in one or two color families (blues, or reds with blues, say). Open anyone&rsquo;s print to cut it to another shape or layout and download it; the design and paper stay as its maker made them.</p>
     <p class="fn">1. Shufang Lu, Aubrey Jaffer, Xiaogang Jin, Hanli Zhao, and Xiaoyang Mao, &ldquo;Mathematical Marbling,&rdquo; <i>IEEE Computer Graphics and Applications</i> 32, no. 6 (2012): 26&ndash;35, <a href="https://doi.org/10.1109/MCG.2011.51">https://doi.org/10.1109/MCG.2011.51</a>.</p>
     <p style="text-align:center"><button class="btn" data-close>Back to the tray</button></p>
@@ -1272,7 +1277,12 @@ const CROPS={portrait:[0,0,1000,1400],square:[0,200,1000,1000],landscape:[0,343,
 const po={shape:'portrait',layout:'full',paper:null};let subject=null;
 function paperCol(){return po.paper||cfg.paper||PAPER[mode];}
 // src is either your own ink (an array of shapes) or a shared print from the gallery: {sheet: image of the whole tray, paper}
-function renderPrint(src){const [cx,cy,cw,ch]=CROPS[po.shape],sc=2100/Math.max(cw,ch),w=Math.round(cw*sc),h=Math.round(ch*sc);
+const TRIM={album:['#c49a3c','#2a2018'],'album-s':['#b7bdc4','#2b3036']}; // album frame: its rule, and the fine lines either side
+const LAYOUTS=['full','album','album-s','mount','deckle','frame'];
+function renderPrint(src){
+ if(po.layout=='deckle'||po.layout=='frame'){const L=po.layout;po.layout='full';let flat;try{flat=renderPrint(src);}finally{po.layout=L;}
+  return L=='deckle'?deckled(flat,src.sheet?src.paper:paperCol()):framed(flat);}
+ const [cx,cy,cw,ch]=CROPS[po.shape],sc=2100/Math.max(cw,ch),w=Math.round(cw*sc),h=Math.round(ch*sc);
  const sheet=src.sheet,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),pc=sheet?src.paper:paperCol(),m=Math.min(w,h),b=Math.round(m*.07);
  g.fillStyle=pc;g.fillRect(0,0,w,h);
  const tex=a=>{g.globalCompositeOperation='multiply';g.globalAlpha=a;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';};
@@ -1284,28 +1294,78 @@ function renderPrint(src){const [cx,cy,cw,ch]=CROPS[po.shape],sc=2100/Math.max(c
  else ink(0,0,w,h);
  if(!sheet)tex(.55);
  else if(po.layout=='mount'){g.save();g.beginPath();g.rect(0,0,w,h);g.rect(b,b,w-2*b,h-2*b);g.clip('evenodd');tex(.55);g.restore();} // grain on the mount border only
- if(po.layout=='album'){ // ebru margins around a plain panel with ruled gold frame, as on an album page
+ if(TRIM[po.layout]){ // ebru margins around a plain panel with a ruled gold (or silver) frame, as on an album page
+  const [tc,rc]=TRIM[po.layout];
   const bx=Math.round(m*.17),by=po.shape=='strip'?Math.round(m*.5):Math.round(m*.17);
   g.fillStyle=pc;g.fillRect(bx,by,w-2*bx,h-2*by);
   g.globalCompositeOperation='multiply';g.globalAlpha=.4;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(bx,by,w-2*bx,h-2*by);g.globalAlpha=1;g.globalCompositeOperation='source-over';
   const lw=Math.max(3,m*.006);
-  g.strokeStyle='#2a2018';g.lineWidth=lw*.5;g.strokeRect(bx-lw*2.2,by-lw*2.2,w-2*bx+lw*4.4,h-2*by+lw*4.4);
-  g.strokeStyle='#c49a3c';g.lineWidth=lw*2;g.strokeRect(bx-lw,by-lw,w-2*bx+lw*2,h-2*by+lw*2);
-  g.strokeStyle='#2a2018';g.lineWidth=lw*.5;g.strokeRect(bx+lw*.6,by+lw*.6,w-2*bx-lw*1.2,h-2*by-lw*1.2);}
+  g.strokeStyle=rc;g.lineWidth=lw*.5;g.strokeRect(bx-lw*2.2,by-lw*2.2,w-2*bx+lw*4.4,h-2*by+lw*4.4);
+  g.strokeStyle=tc;g.lineWidth=lw*2;g.strokeRect(bx-lw,by-lw,w-2*bx+lw*2,h-2*by+lw*2);
+  g.strokeStyle=rc;g.lineWidth=lw*.5;g.strokeRect(bx+lw*.6,by+lw*.6,w-2*bx-lw*1.2,h-2*by-lw*1.2);}
  if(po.layout=='mount'){g.strokeStyle='rgba(60,45,30,.25)';g.lineWidth=2;g.strokeRect(b,b,w-2*b,h-2*b);}
+ return c;}
+// draw the whole print into a box, trimmed from the middle to the box's shape (a frame or a deckle sheet shows nearly all of it)
+function fitInto(g,src,x,y,bw,bh){const s=Math.max(bw/src.width,bh/src.height),sw=bw/s,sh=bh/s;g.drawImage(src,(src.width-sw)/2,(src.height-sh)/2,sw,sh,x,y,bw,bh);}
+const lum=hex=>{const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));return .3*v[0]+.59*v[1]+.11*v[2];};
+const seeded=n=>{let sd=n%2147483646+1;return()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};}; // the same print always comes out the same
+// Deckle edge: the sheet as it comes off the bath, with the soft torn edges of handmade paper, lying on a table
+function deckled(flat,pc){const w=flat.width,h=flat.height,m=Math.min(w,h),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ g.fillStyle=lum(pc)>110?'#3a342e':'#d6d0c4';g.fillRect(0,0,w,h); // a dark table under light paper, a pale one under black
+ g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ const d=m*.05,x0=d,y0=d,x1=w-d,y1=h-d,rnd=seeded(w*7+h);
+ // the edge wanders a little in long waves and frays in short ones
+ const edge=amp=>{const pts=[],step=Math.max(4,m/220),ph=[rnd()*6.3,rnd()*6.3,rnd()*6.3,rnd()*6.3];
+  const side=(ax,ay,bx,by,nx,ny,k)=>{const L=Math.hypot(bx-ax,by-ay),n=Math.ceil(L/step);
+   const R=Array.from({length:Math.ceil(n/3)+2},()=>rnd()-.5); // fraying: random, but smooth over a few points
+   for(let i=0;i<n;i++){const t=i/n,u=t*L/m,j=Math.floor(i/3),f=(i%3)/3,e=f*f*(3-2*f),o=amp*(.55*Math.sin(u*9+ph[k])+.3*Math.sin(u*23+ph[k]*2)+.8*(R[j]+(R[j+1]-R[j])*e)+.12*(rnd()-.5));
+    pts.push([ax+(bx-ax)*t+nx*o,ay+(by-ay)*t+ny*o]);}};
+  side(x0,y0,x1,y0,0,-1,0);side(x1,y0,x1,y1,1,0,1);side(x1,y1,x0,y1,0,1,2);side(x0,y1,x0,y0,-1,0,3);
+  const p=new Path2D();p.moveTo(pts[0][0],pts[0][1]);for(const q of pts)p.lineTo(q[0],q[1]);p.closePath();return p;};
+ const fringe=edge(m*.012),sheet=edge(m*.006);
+ g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=m*.03;g.shadowOffsetY=m*.012;g.fillStyle=pc;g.fill(fringe);g.restore();
+ g.save();g.globalAlpha=.6;g.filter='blur('+Math.max(1,m/700).toFixed(1)+'px)';g.fillStyle=pc;g.fill(fringe);g.restore(); // thin fibers at the torn edge, where the ink didn't reach
+ g.save();g.clip(sheet);fitInto(g,flat,x0-m*.012,y0-m*.012,x1-x0+m*.024,y1-y0+m*.024);g.restore();
+ return c;}
+// Framed: a dark walnut molding and a cut mat, behind glass
+function framed(flat){const w=flat.width,h=flat.height,m=Math.min(w,h),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ const fw=Math.round(m*.065),mw=Math.round(m*.1),bv=Math.max(3,Math.round(m*.007)),rnd=seeded(w+h*3);
+ const wood=g.createLinearGradient(0,0,w,h);wood.addColorStop(0,'#4a3424');wood.addColorStop(.5,'#35251a');wood.addColorStop(1,'#2a1d14');g.fillStyle=wood;g.fillRect(0,0,w,h);
+ g.save();g.globalAlpha=.18;g.strokeStyle='#120b06';g.lineWidth=1;g.beginPath(); // grain along each side of the molding
+ for(let i=0;i<70;i++){const t=rnd()*fw;g.moveTo(0,t);g.lineTo(w,t+rnd()*4-2);g.moveTo(0,h-t);g.lineTo(w,h-t+rnd()*4-2);g.moveTo(t,0);g.lineTo(t+rnd()*4-2,h);g.moveTo(w-t,0);g.lineTo(w-t+rnd()*4-2,h);}
+ g.stroke();g.restore();
+ const trap=(pts,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts)g.lineTo(p[0],p[1]);g.closePath();g.fill();};
+ trap([[0,0],[w,0],[w-fw,fw],[fw,fw]],'rgba(255,240,220,.13)');trap([[0,0],[fw,fw],[fw,h-fw],[0,h]],'rgba(255,240,220,.06)'); // light from the top left
+ trap([[0,h],[fw,h-fw],[w-fw,h-fw],[w,h]],'rgba(0,0,0,.32)');trap([[w,0],[w,h],[w-fw,h-fw],[w-fw,fw]],'rgba(0,0,0,.2)');
+ g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=2;g.strokeRect(fw-1,fw-1,w-2*fw+2,h-2*fw+2);
+ g.fillStyle='#f1ede4';g.fillRect(fw,fw,w-2*fw,h-2*fw); // the mat
+ g.globalCompositeOperation='multiply';g.globalAlpha=.25;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(fw,fw,w-2*fw,h-2*fw);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ const ox=fw+mw,oy=fw+mw,ow=w-2*ox,oh=h-2*oy;
+ g.fillStyle='#fbf9f3';g.fillRect(ox-bv,oy-bv,ow+2*bv,oh+2*bv); // the mat's bevel shows its white core
+ g.fillStyle='rgba(0,0,0,.07)';g.beginPath();g.moveTo(ox-bv,oy-bv);g.lineTo(ox,oy);g.lineTo(ox,oy+oh);g.lineTo(ox-bv,oy+oh+bv);g.closePath();g.fill();
+ fitInto(g,flat,ox,oy,ow,oh);
+ const sh=m*.035; // the molding casts a little shadow on the mat
+ let gr=g.createLinearGradient(0,fw,0,fw+sh);gr.addColorStop(0,'rgba(0,0,0,.28)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(fw,fw,w-2*fw,sh);
+ gr=g.createLinearGradient(fw,0,fw+sh,0);gr.addColorStop(0,'rgba(0,0,0,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(fw,fw,sh,h-2*fw);
+ gr=g.createLinearGradient(fw,fw,w*.75,h*.55);gr.addColorStop(0,'rgba(255,255,255,.07)');gr.addColorStop(.5,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(fw,fw,w-2*fw,h-2*fw); // glass
  return c;}
 function showPrint(){if(!subject)return;resetShare();const c=renderPrint(subject);$('out').src=c.toDataURL('image/jpeg',.92);
  const [, ,cw,ch]=CROPS[po.shape];pressEl.style.setProperty('--ar',(cw/ch).toFixed(4));}
-function drawOpts(){for(const [id,key] of [['oshape','shape'],['olayout','layout']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==po[key]));
+function drawOpts(){const lay=TRIM[po.layout]?'album':po.layout;
+ $('oshape').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==po.shape));
+ $('olayout').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==lay));
+ $('otrim').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==po.layout));$('trimRow').hidden=lay!='album';
  $('opaper').innerHTML=PAPERS.map(p=>`<button class="pdot" style="background:${p[1]}" data-v="${p[1]}" aria-label="${p[0]} paper" aria-pressed="${p[1]==paperCol()}"></button>`).join('');
  // the folded summary line says what is chosen now; a shared print keeps its maker's paper, so only shape and layout show
  const shared=!!(subject&&subject.sheet),pick=id=>($(id).querySelector('[aria-pressed=true]')||{}).textContent||'',pp=PAPERS.find(p=>p[1]==paperCol());
  $('pfl').textContent=shared?'Shape & layout':'Shape, layout & paper';
- $('pfv').textContent=[pick('oshape'),pick('olayout'),shared||!pp?'':pp[0].replace(/ (.*)/,'')].filter(Boolean).join(' · ');}
+ $('pfv').textContent=[pick('oshape'),po.layout=='album-s'?'Silver album':pick('olayout'),shared||!pp?'':pp[0].replace(/ (.*)/,'')].filter(Boolean).join(' · ');}
 // the format options start open only where there is room for them (or when a shared print is opened to re-cut)
 function fmtOpen(force){$('pfmt').open=!!force||(innerHeight>=820&&innerWidth>=560);}
-for(const [id,key] of [['oshape','shape'],['olayout','layout'],['opaper','paper']])
- $(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;po[key]=b.dataset.v;drawOpts();showPrint();});
+let trim='album'; // Album remembers gold or silver
+for(const [id,key] of [['oshape','shape'],['olayout','layout'],['otrim','layout'],['opaper','paper']])
+ $(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;let v=b.dataset.v;
+  if(id=='otrim')trim=v;else if(v=='album')v=trim;po[key]=v;drawOpts();showPrint();});
 function lift(){rustle();restorePo();unprinted=false;shareGal=null;
  const c=document.createElement('canvas');c.width=600;c.height=840;paper(c.getContext('2d'),c.width,c.height,paperCol());
  const tc=document.createElement('canvas');tc.width=180;tc.height=252;tc.getContext('2d').drawImage(c,0,0,180,252);
@@ -1416,7 +1476,7 @@ function openSimple(p){$('galM').dataset.i=gal.indexOf(p);$('galImg').src=p.url;
 async function openShared(p){if(!p.sheetUrl){openSimple(p);return;}shareGal=p;
  const im=new Image();try{await loadImg(im,p.sheetUrl);}catch(_){openSimple(p);return;}
  if(!poSaved)poSaved={...po};
- po.shape=CROPS[p.shape]?p.shape:'portrait';po.layout=['full','album','mount'].includes(p.layout)?p.layout:'full';
+ po.shape=CROPS[p.shape]?p.shape:'portrait';po.layout=LAYOUTS.includes(p.layout)?p.layout:'full';
  subject={sheet:im,paper:/^#[0-9a-f]{6}$/i.test(p.paper||'')?p.paper:PAPER.period};
  printT.forEach(clearTimeout);fmtOpen(true);drawOpts();$('opaper').closest('.prow').hidden=true;showPrint();pressEl.className='press done';
  cap.textContent=byline(p);$('clearAfter').hidden=true;$('keep').hidden=true;$('restore').hidden=true;$('delMine').hidden=true;$('liftM').classList.add('on');}
