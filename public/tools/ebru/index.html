@@ -209,6 +209,19 @@ input[type=range]{flex:1;accent-color:var(--gold);height:30px;margin:0}
 .modal figcaption{color:var(--mute);text-align:center;font-size:15px}
 .card{background:var(--wood);border-radius:14px;padding:18px 18px 10px;max-width:480px;max-height:80dvh;overflow:auto;font-size:16px;user-select:text}
 .card h2{font:700 26px/1.1 Amiri,serif;margin:0 0 8px}
+/* the first-visit tour: a lit window over one part of the tray, and a card that says what it is */
+.tour{position:fixed;inset:0;z-index:30}
+.tour[hidden]{display:none}
+.tour-dim{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.tour-dim path{fill:rgba(15,10,7,.74);fill-rule:evenodd}.tour-dim rect{fill:none;stroke:var(--gold);stroke-width:2}
+.tour-card{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--wood);border:1px solid rgba(210,172,85,.45);border-radius:14px;padding:12px 16px 10px;box-shadow:0 14px 34px rgba(0,0,0,.55);transition:left .35s ease,top .35s ease}
+.tour-n{margin:0;color:var(--mute);font-size:13px;letter-spacing:.04em}
+.tour-card h2{font:700 23px/1.15 Amiri,serif;margin:2px 0 4px;color:var(--gold)}
+.tour-card p.tx{margin:0 0 10px;font-size:16px;line-height:1.4}
+.tour-btns{display:flex;align-items:center;gap:8px}.tour-btns .sp{flex:1}
+.tour-btns .btn{min-height:40px;padding:0 16px;white-space:nowrap}.tour-btns .lnk{padding:0 4px}
+.tour-dots{display:flex;gap:5px}.tour-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.tour-dots i.on{background:var(--gold)}
+@media(prefers-reduced-motion:reduce){.tour-card{transition:none}}
 .card p{margin:0 0 12px;color:#e6dcc8}
 .card b{color:var(--gold);font-weight:500}
 .card .fn{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
@@ -540,6 +553,13 @@ body.cb .pgrid .nonec{align-self:start}
   <div class="pcard"><div class="ptitle" id="pickT"></div><div class="pgrid" id="pgrid"></div><div class="pallist" id="palList" hidden></div></div>
 </div>
 
+<div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourT" aria-describedby="tourX">
+  <svg class="tour-dim" id="tourDim" aria-hidden="true"></svg>
+  <div class="tour-card" id="tourCard">
+    <p class="tour-n" id="tourN"></p><h2 id="tourT"></h2><p class="tx" id="tourX" aria-live="polite"></p>
+    <div class="tour-btns"><button class="lnk" id="tourSkip">Skip</button><span class="tour-dots" id="tourDots" aria-hidden="true"></span><span class="sp"></span><button class="btn ghost" id="tourBack">Back</button><button class="btn" id="tourNext">Next</button></div>
+  </div>
+</div>
 <div class="modal" id="aboutM" role="dialog" aria-modal="true" aria-label="About ebru">
   <div class="card">
     <h2>About this tray</h2>
@@ -555,7 +575,7 @@ body.cb .pgrid .nonec{align-self:start}
     <p><b>Printing.</b> Lift print lays a sheet on the water and shows the print. Under Shape, layout &amp; paper, choose a shape, a layout (full, album page with a ruled gold or silver center panel, mounted, a deckle-edged sheet, or framed) and a paper color, then Share: Save to Photos or Download keep the picture, and once a print is in the gallery, Share can also send its link by Messages, WhatsApp, Facebook, Pinterest or email (More apps opens your phone&rsquo;s full list). You can also press and hold the print to save it. Start over clears the tray; Keep editing goes back to it. Gallery &rsaquo; Yours keeps your newest 24 prints on this device, even after you close the page; open one to remove it.</p>
     <p><b>Gallery.</b> Add to gallery shares a print with everyone. You can give it a title and your name; both are optional. Prints are kept for as long as there&rsquo;s room, each with the date and time it was made. Gallery &rsaquo; Everyone&rsquo;s shows the latest 24; the gallery page has them all. There anyone can heart the prints they like, sort them newest, oldest or most hearted, and show only prints in one or two color families (blues, or reds with blues, say). Open anyone&rsquo;s print to cut it to another shape or layout and download it; the design and paper stay as its maker made them.</p>
     <p class="fn">1. Shufang Lu, Aubrey Jaffer, Xiaogang Jin, Hanli Zhao, and Xiaoyang Mao, &ldquo;Mathematical Marbling,&rdquo; <i>IEEE Computer Graphics and Applications</i> 32, no. 6 (2012): 26&ndash;35, <a href="https://doi.org/10.1109/MCG.2011.51">https://doi.org/10.1109/MCG.2011.51</a>.</p>
-    <p style="text-align:center"><button class="btn" data-close>Back to the tray</button></p>
+    <p style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="tourAgain">Show me around</button><button class="btn" data-close>Back to the tray</button></p>
     <p style="text-align:center;font-size:14px"><a href="/tools/">More tools at Rayhana&rsquo;s Repositorium</a></p>
   </div>
 </div>
@@ -1488,6 +1508,64 @@ async function openShared(p){if(!p.sheetUrl){openSimple(p);return;}shareGal=p;
  printT.forEach(clearTimeout);fmtOpen(true);drawOpts();$('opaper').closest('.prow').hidden=true;showPrint();pressEl.className='press done';
  cap.textContent=byline(p);$('clearAfter').hidden=true;$('keep').hidden=true;$('restore').hidden=true;$('delMine').hidden=true;$('liftM').classList.add('on');}
 $('gallery').addEventListener('click',e=>{const b=e.target.closest('.pthumb');if(!b)return;const p=gal[+b.dataset.i];if(p)openShared(p);});
+// ----- first-visit tour -----
+// Seven short steps, each lighting one part of the tray: the water, the Ink, Tools, Combs and Recipes tabs (each
+// opened as it is shown), the top bar, then Settings and How it works, where the tour can be seen again.
+// It runs once per device, never over a print opened from the gallery or in Auto mode; Skip counts as seen.
+const TOUR=[
+ {el:['#tray'],t:'The water',x:'Tap the water to drop ink. Hold to let a drop spread. Each new drop pushes the others aside, as on real ebru water.'},
+ {tab:'ink',t:'Ink',x:'Pick a color, then tap the water. The palette button switches color sets: Period pigments, Modern, Neon and more. Sprinkle the tray covers it in drops.'},
+ {tab:'hand',t:'Tools',x:'Stylus and Rake drag lines through the ink. Swirl turns the water. Rings and Mist lay ink down in other ways.'},
+ {tab:'comb',t:'Combs',x:'Pick a direction and tap a comb to pull it through the whole tray at once.'},
+ {tab:'sheet',t:'Recipes',x:'Short on ideas? Choose a traditional pattern, set its four layer colors, and tap Make it.'},
+ {el:['.top .grp','#done'],t:'Undo, clear and print',x:'Undo steps back, and Clear gives you fresh water. When you love it, Lift print lays paper on the water and gives you the print to save, share or add to the gallery.'},
+ {el:['#setB','#setB2','#aboutB'],t:'Settings and help',x:'The gear holds settings such as water, tray color and tray walls. Tap the title any time for how everything works, or to take this tour again.'}];
+let tourI=-1,tourBack=null;
+const shown=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0;};
+function tourBox(st){let els=[];
+ if(st.tab)els=[document.querySelector('.tabs [data-tab='+st.tab+']'),$('p-'+st.tab)];
+ else for(const q of st.el)els.push(...document.querySelectorAll(q));
+ const bs=[];for(const e of els){if(!e||!shown(e))continue;const r=e.getBoundingClientRect();let b={l:r.left,t:r.top,r:r.right,b:r.bottom};
+  for(let i=bs.length-1;i>=0;i--){const o=bs[i];if(b.l<o.r+48&&o.l<b.r+48&&b.t<o.b+48&&o.t<b.b+48){b={l:Math.min(b.l,o.l),t:Math.min(b.t,o.t),r:Math.max(b.r,o.r),b:Math.max(b.b,o.b)};bs.splice(i,1);}}
+  bs.push(b);}
+ return bs;}
+function tourPlace(){if(tourI<0)return;const bs=tourBox(TOUR[tourI]),cd=$('tourCard'),vw=innerWidth,vh=innerHeight,pad=6;
+ const hs=bs.map(b=>{const L=Math.max(4,b.l-pad),T=Math.max(4,b.t-pad);return [L,T,Math.min(vw-4,b.r+pad)-L,Math.min(vh-4,b.b+pad)-T];});
+ const rr=([x,y,w,h])=>{const r=Math.min(14,w/2,h/2);return 'M'+(x+r)+' '+y+'h'+(w-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-2*r)+'a'+r+' '+r+' 0 0 1 '+(-r)+' '+r+'h'+(2*r-w)+'a'+r+' '+r+' 0 0 1 '+(-r)+' '+(-r)+'v'+(2*r-h)+'a'+r+' '+r+' 0 0 1 '+r+' '+(-r)+'z';};
+ $('tourDim').innerHTML='<path d="M0 0H'+vw+'V'+vh+'H0z'+hs.map(rr).join('')+'"/>'+hs.map(([x,y,w,h])=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+Math.min(14,w/2,h/2)+'"/>').join('');
+ if(hs.length!=1){cd.style.left=Math.max(12,(vw-cd.offsetWidth)/2)+'px';cd.style.top=Math.max(12,(vh-cd.offsetHeight)/2)+'px';return;} // parts far apart: the card sits between them
+ const [L,T]=hs[0],R=L+hs[0][2],B=T+hs[0][3];
+ // the card goes below the lit part if it fits, else above, else beside it; failing all, over it, at the bottom
+ const cw=cd.offsetWidth,ch=cd.offsetHeight,g=12,cx=Math.min(vw-cw-g,Math.max(g,(L+R)/2-cw/2));let x=cx,y;
+ if(vh-B>=ch+2*g)y=B+g;else if(T>=ch+2*g)y=T-g-ch;
+ else if(vw-R>=cw+2*g){x=R+g;y=Math.min(vh-ch-g,Math.max(g,(T+B)/2-ch/2));}
+ else if(L>=cw+2*g){x=L-g-cw;y=Math.min(vh-ch-g,Math.max(g,(T+B)/2-ch/2));}
+ else y=vh-ch-g;
+ cd.style.left=x+'px';cd.style.top=y+'px';}
+function tourGo(i){tourI=i;const st=TOUR[i];
+ if(st.tab){document.querySelector('.tabs [data-tab='+st.tab+']').click();hideHint();}
+ $('tourN').textContent='Step '+(i+1)+' of '+TOUR.length;$('tourT').textContent=st.t;$('tourX').textContent=st.x;
+ $('tourDots').innerHTML=TOUR.map((_,k)=>'<i'+(k==i?' class="on"':'')+'></i>').join('');
+ $('tourBack').hidden=i==0;$('tourNext').textContent=i==TOUR.length-1?'Start marbling':'Next';
+ const b=st.tab?$('p-'+st.tab):null;if(b)b.scrollIntoView({block:'nearest'});
+ requestAnimationFrame(tourPlace);$('tourNext').focus();}
+function tourStart(){if(drifting)return;tourBack=document.activeElement;setCollapsed(false);hideHint();
+ document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'));$('tour').hidden=false;tourGo(0);}
+function tourEnd(){if(tourI<0)return;tourI=-1;$('tour').hidden=true;try{localStorage.setItem('ebru-tour','1');}catch(_){}
+ document.querySelector('.tabs [data-tab=ink]').click();showHint();if(tourBack&&tourBack.focus)tourBack.focus();}
+$('tourNext').onclick=()=>tourI<TOUR.length-1?tourGo(tourI+1):tourEnd();
+$('tourBack').onclick=()=>tourI>0&&tourGo(tourI-1);
+$('tourSkip').onclick=tourEnd;
+$('tourAgain').onclick=tourStart;
+addEventListener('keydown',e=>{if(tourI<0)return;
+ if(e.key=='Escape'){e.preventDefault();tourEnd();}
+ else if(e.key=='ArrowRight'){e.preventDefault();$('tourNext').click();}
+ else if(e.key=='ArrowLeft'){e.preventDefault();$('tourBack').click();}
+ else if(e.key=='Tab'){const f=[...$('tourCard').querySelectorAll('button')].filter(b=>!b.hidden),k=f.indexOf(document.activeElement); // keep focus in the card
+  e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus();}},true);
+addEventListener('resize',()=>requestAnimationFrame(tourPlace));
+let toured=false;try{toured=localStorage.getItem('ebru-tour')=='1';}catch(_){toured=true;} // no storage: don't show it every visit
+if(!toured&&!/^#print=/.test(location.hash))setTimeout(()=>{if(!drifting&&!busy()&&!document.querySelector('.modal.on'))tourStart();},700);
 // the gallery page links here as /tools/ebru/#print=<id> to change a print's format
 if(GALLERY&&/^#print=[0-9a-f-]{36}$/.test(location.hash)){const id=location.hash.slice(7);history.replaceState(null,'',location.pathname+location.search);
  (async()=>{await loadGallery();let p=gal.find(x=>x.id==id);
