@@ -64,6 +64,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",system-
 .stage{flex:1;position:relative;margin:0 10px;background:linear-gradient(160deg,var(--wood2),var(--wood));border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.4)}
 .tray{position:absolute;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 4px 14px rgba(0,0,0,.3)}
 .tray canvas{width:100%;height:100%;display:block;touch-action:none}
+/* no double-tap zoom anywhere (a quick second tap on an iPhone zoomed into the tray); pinching outside the tray still zooms */
+html,body{touch-action:manipulation}
 .hint{position:absolute;inset:auto 0 16px;text-align:center;color:#f6f1e4;text-shadow:0 1px 6px rgba(40,35,25,.6);font:italic 17px Amiri,serif;pointer-events:none;transition:opacity .5s;padding:0 12px}
 .hint.flash span{display:inline-block;padding:5px 14px;border-radius:16px;background:rgba(33,24,19,.78);text-shadow:none}
 .dock{padding:8px 10px 6px}
@@ -342,6 +344,12 @@ body:not([data-fresh]) .galchip:not(.autopill){display:none}
 .gear2{display:none;padding:0 8px}.gear2 svg{width:21px;height:21px}
 @media(max-width:420px){.top .gear{display:none}.gear2{display:inline-flex}}
 .setcard{width:min(100%,460px);padding-bottom:16px}
+/* the title row stays at the top as the settings scroll, with a close button */
+.sethead{position:sticky;top:-18px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-18px -18px 6px;padding:14px 12px 8px 18px;background:var(--wood);border-bottom:1px solid var(--line)}
+.sethead h2{margin:0}
+.srow.col .seg+.seg{margin-top:6px}
+.sclose{flex:none;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(0,0,0,.2);color:var(--ink);cursor:pointer}
+.sclose svg{width:20px;height:20px}.sclose:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .srow{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .srow.col{flex-direction:column;align-items:stretch;gap:10px}
 .srow b{display:block;color:var(--ink);font:700 17px "Alegreya Sans",sans-serif}
@@ -531,7 +539,7 @@ body.cb .pgrid .nonec{align-self:start}
 
 <div class="modal" id="setM" role="dialog" aria-modal="true" aria-labelledby="setT">
   <div class="card setcard">
-    <h2 id="setT">Settings</h2>
+    <div class="sethead"><h2 id="setT">Settings</h2><button class="sclose" data-close aria-label="Close settings" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <h3 class="sh">Sound</h3>
     <div class="srow col" style="border-top:0"><div><span class="sd">Gentle drips as ink lands, the swish of combs and the rustle of paper. With water, a soft lapping plays underneath.</span></div><div class="seg" id="sndSeg" role="group" aria-label="Sound"><button data-v="0">Off</button><button data-v="1">On</button><button data-v="2">On + water</button></div></div>
     <h3 class="sh">Tray</h3>
@@ -543,11 +551,16 @@ body.cb .pgrid .nonec{align-self:start}
     <h3 class="sh">Prints</h3>
     <div class="srow col"><label for="setName"><b>Your name</b><span class="sd">Filled in for you when you add a print to the gallery. Optional.</span></label><input type="text" id="setName" maxlength="40" autocomplete="nickname" placeholder="Your name"></div>
     <div class="srow col"><div><b>Paper</b><span class="sd">The paper every new print starts on. You can still change it on each print.</span></div><div class="pdots" id="setPaper" role="group" aria-label="Default paper"></div></div>
+    <div class="srow col"><div><b>Shape and layout</b><span class="sd">What every new print starts as. You can still change it on each print.</span></div><div class="seg" id="setShape" role="group" aria-label="Default print shape"><button data-v="portrait">Portrait</button><button data-v="square">Square</button><button data-v="landscape">Wide</button><button data-v="strip">Strip</button></div><div class="seg" id="setLayout" role="group" aria-label="Default print layout"><button data-v="full">Full</button><button data-v="album">Album</button><button data-v="mount">Mount</button><button data-v="deckle">Deckle</button><button data-v="frame">Frame</button></div></div>
+    <div class="srow col"><div><b>Saved picture size</b><span class="sd">Large is for printing on paper: about 11 inches on its long side at 300 dpi. It takes a moment longer to make.</span></div><div class="seg" id="dlSeg" role="group" aria-label="Saved picture size"><button data-v="standard">Standard</button><button data-v="large">Large</button></div></div>
     <div class="srow"><div><b>Your prints</b><span class="sd" id="mineNote">Kept on this device. Prints you added to the gallery stay there.</span></div><button class="btn warn" id="clearMine">Clear all</button></div>
     <h3 class="sh">Auto mode</h3>
     <div class="srow col"><div><b>Colors</b><span class="sd">Stay with the palette you&rsquo;re using, or wander through all of them, each on its own paper.</span></div><div class="seg" id="autoPalSeg" role="group" aria-label="Auto mode colors"><button data-v="mine">This palette</button><button data-v="all">All palettes</button></div></div>
     <div class="srow col"><div><b>Pace</b><span class="sd">How quickly the tray marbles itself.</span></div><div class="seg" id="paceSeg" role="group" aria-label="Auto mode pace"><button data-v="slow">Slow</button><button data-v="medium">Medium</button><button data-v="fast">Fast</button></div></div>
     <div class="srow col"><div><b>Each print shows for</b><span class="sd">How long a finished print stays on the tray before it starts again.</span></div><div class="seg" id="holdSeg" role="group" aria-label="How long each print shows"><button data-v="short">4 seconds</button><button data-v="medium">8 seconds</button><button data-v="long">15 seconds</button></div></div>
+    <div class="srow" id="awakeRow"><div><b>Keep the screen on</b><span class="sd">While Auto mode runs, so the phone or tablet doesn&rsquo;t go to sleep.</span></div><button class="tog" id="awakeT" role="switch" aria-checked="true" aria-label="Keep the screen on"><span class="tog-track" aria-hidden="true"><span class="tog-knob"></span></span></button></div>
+    <h3 class="sh">Start fresh</h3>
+    <div class="srow"><div><b>Reset settings</b><span class="sd">Puts every setting back the way it started. Your prints, your colors and your name stay.</span></div><button class="btn warn" id="resetSet">Reset</button></div>
     <p style="text-align:center;margin:0"><button class="btn" data-close>Done</button></p>
   </div>
 </div>
@@ -570,7 +583,7 @@ body.cb .pgrid .nonec{align-self:start}
     <p>The physics is the mathematical marbling of Lu, Jaffer and colleagues: every drop, tine and swirl is an exact, area-preserving deformation, so colors never blend. They only stretch, as they do on sized water.<sup>1</sup></p>
     <p><b>Top bar.</b> Undo and Redo step back and forward (Ctrl+Z and Ctrl+Shift+Z on a computer). Clear empties the tray to fresh water; you can undo it. Lift print makes a print.</p>
     <p><b>Ink.</b> Pick a pigment and tap the tray. Sprinkle the tray covers the whole tray in drops of that color; sprinkle three or four, largest size first, for your own battal. The palette button beside Size switches between Period (historical pigments), Modern (bright colors), Primary (bold red, yellow, blue and friends), Neon (glowing colors, printed on black paper), Pastel (soft colors), Colorblind (colors that stay easy to tell apart, each named in the color sheet) and Your colors. + mixes your own: each one goes first in Your colors, which keeps your last 12. To remove some, tap the pencil after + and tap each color with an &times;, then the check; or clear them all from the palette list. Opacity sets how solid new ink is; lower lets the water, and the paper of a print, show through.</p>
-    <p><b>Settings</b> (the gear). Sound: off, on, or on with gentle water sounds. Water sets how thin or thick the size is: thin water spreads drops wider and lets tools pull further. Tray color changes the water behind the ink: sea glass, pale, plain white, white with grey grid lines to help place your drops (the grid never shows on a print), or black. Calm water stills the moving light and ripples, and Tips on the tray hides the hints. Your name is filled in when you share, Paper sets the paper new prints start on, and Clear all removes the prints kept on this device. Auto mode has its own pace and timing.</p>
+    <p><b>Settings</b> (the gear). Sound: off, on, or on with gentle water sounds. Water sets how thin or thick the size is: thin water spreads drops wider and lets tools pull further. Tray color changes the water behind the ink: sea glass, pale, plain white, white with grey grid lines to help place your drops (the grid never shows on a print), or black. Tray walls make ink press against the sides instead of floating off. Calm water stills the moving light and ripples, and Tips on the tray hides the hints. Your name is filled in when you share. Paper, Shape and layout set what new prints start as; Saved picture size Large makes a bigger picture for printing; Clear all removes the prints kept on this device. Auto mode has its own colors, pace and timing, and can keep the screen on while it runs. Reset settings puts everything back as it started.</p>
     <p><b>Tools.</b> Drop: tap, or hold to spread. Stylus: drag one needle. Rake: drag a row of tines, each drawing its own line; set how many beside Size. Swirl: hold to turn the water, clockwise or counter-clockwise (pick beside the ink). Mist: drag to spray fine drops. Rings: tap for concentric drops in your ink and a second color (pick it with the &ldquo;with&rdquo; button, or leave it on Auto), and set how many rings a tap lays (up to 24) beside Size; pull a stylus through the middle for a tulip. Drop, Mist and Rings lay ink and show its color; Stylus, Rake and Swirl only move the water. Size sets the scale of all of them.</p>
     <p><b>Combs.</b> Pick a direction, set the tine spacing and strength, then tap a comb to draw it through the whole tray.</p>
     <p><b>Recipes.</b> Choose a pattern, set the four layer colors (layer 1 is the largest drops; tap a color to change it, or Shuffle for another set), and tap Make it. It starts on a fresh tray.</p>
@@ -613,9 +626,11 @@ const WATERS={
  grid:{n:'Grid',g:['#fcfcfa','#fcfcfa','#fcfcfa'],blot:0,shim:0,rip:'120,120,120',wall:'rgba(0,0,0,.07)',grid:1},
  black:{n:'Black',g:['#1d1d20','#151517','#0d0d0f'],blot:0,shim:.3,rip:'255,255,248',wall:'rgba(0,0,0,.45)'}};
 const PACE={slow:{gap:1.7,every:8},medium:{gap:1,every:5},fast:{gap:.5,every:3}},HOLD={short:4000,medium:8000,long:15000};
-const cfg={visc:'medium',water:'sea',sound:0,calm:false,tips:true,paper:null,pace:'medium',hold:'medium',walls:false,autoPal:'mine'};
+const CFG0={visc:'medium',water:'sea',sound:0,calm:false,tips:true,paper:null,pace:'medium',hold:'medium',walls:false,autoPal:'mine',shape:'portrait',layout:'full',dl:'standard',awake:true},cfg={...CFG0};
 try{const s=JSON.parse(localStorage.getItem('ebru-settings')||'{}');if(VISC[s.visc])cfg.visc=s.visc;if([0,1,2].includes(s.sound))cfg.sound=s.sound;if(s.calm===true)cfg.calm=true;if(s.walls===true)cfg.walls=true;if(s.tips===false)cfg.tips=false;
- if(/^#[0-9a-f]{6}$/i.test(s.paper||''))cfg.paper=s.paper;if(PACE[s.pace])cfg.pace=s.pace;if(HOLD[s.hold])cfg.hold=s.hold;if(s.autoPal=='all')cfg.autoPal='all';if(WATERS[s.water])cfg.water=s.water;}catch(_){}
+ if(/^#[0-9a-f]{6}$/i.test(s.paper||''))cfg.paper=s.paper;if(PACE[s.pace])cfg.pace=s.pace;if(HOLD[s.hold])cfg.hold=s.hold;if(s.autoPal=='all')cfg.autoPal='all';
+ if(['portrait','square','landscape','strip'].includes(s.shape))cfg.shape=s.shape;if(['full','album','album-s','mount','deckle','frame'].includes(s.layout))cfg.layout=s.layout;
+ if(s.dl=='large')cfg.dl='large';if(s.awake===false)cfg.awake=false;if(WATERS[s.water])cfg.water=s.water;}catch(_){}
 const saveCfg=()=>{try{localStorage.setItem('ebru-settings',JSON.stringify(cfg));}catch(_){}};
 let visc=VISC[cfg.visc];
 let mode='period';try{const m=localStorage.getItem('ebru-mode');if(Object.hasOwn(PALS,m||""))mode=m;}catch(e){}
@@ -1305,15 +1320,15 @@ $('restore').onclick=()=>{const p=prints.find(x=>x.id==histId);$('liftM').classL
 // ----- print options -----
 const PAPERS=[["Ivory (polished)","#efe5cf"],["White","#fbfaf5"],["Tea","#e4cfa6"],["Rose","#eed6cf"],["Sky","#dbe3e6"],["Sage","#dfe3cc"],["Black","#1c1b1d"]];
 const CROPS={portrait:[0,0,1000,1400],square:[0,200,1000,1000],landscape:[0,343,1000,714],strip:[325,0,350,1400]};
-const po={shape:'portrait',layout:'full',paper:null};let subject=null;
+const po={shape:cfg.shape,layout:cfg.layout,paper:null}; // each new visit starts from Settings' shape and layoutlet subject=null;
 function paperCol(){return po.paper||cfg.paper||PAPER[mode];}
 // src is either your own ink (an array of shapes) or a shared print from the gallery: {sheet: image of the whole tray, paper}
 const TRIM={album:['#c49a3c','#2a2018'],'album-s':['#b7bdc4','#2b3036']}; // album frame: its rule, and the fine lines either side
 const LAYOUTS=['full','album','album-s','mount','deckle','frame'];
-function renderPrint(src){
- if(po.layout=='deckle'||po.layout=='frame'){const L=po.layout;po.layout='full';let flat;try{flat=renderPrint(src);}finally{po.layout=L;}
+function renderPrint(src,long=2100){ // long: pixels on the long side
+ if(po.layout=='deckle'||po.layout=='frame'){const L=po.layout;po.layout='full';let flat;try{flat=renderPrint(src,long);}finally{po.layout=L;}
   return L=='deckle'?deckled(flat,src.sheet?src.paper:paperCol()):framed(flat);}
- const [cx,cy,cw,ch]=CROPS[po.shape],sc=2100/Math.max(cw,ch),w=Math.round(cw*sc),h=Math.round(ch*sc);
+ const [cx,cy,cw,ch]=CROPS[po.shape],sc=long/Math.max(cw,ch),w=Math.round(cw*sc),h=Math.round(ch*sc);
  const sheet=src.sheet,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),pc=sheet?src.paper:paperCol(),m=Math.min(w,h),b=Math.round(m*.07);
  g.fillStyle=pc;g.fillRect(0,0,w,h);
  const tex=a=>{g.globalCompositeOperation='multiply';g.globalAlpha=a;g.fillStyle=g.createPattern(texture,'repeat');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over';};
@@ -1460,11 +1475,16 @@ $('shareM').addEventListener('click',async e=>{if(e.target.id=='shareM'||e.targe
 let shareGal=null;
 const galFile=p=>`ebru-${p.title&&slug(p.title)?slug(p.title)+'-':''}${new Date(p.createdAt).toISOString().slice(0,16).replace(/[T:]/g,'-')}.jpg`;
 const galText=p=>p.title?`“${p.title}”, a marbled print from the Ebru Gallery`:'A marbled print from the Ebru Gallery';
-$('dl').onclick=()=>{const p=GALLERY?shareGal:null;
- openShare({href:$('out').src,file:p?galFile(p):fname(),blob:()=>new Promise((res,rej)=>printBlob(res,rej)),
+// Settings > Saved picture size > Large: the saved picture is drawn again at 3400 pixels (a print opened from the
+// gallery is only kept at 1000, so it gains nothing and stays as it is)
+$('dl').onclick=()=>{const p=GALLERY?shareGal:null,big=cfg.dl=='large'&&subject&&!subject.sheet;
+ const bp=big?new Promise((res,rej)=>{try{renderPrint(subject,3400).toBlob(b=>b?res(b):rej(new Error('No picture')),'image/jpeg',.92);}catch(e){rej(e);}}):new Promise((res,rej)=>printBlob(res,rej));
+ const s={href:$('out').src,file:p?galFile(p):fname(),blob:()=>bp,
   link:p?location.origin+(p.shareUrl||'/tools/ebru/p/'+p.id):null,image:p?location.origin+p.url:'',
   text:p?galText(p):'A marbled print I made in the Ebru Marbling Tray',subject:p&&p.title||'A marbled print',
-  note:GALLERY&&!p?'Add it to the gallery to send it as a link by Messages, WhatsApp, Facebook or Pinterest.':''});};
+  note:GALLERY&&!p?'Add it to the gallery to send it as a link by Messages, WhatsApp, Facebook or Pinterest.':''};
+ if(big)bp.then(b=>{s.href=URL.createObjectURL(b);}).catch(()=>{});
+ openShare(s);};
 // ----- shared gallery: the newest prints anyone has added (needs the site's /api, so only on the real site) -----
 const GALLERY=ONSITE&&/^https?:$/.test(location.protocol);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1735,7 +1755,14 @@ function driftTick(t){if(!drifting||busy()||t<driftT)return;
  if(op=='rest'){driftT=t+5500*gap;}
  else if(op=='lift'){driftLift();driftT=t+5000+HOLD[cfg.hold];}
  else{queue.push(op);driftT=t+(900+Math.random()*1400)*gap;}}
-function setDrift(on){drifting=on;if(on)unprinted=false;$('drift').setAttribute('aria-checked',on);$('autoPill').hidden=!on;hideHint();
+// Auto mode asks the browser to keep the screen on (Settings can turn that off); the browser lets go when the page is
+// hidden, so it asks again on coming back
+let wl=null,wlAsk=false;
+async function wake(on){on=on&&cfg.awake&&'wakeLock' in navigator;
+ if(on&&!wl&&!wlAsk){wlAsk=true;try{wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});if(!drifting||!cfg.awake)wake(false);}catch(_){wl=null;}wlAsk=false;}
+ else if(!on&&wl){const w=wl;wl=null;try{await w.release();}catch(_){}}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&drifting)wake(true);});
+function setDrift(on){drifting=on;wake(on);if(on)unprinted=false;$('drift').setAttribute('aria-checked',on);$('autoPill').hidden=!on;hideHint();
  if(on){driftPlan=[];driftT=0;if(inks.length){snap();inks=[];dirty=true;}setCollapsed(true);}
  else{driftPlan=[];queue.length=0;dT.forEach(clearTimeout);const v=$('veil');v.classList.remove('on','show');
   if(dSaved){inks=dSaved.map(copyInk);dSaved=null;dirty=true;}showHint();}}
@@ -1749,10 +1776,11 @@ $('aboutB').onclick=()=>$('aboutM').classList.add('on');
 // ----- settings -----
 $('waterSeg').innerHTML=Object.entries(WATERS).map(([k,v])=>`<button data-v="${k}"><i${v.grid?' class="gridsw"':` style="background:linear-gradient(160deg,${v.g[0]},${v.g[2]})"`}></i>${v.n}</button>`).join('');
 function drawSet(){$('sndSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v==sound));
- $('calmT').setAttribute('aria-checked',cfg.calm);$('wallsT').setAttribute('aria-checked',cfg.walls);$('tipsT').setAttribute('aria-checked',cfg.tips);
+ $('calmT').setAttribute('aria-checked',cfg.calm);$('wallsT').setAttribute('aria-checked',cfg.walls);$('awakeT').setAttribute('aria-checked',cfg.awake);$('tipsT').setAttribute('aria-checked',cfg.tips);
  try{$('setName').value=localStorage.getItem('ebru-name')||'';}catch(_){}
  $('setPaper').innerHTML=`<button class="auto" data-v="" aria-pressed="${!cfg.paper}" title="Ivory for Period colors, black for Neon, white for the others">Match colors</button>`+PAPERS.map(p=>`<button class="pdot" style="background:${p[1]}" data-v="${p[1]}" aria-label="${p[0]} paper" title="${p[0]}" aria-pressed="${p[1]==cfg.paper}"></button>`).join('');
- for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold'],['autoPalSeg','autoPal']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==cfg[key]));
+ for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold'],['autoPalSeg','autoPal'],['setShape','shape'],['dlSeg','dl']])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==cfg[key]));
+ $('setLayout').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==(cfg.layout=='album-s'?'album':cfg.layout)));
  const mine=prints.filter(p=>!p.auto).length;$('clearMine').disabled=!prints.length;
  $('mineNote').textContent=(mine?`${mine} print${mine==1?'':'s'} kept on this device.`:'None kept on this device yet.')+' Prints you added to the gallery stay there.';
  $('viscSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==cfg.visc));
@@ -1768,7 +1796,14 @@ $('tipsT').onclick=()=>{cfg.tips=!cfg.tips;saveCfg();drawSet();clearTimeout(hint
 $('setName').addEventListener('input',e=>{try{localStorage.setItem('ebru-name',e.target.value.trim().slice(0,40));}catch(_){}});
 $('setPaper').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg.paper=b.dataset.v||null;saveCfg();drawSet();
  document.querySelector('.sheetP').style.background=cfg.paper||PAPER[mode];});
-for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold'],['autoPalSeg','autoPal']])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg[key]=b.dataset.v;saveCfg();drawSet();});
+// the default shape and layout apply to the next print straight away
+for(const [id,key] of [['setShape','shape'],['setLayout','layout']])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg[key]=po[key]=b.dataset.v;saveCfg();drawSet();});
+$('awakeT').onclick=()=>{cfg.awake=!cfg.awake;saveCfg();drawSet();wake(drifting);};
+if(!('wakeLock' in navigator))$('awakeRow').hidden=true; // browsers that can't keep the screen on don't offer it
+$('resetSet').onclick=()=>{if(!confirm('Put every setting back the way it started? Your prints, your colors and your name stay.'))return;
+ Object.assign(cfg,CFG0);visc=VISC[cfg.visc];RM=RMsys||cfg.calm;po.shape=cfg.shape;po.layout=cfg.layout;setSound(0);saveCfg();
+ if(cv.width)makeBase(cv.width,cv.height);document.querySelector('.sheetP').style.background=PAPER[mode];wake(drifting);drawSet();dirty=true;};
+for(const [id,key] of [['paceSeg','pace'],['holdSeg','hold'],['autoPalSeg','autoPal'],['dlSeg','dl']])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;cfg[key]=b.dataset.v;saveCfg();drawSet();});
 // clears Yours on this device (IndexedDB, plus this visit's Auto mode prints); the shared gallery is untouched
 $('clearMine').onclick=()=>{if(!prints.length||!confirm('Remove all your prints from this device? This can’t be undone. Prints you added to the gallery stay there.'))return;
  prints.length=0;mineDo(st=>st.clear());renderPrints();drawSet();};
