@@ -223,7 +223,10 @@ input[type=range]{flex:1;accent-color:var(--gold);height:30px;margin:0}
 .tour-card h2{font:700 23px/1.15 Amiri,serif;margin:2px 0 4px;color:var(--gold)}
 .tour-card p.tx{margin:0 0 10px;font-size:16px;line-height:1.4}
 .tour-btns{display:flex;align-items:center;gap:8px}.tour-btns .sp{flex:1}
-.tour-btns .btn{min-height:40px;padding:0 16px;white-space:nowrap}.tour-btns .lnk{padding:0 4px}
+.tour-btns .btn{min-height:40px;padding:0 16px;white-space:nowrap}
+/* phones: the dots repeat "Step n of 7", so they make way for the buttons; the row never runs past the card */
+.tour-btns .btn{flex:none}.tour-btns .lnk{flex:none}
+@media(max-width:430px){.tour-dots{display:none}.tour-btns{gap:6px}.tour-btns .btn{padding:0 13px}}.tour-btns .lnk{padding:0 4px}
 .tour-dots{display:flex;gap:5px}.tour-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.tour-dots i.on{background:var(--gold)}
 @media(prefers-reduced-motion:reduce){.tour-card{transition:none}}
 .card p{margin:0 0 12px;color:#e6dcc8}
