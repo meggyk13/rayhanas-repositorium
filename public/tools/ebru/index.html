@@ -1819,7 +1819,7 @@ let dm=mode; // the palette this cycle uses
 // less), and the tool takes them in turn from a shuffled set, so a garden of them is never a row of copies.
 // Each is sized so its head comes out the same width (about 100 tray units at Size 1; hyacinth and tulip stand taller);
 // s scales them all alike.
-const FN=3.5,FLOWER_R=50; // the needle's width; the head's radius, for the size preview
+const FN=3.5,FLOWER_R=50,SAZ_BASE=.45; // SAZ_BASE: the saz leaf's base drop, against the next one up // the needle's width; the head's radius, for the size preview
 const fBag={};let fLast={};
 function flowerVer(kind){let b=fBag[kind];
  if(!b||!b.length){b=fBag[kind]=[0,1,2].sort(()=>Math.random()-.5);if(b[2]===fLast[kind])[b[0],b[2]]=[b[2],b[0]];} // never the same one twice running
@@ -1856,7 +1856,7 @@ function flowerOps(kind,x,y,s,c1,c2,v=flowerVer(kind)){
   out.push(line(x,y,...pol(R,a,pk([2.2,2.4,2.6])),FN*1.2*s),line(x,y,...pol(R,a+Math.PI,pk([1.6,1.7,1.8])),FN*1.2*s));return out;}
  if(kind=='saz'||kind=='sazL'){const L=pk([160,170,150])*s,bow=pk([.5,.4,.6]),n=pk([6,6,5]),span=pk([.72,.74,.7]),r0=pk([24,23,25])*s,r1=pk([12,11,13])*s,out=[];
   const by=y+L*.4,P=t=>[x+side*L*bow*t*t,by-L*t]; // the tap is about the middle of the leaf; it curves out to its side as it rises
-  for(let j=n-1;j>=0;j--){const [cx,cy]=P(j/(n-1)*span),r=r0+(r1-r0)*j/(n-1);out.push(dot(cx,cy,r,c1),dot(cx,cy,r*.28,c2));} // tip first, so the biggest drop at the base lands last, whole
+  for(let j=n-1;j>=0;j--){const [cx,cy]=P(j/(n-1)*span),r=j?r0+(r1-r0)*(j-1)/(n-2):r0*SAZ_BASE;out.push(dot(cx,cy,r,c1),dot(cx,cy,r*.28,c2));} // tip first, so the base drop lands last, whole; it is smaller, so the leaf is widest a little way up and narrows into its stalk
   out.push(curve(t=>P(-.15+t*1.2),40,FN*1.2*s)); // through them all to the tip: one leaf, the little drops drawn into its vein
   const [bx,sy]=P(.12);out.push(curve(t=>[bx-side*L*pk([.4,.3,.5])*t*t,sy+L*.75*t],14,FN*1.6*s)); // the stalk
   return out;}
