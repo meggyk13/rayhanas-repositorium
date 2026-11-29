@@ -726,7 +726,7 @@ function syncTool(){$('ring2B').hidden=tool!='rings';$('flowerB').hidden=tool!='
 const FLOWERS=[["tulip","Tulip","flower"],["carnation","Carnation","carnTop"],["carnation2","Carnation, side","carnSide"],["rose","Rose","rose"],
  ["hyacinth","Hyacinth","hyacinth"],["daisy","Daisy","daisy"],["leaf","Leaf","leaf"]];
 const FTIPS={tulip:'Tulip (lale): a striped cup with three petal tips, on a stem',carnation:'Carnation (karanfil) from above: a round flower with a fringed edge',
- carnation2:'Carnation from the side: a fringed fan on a pointed base',rose:'Rose (gül): petals layered round into its heart',
+ carnation2:'Carnation from the side: a fringed fan in a cup of the ring color, on a stem',rose:'Rose (gül): petals layered round into its heart',
  hyacinth:'Hyacinth (sümbül): a spike of small bells on a stem',daisy:'Daisy (papatya): petals of the ring color around a heart of the ink',
  leaf:'Leaf: the ink, pointed, with a vein of the ring color, to set beside your flowers'};
 let flowerKind='tulip';
@@ -1791,43 +1791,64 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // Settings > Colors: All palettes, from any palette, and its print lifts onto that palette's paper.
 let dm=mode; // the palette this cycle uses
 // Flowers, as in Turkish flower ebru: rings of two colors laid with drops (the ink outermost, so its heart is the ink too),
-// then shaped with the same fine needle (FN):
-//  tulip (lale): three petal tips drawn out from the top of the cup, and a pointed base drawn down into a stem;
+// then shaped with a needle. A wide needle (lam a good part of R) moves the whole cup; the fine one (FN) draws tips and stems.
+//  tulip (lale): the cup stretched a little taller, two dips pushed down into its top, then a center petal and two side
+//   petals drawn up out of it, the side ones curling outward, so every stripe inside is a smaller tulip; a stem below;
 //  carnation (karanfil): short pulls out from inside the edge all the way round, fringing it like a carnation's petals;
 //  rose (gül): curved strokes in from outside that sweep round as they go, layering petals toward the heart;
-//  carnation from the side: a striped cup drawn down to a point (the calyx), its shoulders flared up and its top fringed;
+//  carnation from the side: the top pressed flat, the shoulders drawn out wide and the base pinched in, into a fan; a
+//   fringe of short pulls, long and short by turns, across its top; then a drop of the ring color under it for the calyx
+//   (it cups the fan as it spreads), drawn down to a point and a stem;
 //  hyacinth (sümbül): small two-color drops up a column, smaller as they rise, then one long pull down through them all,
 //   which turns each into a bell hanging from the stem it draws;
 //  daisy (papatya): a drop of the ring color with a heart of the ink, pulled in from all round into separate petals;
 //  leaf: a drop of the ink with a little of the ring color in it, pulled out to a tip and back to a stalk, the ring color
 //   left as its vein.
+// Each comes in three versions, a little different (a lean one way or the other, a wider or narrower flare, a petal more or
+// less), and the tool takes them in turn from a shuffled set, so a garden of them is never a row of copies.
 // Each is sized so its head comes out the same width (about 100 tray units at Size 1; hyacinth and tulip stand taller);
 // s scales them all alike.
 const FN=3.5,FLOWER_R=50; // the needle's width; the head's radius, for the size preview
-function flowerOps(kind,x,y,s,c1,c2){
- const line=(x0,y0,x1,y1,lam)=>lazy(()=>aDraw(pathOf(t=>[x0+(x1-x0)*t,y0+(y1-y0)*t],Math.max(2,Math.ceil(Math.hypot(x1-x0,y1-y0)/6))),0,lam));
- if(kind=='carnation'){const N=7,r=14*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
-  for(let i=0;i<16;i++){const a=i/16*6.283+.2,c=Math.cos(a),sn=Math.sin(a);out.push(line(x+R*.75*c,y+R*.75*sn,x+R*1.25*c,y+R*1.25*sn,FN*.85*s));}
+const fBag={};let fLast={};
+function flowerVer(kind){let b=fBag[kind];
+ if(!b||!b.length){b=fBag[kind]=[0,1,2].sort(()=>Math.random()-.5);if(b[2]===fLast[kind])[b[0],b[2]]=[b[2],b[0]];} // never the same one twice running
+ return fLast[kind]=b.pop();}
+function flowerOps(kind,x,y,s,c1,c2,v=flowerVer(kind)){
+ const pk=a=>a[v],th=pk([-.08,0,.08]),ct=Math.cos(th),st=Math.sin(th); // the lean
+ const rot=(px,py)=>[x+(px-x)*ct-(py-y)*st,y+(px-x)*st+(py-y)*ct];
+ const curve=(f,n,lam)=>lazy(()=>aDraw(pathOf(t=>rot(...f(t)),n),0,lam));
+ const line=(x0,y0,x1,y1,lam)=>curve(t=>[x0+(x1-x0)*t,y0+(y1-y0)*t],Math.max(2,Math.ceil(Math.hypot(x1-x0,y1-y0)/6)),lam);
+ const pol=(R,a,f,cx=x,cy=y)=>[cx+R*f*Math.cos(a),cy+R*f*Math.sin(a)];
+ const dot=(cx,cy,r,c)=>{[cx,cy]=rot(cx,cy);return{step(){drop(cx,cy,r);lay({c,a:1,p:circle(cx,cy,r)});return true;}};};
+ if(kind=='carnation'){const N=7,r=pk([13.5,14,14.5])*s,R=r*Math.sqrt(N),n=pk([15,16,18]),a0=pk([.2,0,.35]),f=pk([1.25,1.3,1.2]),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
+  for(let i=0;i<n;i++){const a=i/n*6.283+a0;out.push(line(...pol(R,a,.75),...pol(R,a,i%2&&v==1?f+.12:f),FN*.85*s));}
   return out;}
- if(kind=='rose'){const N=7,r=22*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
-  for(let i=0;i<5;i++){const a0=i/5*6.283;out.push(lazy(()=>aDraw(pathOf(t=>{const a=a0+t*1.8,d=R*(1.3-t*.95);return [x+d*Math.cos(a),y+d*Math.sin(a)];},40),0,FN*s)));}
+ if(kind=='rose'){const N=7,r=22*s,R=r*Math.sqrt(N),n=pk([5,5,6]),sw=pk([1.6,1.8,2])*pk([1,-1,1]),a0=pk([0,.4,.2]),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
+  for(let i=0;i<n;i++){const b=a0+i/n*6.283;out.push(curve(t=>{const a=b+t*sw,d=R*(1.3-t*.95);return [x+d*Math.cos(a),y+d*Math.sin(a)];},40,FN*s));}
   return out;}
- const pol=(R,a,f,cx=x,cy=y)=>[cx+R*f*Math.cos(a),cy+R*f*Math.sin(a)],dot=(cx,cy,r,c)=>({step(){drop(cx,cy,r);lay({c,a:1,p:circle(cx,cy,r)});return true;}});
- if(kind=='carnation2'){const N=5,r=16*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2)),line(x,y-R*.3,x,y+R*2.3,FN*1.2*s)];
-  for(const sg of [-1,1])out.push(line(x+sg*R*.7,y+R*.5,x+sg*R*1.25,y-R*.35,FN*s));
-  for(let i=0;i<11;i++){const a=-Math.PI/2+(i/10-.5)*2.4;out.push(line(...pol(R,a,.7,x,y-R*.15),...pol(R,a,1.35,x,y-R*.15),FN*.85*s));}
+ if(kind=='carnation2'){const N=5,r=17*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))];
+  const n=pk([17,19,15]),sp=pk([2.9,3,2.8]),f0=pk([1.5,1.45,1.55]),f1=pk([1.9,1.95,1.85]),cy=y+R*pk([.55,.5,.6]),cr=R*pk([.36,.38,.34]);
+  out.push(line(x,y-R*1.8,x,y-R*pk([.7,.75,.65]),R*.9)); // the top pressed flat
+  for(const sg of [-1,1])out.push(line(x+sg*R*.4,y,x+sg*R*pk([1.3,1.4,1.25]),y-R*pk([.45,.5,.4]),R*.45)); // out wide into a fan
+  for(const sg of [-1,1])out.push(line(x+sg*R*1.7,y+R*1.1,x+sg*R*.35,y+R*.6,R*.4)); // the base pinched in
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(i/(n-1)-.5)*sp;out.push(line(...pol(R,a,.75,x,y+R*.3),...pol(R,a,i%2?f1:f0,x,y+R*.3),R*pk([.045,.04,.05])));} // the fringe
+  out.push(dot(x,cy,cr,c2),line(x,cy-cr*.6,x,cy+R*1.3,R*.15),line(x,cy+R*.6,x,cy+R*2.4,FN*1.2*s)); // the calyx, to a point and a stem
   return out;}
- if(kind=='hyacinth'){const out=[];let yy=y+110*s;
-  for(let i=0;i<6;i++){const r=(24-i*2)*s,xx=x+(i%2?7:-7)*s,cy=yy;out.push(lazy(()=>aRings(xx,cy,r,2,c2,c1)));yy-=r*1.75;}
+ if(kind=='hyacinth'){const out=[],n=pk([6,6,7]),off=pk([7,6,9])*s,sd=pk([-1,1,-1]);let yy=y+110*s;
+  for(let i=0;i<n;i++){const r=(24-i*2)*s,[xx,cy]=rot(x+(i%2?-sd:sd)*off,yy);out.push(lazy(()=>aRings(xx,cy,r,2,c2,c1)));yy-=r*1.75;}
   out.push(line(x,yy-10*s,x,y+190*s,FN*s));return out;}
- if(kind=='daisy'){const R=61*s,out=[dot(x,y,R,c2),dot(x,y,R*.38,c1)];
-  for(let i=0;i<12;i++){const a=i/12*6.283;out.push(line(...pol(R,a,1.25),...pol(R,a,.45),FN*s));}
+ if(kind=='daisy'){const R=61*s,n=pk([11,12,13]),a0=pk([.15,0,.3]),f=pk([.45,.5,.4]),out=[dot(x,y,R,c2),dot(x,y,R*.38,c1)];
+  for(let i=0;i<n;i++){const a=i/n*6.283+a0;out.push(line(...pol(R,a,1.25),...pol(R,a,f),FN*s));}
   return out;}
- if(kind=='leaf'){const R=45*s,a=-Math.PI/3,out=[dot(x,y,R,c1),dot(x,y,R*.3,c2)];
-  out.push(line(x,y,...pol(R,a,2.4),FN*1.2*s),line(x,y,...pol(R,a+Math.PI,1.7),FN*1.2*s));return out;}
- const N=5,r=22*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))]; // tulip
- for(const da of [-.62,0,.62]){const a=-Math.PI/2+da,c=Math.cos(a),sn=Math.sin(a);out.push(line(x+R*.4*c,y+R*.4*sn,x+R*1.5*c,y+R*1.5*sn,FN*s));}
- out.push(line(x,y,x,y+R*2.5,FN*1.2*s));
+ if(kind=='leaf'){const R=45*s,a=-Math.PI/3+pk([-.2,0,.25]),out=[dot(x,y,R,c1),dot(x,y,R*.3,c2)];
+  out.push(line(x,y,...pol(R,a,pk([2.2,2.4,2.6])),FN*1.2*s),line(x,y,...pol(R,a+Math.PI,pk([1.6,1.7,1.8])),FN*1.2*s));return out;}
+ const N=5,r=20*s,R=r*Math.sqrt(N),out=[lazy(()=>aRings(x,y,r,N,c1,c2))]; // tulip
+ out.push(line(x,y+R*.1,x,y-R*pk([.5,.5,.45]),R*.55)); // a little taller than wide
+ for(const sg of [-1,1])out.push(line(x+sg*R*pk([.42,.42,.4]),y-R*1.9,x+sg*R*pk([.42,.42,.4]),y-R*pk([.3,.25,.35]),R*pk([.15,.16,.15]))); // the dips between the petals
+ out.push(line(x,y-R*.2,x,y-R*pk([1.9,1.9,1.8]),R*pk([.18,.18,.17]))); // the center petal
+ const sx0=pk([.6,.65,.6]),sx=pk([.7,.85,.6]),sy=pk([1.4,1.35,1.4]);
+ for(const sg of [-1,1])out.push(curve(t=>[x+sg*R*(sx0+sx*t*t),y-R*(.1+sy*t)],12,R*pk([.16,.18,.15]))); // the side petals, curling out
+ out.push(line(x,y+R*.3,x,y+R*(.3+pk([.4,.2,.6])),R*pk([.5,.6,.35])),line(x,y+R*.6,x,y+R*3,FN*1.2*s)); // the base, and the stem
  return out;}
 const AUTO_RECIPES=[[['gel','down']],[['gel','down'],['fine','right']],[['comb','down'],['wave','right'],['wave','down']],[['gel','right'],['chev','down']],[['comb','down'],['spiral','down']],[['nest','down']]];
 const AUTO_RUNS=[[['gel','down'],['fine','right']],[['comb','down'],['wave','right']],[['gel','right'],['chev','down']],[['comb','right'],['comb','down']],
