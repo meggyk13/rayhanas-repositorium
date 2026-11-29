@@ -1819,7 +1819,7 @@ let dm=mode; // the palette this cycle uses
 // less), and the tool takes them in turn from a shuffled set, so a garden of them is never a row of copies.
 // Each is sized so its head comes out the same width (about 100 tray units at Size 1; hyacinth and tulip stand taller);
 // s scales them all alike.
-const FN=3.5,FLOWER_R=50,SAZ_BASE=.45; // SAZ_BASE: the saz leaf's base drop, against the next one up // the needle's width; the head's radius, for the size preview
+const FN=3.5,FLOWER_R=50,SAZ_BASE=.45; // the needle's width; the head's radius, for the size preview; SAZ_BASE: the saz leaf's base drop, against the next one up
 const fBag={};let fLast={};
 function flowerVer(kind){let b=fBag[kind];
  if(!b||!b.length){b=fBag[kind]=[0,1,2].sort(()=>Math.random()-.5);if(b[2]===fLast[kind])[b[0],b[2]]=[b[2],b[0]];} // never the same one twice running
