@@ -30,8 +30,9 @@ Meg's SCA site, written as her persona Rayhana: Ottoman and Turkish Arts & Scien
 - The writing is Meg's, in her own voice. Don't rewrite research or handout text unless asked; fix typos and formatting only. No em dashes in new copy.
 - Period accuracy matters. Flag a claim you can't source rather than smoothing it over.
 
-## State (2026-12-01)
+## STATUS.md: keep it current
 
-- 29 pull requests merged; recent work is the Ebru tray (flowers, palettes, tour, Tools tab).
-- Branch `backup/sept-local-edits` (local only, not pushed) holds uncommitted edits from about 2026-09-20 that were saved before `main` was updated. GitHub's `main` had since changed the same files. Compare before reusing anything from it.
-- Open items from the README to-do: handout figure images, the launch article slate, şalvar proportions after fabric testing, a period measure converter.
+`STATUS.md` is the one-page "where things stand" for this project: what's live, what's next, what's waiting on Meg. Read it at the start of a session.
+- Update it on the same branch as the work, so it merges to `main` with the pull request. Never open or merge a PR with a stale STATUS.md.
+- Move finished items to "Recently done" with the date and PR number (newest first), and update "In progress", "Next up", "Waiting on Meg" and "Last updated".
+- Keep it to about a screen. Trim "Recently done" to roughly the last month or ten entries.
