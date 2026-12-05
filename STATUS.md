@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Where it stands
 
-Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 38 pull requests merged.
+Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 39 pull requests merged.
 
 ## In progress
 
@@ -12,7 +12,7 @@ Nothing open.
 
 ## Next up
 
-- Still unpictured: the finished şerbet, block-printing process, tarpuş foundation.
+- Still unpictured: block-printing process, tarpuş foundation.
 - The şalvar PDF diagram still lacks the E labels; update it with the revised proportions.
 - The launch article slate (five articles, after review).
 - Update the şalvar handout once the revised proportions are fabric-tested. Its PDF is the September copy, so update it too.
@@ -25,6 +25,7 @@ Nothing open.
 
 ## Recently done
 
+- 2026-12-05: Şerbet page shows a cup of the finished şerbet (PR 39).
 - 2026-12-05: Peçe page shows the weaving in progress: on the loom, and off the loom before finishing (PR 38).
 - 2026-12-05: Accessible A&S (youth Pentathlon guide) shows Meg and Hammad after his Youth category win, and Hammad with his medals (PR 37).
 - 2026-12-05: About page: Meg in her Lyondemere A&S Champion regalia, and the apprentice ceremony caption names the painting she made for Gorandookht. The other Facebook export photos are skipped, at Meg's call (PR 36).
