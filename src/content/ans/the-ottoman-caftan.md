@@ -31,6 +31,10 @@ A key feature of Ottoman caftans is the use of multiple gores in their construct
 
 Detail, showing overlapping front gore
 
+![Hand-drawn kaftan pattern: the body with front gores cut twice, side gores and the rounded sleeve cutout, a detail of where the underarm gore meets the sleeve and sides, and three sleeve options: ankle length with a slit, wide, and detachable](/images/ans/ottoman-costuming-basics-1.png)
+
+Kaftan pattern sketch: the body with front and side gores, the underarm gore, and three sleeve options (ankle length with a slit, wide, and detachable)
+
 ## Caprast
 
 The caprast (or kaprast) bands are another hallmark of Ottoman caftans, serving both decorative and functional purposes. These woven trims are typically found along the front edges of the caftan, stabilizing the fabric while also providing a base for button loops. The caprast bands are often tablet woven or braided. They provide a structural element, as well as an additional decorative element.
