@@ -8,6 +8,10 @@ kind: project
 pdf: /files/ottoman-gazel.pdf
 ---
 
+![The gazel in Ottoman Turkish and Gibb's English translation, set inside an arched frame of blue, red and gold floral illumination](/images/ans/ottoman-gazel-1.jpg)
+
+*The poem and translation as presented for Pentathlon, in an open-source illuminated frame*
+
 ## Original
 
 > Ey vücûd-i kâmilin esrâr-i hikmet masdarı
