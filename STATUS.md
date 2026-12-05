@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Where it stands
 
-Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 35 pull requests merged.
+Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 36 pull requests merged.
 
 ## In progress
 
