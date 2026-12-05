@@ -35,6 +35,10 @@ export const imageKinds: Record<string, GalleryKind> = {
   'block-printed-sleeves-10.jpg': 'process',
   'block-printed-sleeves-11.jpg': 'process',
 
+  'closures-1.jpg': 'extant',
+  'closures-2.jpg': 'extant',
+  'closures-3.jpg': 'extant',
+
   'crab-hat-1.png': 'art',
   'crab-hat-2.jpg': 'process',
   'crab-hat-3.jpg': 'process',
