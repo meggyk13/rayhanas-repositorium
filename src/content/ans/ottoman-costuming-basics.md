@@ -23,6 +23,10 @@ Ottoman dress was constructed in distinct layers, worn from the body outward:
 - Hats, veils, and turbans
 - Accessories and shoes
 
+![A child in full Ottoman layers: white turban, green patterned şalvar, white gömlek, an orange kaftan with bands across the front, a sash, and a plum outer robe](/images/ans/ottoman-costuming-basics-2.jpg)
+
+*The layers worn together*
+
 ## Fabrics
 
 Common fiber choices were cotton, linen, wool, and silk. Silk was considered inappropriate worn directly against the skin for Muslim men, per Islamic law; for women and non-Muslim men, this restriction did not apply in the same way. Fur linings were used in winter-weight garments.

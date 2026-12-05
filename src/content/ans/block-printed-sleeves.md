@@ -43,6 +43,10 @@ Example of separate button-on sleeves. 
 
 Fig 5. Printed cloth fragment. Iran, 10th-11th c. The Met
 
+![A blue and gold block-printed chintamani tablecloth](/images/ans/block-printed-sleeves-7.jpg)
+
+A tablecloth I block printed with the chintamani motif, to go under my Pentathlon display.
+
 **References**
 
 Phillips, A. (2009). *Thirteenth International Congress of Turkish Art; Little-Know Ottoman-Period Cotton and Linen Textiles in Oxford's Ashmolean Museum*. Hungarian National Museum.

@@ -33,7 +33,7 @@ const groups = [
 const tags = [...new Set(all.flatMap((e) => e.data.tags))].sort();
 
 const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
 <Base title="Arts & Sciences" description="Documented Ottoman A&S projects, printable class handouts, and research on 16th-century Ottoman dress, headwear, food, and performance for the SCA.">
   <div class="wrap">

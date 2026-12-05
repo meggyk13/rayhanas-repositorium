@@ -57,3 +57,7 @@ A peacock feather sorguç with a fine chain.
 ![Two block-printed women's hats, one blue and one red and yellow, the blue one with a peacock feather sorguç](/images/ans/turban-and-hat-adornments-10.jpg)
 
 The sorguç worn on a hat.
+
+![A man in a yellow caftan wearing a white turban with a peacock feather sorguç at the front](/images/ans/turban-and-hat-adornments-11.jpg)
+
+A peacock feather sorguç worn on a turban.
