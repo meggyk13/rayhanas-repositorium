@@ -4,6 +4,7 @@ summary: "A layer-by-layer introduction to 16th-century Ottoman garb for men and
 date: 2026-07-16
 tags: [garb]
 kind: handout
+pdf: /files/ottoman-costuming-basics.pdf
 ---
 
 ## Introduction
