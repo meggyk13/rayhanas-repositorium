@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Where it stands
 
-Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 40 pull requests merged.
+Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 41 pull requests merged.
 
 ## In progress
 
@@ -21,10 +21,11 @@ Nothing open.
 
 ## Waiting on Meg
 
-- Her own peçe documentation PDF, if she wants a download back on that page.
+Nothing right now.
 
 ## Recently done
 
+- 2026-12-05: Peçe page has a PDF download again, this time Meg's own Pentathlon 2022 documentation. The old pece.pdf redirect is gone (PR 41).
 - 2026-12-05: Youth Pentathlon guide shows Hammad's full display and a photo for each of his five entries (PR 40).
 - 2026-12-05: Şerbet page shows a cup of the finished şerbet (PR 39).
 - 2026-12-05: Peçe page shows the weaving in progress: on the loom, and off the loom before finishing (PR 38).
