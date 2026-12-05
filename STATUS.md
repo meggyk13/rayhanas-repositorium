@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Where it stands
 
-Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 31 pull requests merged.
+Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 32 pull requests merged.
 
 ## In progress
 
@@ -25,6 +25,7 @@ Nothing open.
 
 ## Recently done
 
+- 2026-12-05: The Ottoman Caftan page shows the kaftan pattern sketch too, under Gores (PR 32).
 - 2026-12-05: Photos: the şalvar handout gets its four figures and the pattern diagram; Costuming Basics gets a picture per layer and the kaftan pattern sketch; the gazel page shows the illuminated poem. Took down pece.pdf, which was the source journal article rather than Meg's documentation, and redirected its URL to the entry (PR 31).
 - 2026-12-05: Restored the September edits that never reached `main`: six PDF downloads, şerbet and tarpuş photos, About page photos and the apprenticeship and youth Pentathlon paragraphs. The local backup branch is deleted (PR 30).
 - 2026-12-02: Added this file.
