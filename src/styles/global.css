@@ -584,7 +584,10 @@ body.menu-locked { overflow: hidden; }
   gap: 3.5rem;
   align-items: start;
 }
-.about .framed { position: sticky; top: 1.5rem; }
+.about > .framed { position: sticky; top: 1.5rem; }
+/* Photos set into the About text, between paragraphs. */
+.about-photo { max-width: 26rem; margin: 2.25rem auto; width: calc(100% - 12px); }
+.about-photo.tall { max-width: 17rem; }
 .about h2 { font-size: 1.6rem; margin: 2.75rem 0 0.75rem; }
 .about-list { padding-left: 1.2rem; margin: 0.75rem 0 1.25rem; }
 .about-list li { margin: 0.35rem 0; }
@@ -594,7 +597,7 @@ body.menu-locked { overflow: hidden; }
 
 @media (max-width: 48rem) {
   .about { grid-template-columns: 1fr; gap: 1.5rem; }
-  .about .framed { position: static; order: -1; max-width: 12rem; margin: 0 auto; width: calc(100% - 12px); }
+  .about > .framed { position: static; order: -1; max-width: 12rem; margin: 0 auto; width: calc(100% - 12px); }
 }
 
 /* ---------- Gallery ---------- */

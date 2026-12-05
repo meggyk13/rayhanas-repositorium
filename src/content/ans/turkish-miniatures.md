@@ -5,6 +5,7 @@ date: 2022-01-01
 tags: [painting]
 event: "Pentathlon 2022"
 kind: project
+pdf: /files/turkish-miniatures.pdf
 cover: /images/ans/turkish-miniatures-copy-1.jpg
 ---
 
