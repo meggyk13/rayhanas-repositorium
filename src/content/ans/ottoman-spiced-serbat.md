@@ -22,6 +22,10 @@ Heat pomegranate juice to a simmer. Crack the cardamom pods, nutmeg, and long pe
 ![Cardamom, long pepper, and cloves measured out in a divided box](/images/ans/ottoman-spiced-serbat-2.jpg)
 ![Rosebuds, cinnamon sticks, and grated nutmeg](/images/ans/ottoman-spiced-serbat-3.jpg)
 
+![A clear cup of deep red şerbet on the demo table, beside a stoneware pitcher](/images/ans/ottoman-spiced-serbat-4.jpg)
+
+*A cup of the finished şerbet*
+
 ## Historical Background
 
 This is a recreation of a plausible high-class Ottoman şerbet syrup. A şerbet is a sweetened, often spiced, non-alcoholic syrup made to be mixed with cold water or served over crushed ice. By the mid-1500s it was everywhere in Istanbul; on court tables, street vendors, and holiday celebrations. Records describe 300 şerbet shops and 600 vendors in the city. Street sellers were called şerbetçi and the palace records refer to a şerbetçibaşı, the head of şerbet-making for the Sultan.

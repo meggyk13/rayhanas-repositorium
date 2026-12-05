@@ -148,6 +148,7 @@ export const imageKinds: Record<string, GalleryKind> = {
   'ottoman-spiced-serbat-1.jpg': 'mine',
   'ottoman-spiced-serbat-2.jpg': 'process',
   'ottoman-spiced-serbat-3.jpg': 'process',
+  'ottoman-spiced-serbat-4.jpg': 'mine',
   'ottoman-tarpus-1.jpg': 'mine',
   'ottoman-tarpus-2.jpg': 'mine',
   'parents-guide-youth-pentathlon-1.jpg': 'mine',
