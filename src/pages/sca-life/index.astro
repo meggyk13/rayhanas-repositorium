@@ -8,7 +8,7 @@ const entries = (await getCollection('sca-life')).sort(
 const tags = [...new Set(entries.flatMap((e) => e.data.tags))].sort();
 
 const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
 <Base
   title="SCA Life"

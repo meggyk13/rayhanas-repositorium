@@ -36,6 +36,10 @@ The band portion of the hat has a small point in the center front and four long 
 
 *From the side*
 
+![The red crab hat worn, seen from the front, with the tails hanging down at the sides](/images/ans/crab-hat-12.jpg)
+
+*Worn, from the front*
+
 ![Paper pattern pieces: the tailed band and the top circle](/images/ans/crab-hat-2.jpg)
 
 *Band and circle pattern pieces*

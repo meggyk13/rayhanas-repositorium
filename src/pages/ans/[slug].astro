@@ -46,7 +46,7 @@ const schema = [
     <header class="entry-header prose">
       <p class="meta">
         {kindLabel} ·
-        {entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        {entry.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
         {entry.data.event && ` · ${entry.data.event}`}
         {entry.data.tags.length > 0 && ` · ${entry.data.tags.join(' · ')}`}
       </p>

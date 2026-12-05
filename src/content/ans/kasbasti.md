@@ -32,9 +32,29 @@ The extant piece measures 3.5cm x 34cm, however the source (Berker, 1973, 13) me
 
 Because the picture of the extant piece is low quality, I relied on other embroideries from the same time period to determine the best stitches to use to complete this piece. After working on a sampler to determine suitable stitches, I decided to use double darning, stem stitch, and satin stitch to complete the flower portions of the motif. Berker mentions that the piece is completed with zerduz embroidery technique, where gold or silver threads are laid down close together and couched from underneath using very small stitches (Gönül, 1969, 48). I used this technique with white and yellow colored threads on the silver and gold portions, respectively. I used satin stitch for the gold leaves, as satin stitch was also commonly used with goldwork during the time period.
 
+![Stitch sampler on linen: a band of the vine and flower pattern drawn in blue, partly worked in colored silk and silver, with small test blocks below](/images/ans/kasbasti-15.jpg)
+
+*Stitch sampler, working the pattern in different stitches*
+
+![A red tulip worked in diagonal rows of stitches on linen in a hoop](/images/ans/kasbasti-16.jpg)
+
+*Sampler: a tulip*
+
+![Two blocks of dark grey stitching on linen in a hoop, one with a heart left unstitched](/images/ans/kasbasti-17.jpg)
+
+*Sampler: stitch test, front*
+
+![The back of the same sampler](/images/ans/kasbasti-18.jpg)
+
+*The same sampler from the back*
+
 Colors were chosen based on other extant pieces from the time period. Ottomans used primarily red, blue, green, cream/yellow, and black for their embroideries (Krody, 2000, 52 & Gönül, 1969, 69). Pieces from the 17th c. typically only used a few of these colors, so I chose red and blue, along with the gold and white thread for the zerduz portions. Berker mentions that the entire background is done in silver, and the leaves and vines are done in gold so I followed that in my reconstruction.
 
 In the picture of the original piece it is possible to see that the silverwork covers most of the background, and that the spaces between the flower motifs are left empty with just the background fabric showing. This is commonly seen in other contemporaneous pieces where the design tends to run all in one direction and parts of the background fabric are left visible (Fig. 5). For the stitch directions for the flowers, I chose to rely on the tracing of the pattern, which includes lines that indicate the direction of the stitches for these portions of the design. I also decided to outline the entire band in gold couching around the edge. In the picture of the piece, you can see there is some sort of edge decoration applied and I believe that gold edging was likely used on this piece. Other extant kashbasti have gold edging as well.
+
+![Close-ups of the finished kaşbastı: the couched silver background, the red and blue flowers, the leaves and vines, and the gold edging](/images/ans/kasbasti-14.jpg)
+
+*Close-ups of the stitching*
 
 The source does not mention how the end of the piece is finished, so I looked at other extant pieces and decided to end in a point with ties. Some extant pieces show wear holes near the ends, which indicates that these headbands were sometimes pinned at the back of the head (Atıl, 1987, 202, Fig. 7), however most show remnants of ties which indicate that most were tied behind the head.
 
@@ -45,6 +65,10 @@ The source does not mention how the end of the piece is finished, so I looked at
 ![The full kaşbastı laid out beside its bound documentation](/images/ans/kasbasti-12.jpg)
 
 *On display with its documentation*
+
+![The kaşbastı worn around the base of a red tarpuş on a display form, with the tarpuş documentation in front](/images/ans/kasbasti-13.jpg)
+
+*Worn on my tarpuş*
 
 ## Bibliography
 
