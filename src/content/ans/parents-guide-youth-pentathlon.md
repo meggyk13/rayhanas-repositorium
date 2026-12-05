@@ -24,9 +24,17 @@ That said, things didn't always go smoothly. One of his entries came together at
 
 ## Five Projects, Five Unique Challenges
 
+![Hammad sitting beside his full Pentathlon display: pinch pots, candy, dyed yarn and linen, dipped candles and a painted box, each with its documentation and photos](/images/ans/parents-guide-youth-pentathlon-3.jpg)
+
+*Hammad with all five of his entries*
+
 ### Project 1: Pottery (Pinch Pots)
 
 Once we had established what five items Hammad found interesting, we got to work. We lucked out, because a friend had previously offered to teach kids and adults how to throw simple pinch pots and fire them. Hammad had a great time learning how to work with clay, and he ended up finishing that event with something already worth entering. All he needed to do was a little bit of research for his documentation, and his first entry was already finished! This required very little prep or support from me and is a good reminder to reach out and utilize the resources and classes that are offered at local events as a basis for your projects. It's not required that you complete Pentathlon projects with zero support, and often simply attending a class at an event, war, or Collegium will be enough to finish one project. Keep your eye out for these opportunities!
+
+![Two small pinch pots, one green and one cream with a handle, on the display table with photos of Hammad making them](/images/ans/parents-guide-youth-pentathlon-4.jpg)
+
+*The pinch pots*
 
 ### Project 2: Cooking (Medieval Candy)
 
@@ -34,17 +42,33 @@ Next, we took on the recipe. Hammad LOVES to cook, and has spent a lot of time w
 
 Once I had identified a few options, I gave him a choice and he chose a date, honey, and nut candy from Andalusia. We made it once before the competition, and it went okay, but I'm glad we made a test batch because the final product had a much better texture due to changes we made in technique and cooking time. I ended up helping with cutting up the dates for the final project because chopping that amount of dates took him a very long time on his own.
 
+![A plate of the date, honey and nut candy on the display table, with his documentation and a row of process photos](/images/ans/parents-guide-youth-pentathlon-5.jpg)
+
+*The candy, on display in the Sweets category*
+
 ### Project 3: Dyeing with Gallnuts
 
 Hammad had become interested in gallnuts at the 2022 Great Western War, and had bought a small bag from a merchant with my blessing without really knowing what they were for. I decided to have him dye some wool yarn and some linen fabric, to show the differences in color. This project ended up being somewhat art but definitely more about the science! He loved this process, but ended up a little disappointed at the color results.
+
+![Display board titled Dyeing Fiber With Gallnuts, with undyed, 30 minute and 60 minute samples of linen and wool, and photos of Hammad dyeing](/images/ans/parents-guide-youth-pentathlon-6.jpg)
+
+*His dyeing board: linen and wool, undyed and after 30 and 60 minutes*
 
 ### Project 4: Candle Dipping
 
 When Hammad chose this project from the list of categories I was a little nervous because I have never made anything except melt and pour. We did a little bit of research together on medieval candles, and decided to make dipped taper candles. I figured out we could use a ladle to drip the wax on the wick, instead of having to maintain a deep and large pot of wax. This saved us on wax costs, and I ended up pouring the remaining wax into pucks to share with friends for sewing use. He did a great job with being safe while dealing with the melted wax, and even reheated the wax a few times in between layers.
 
+![Five yellow dipped taper candles in glass candle holders, with a process photo and his documentation](/images/ans/parents-guide-youth-pentathlon-7.jpg)
+
+*The dipped candles*
+
 ### Project 5: Painted Box
 
 We really struggled with his painted box project. I realized about two weeks before the event that he assumed a wooden box he painted last year would work, but it didn't have any medieval design elements to it. I searched for examples of medieval painted boxes and came across a German game piece box with animals on it. I knew his painting skills and patience were not going to hold out to fully paint the box, so I lightly sketched a basic lion shape to get him started and we used medieval lions from manuscripts to help him fill in the details. This ended up being a stretch of his skills, but was one of the better received projects because of the adorable lion he painted.
+
+![A long red painted box with a yellow animal on the lid, beside a photo of Hammad painting it and his documentation](/images/ans/parents-guide-youth-pentathlon-8.jpg)
+
+*The painted box*
 
 ## Making Documentation Kid-Friendly
 
