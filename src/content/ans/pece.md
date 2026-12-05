@@ -8,6 +8,10 @@ description: "A handwoven wool-and-horsehair peçe (pece, peche), the stiff late
 kind: project
 ---
 
+![The finished peçe: a stiff black woven veil tied over the eyes of a display head, worn with a white lisam and head veil](/images/ans/pece-9.jpg)
+
+*The finished peçe, worn with a lisam and yaşmak*
+
 ## Introduction
 
 A peçe is a half face veil worn to cover the eyes by muslim women in the late 16th c. It was worn for only a very brief period of time, about 50 years. These were worn with a lisam, which was a lower face veil, as well as a veil on top of the head known as a yashmak (Vogelsang-Eastwood & Vogelsang, 2006-2007). Unfortunately a surviving example of a peçe does not exist, but we have a number of depictions of the peçe in art from the time period. In these illustrations, it is clear that the peçe was made from a very stiff material, which was likely horsehair. These were sometimes decorated with embroidery or beaded as in figure 6 and 7.
@@ -17,6 +21,10 @@ The peçe is a medieval precursor to more restrictive headgear now worn in the m
 ## Materials & Methods
 
 Since horsehair is difficult to weave with by itself, I opted to use wool and horsehair together. Goat hair is also a possibility for period materials, as goat hair was used in other woven projects of the time. I used wool yarn for the warp and horsehair for the weft. I used a modern tabletop loom to weave these materials together. Some images show a band that wraps around the head, (fig. 4) so I opted to use linen for this. After removing it from the loom, I used glue to attach the edges to a linen strip for stability, and then I handsewed the linen around the edges of the weaving and handsewed the length of the ties. It is presented here with head and face coverings that were typically worn together.
+
+![The peçe on its display head from the side, showing the open weave and the linen band tied around the head](/images/ans/pece-10.jpg)
+
+*Side view, showing the weave and the linen head band*
 
 ## References
 

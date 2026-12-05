@@ -15,6 +15,18 @@ Unfortunately we have no surviving examples of a period gomlek, and no art showi
 
 ![Gomlek, laid flat](/images/ans/gomlek-2.jpg)
 
+![The white linen gömlek worn, full length with long narrow sleeves](/images/ans/gomlek-9.jpg)
+
+*The gömlek, worn*
+
+![Close-up of the round neckline and front slit, closed with a small metal button](/images/ans/gomlek-10.jpg)
+
+*The neck slit, closed with a small button*
+
+![Side view of the gömlek showing the side gore gathered at the waist](/images/ans/gomlek-11.jpg)
+
+*The side gore, gathered into the waist*
+
 ![Line drawing of the gomlek pattern](/images/ans/gomlek-3.png)
 
 ![Turkisches Kostumbuch, c. 1574](/images/ans/gomlek-4.png)

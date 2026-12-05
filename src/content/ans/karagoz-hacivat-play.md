@@ -27,6 +27,10 @@ Each performance followed a recognizable structure: **Giriş** (introduction), *
 
 For this project, I created a short Karagöz and Hacivat play using the traditional four-part format. The story is set at Great Western War and follows Karagöz as he volunteers across site, with predictably chaotic results. I also added a tambourine, which I used to mark scene changes and emphasize punchlines, serving as a kind of period-appropriate "laugh track". This addition echoes the use of live sound in traditional performances, where musicians or the puppeteer themselves would punctuate the action. While the content is modern and specific to the SCA, the style, rhythm, and humor are all inspired by historical Ottoman shadow plays.
 
+![Rayhana on stage introducing the play beside the lit shadow screen in its red frame](/images/ans/karagoz-hacivat-play-2.jpg)
+
+*Introducing the play at Festival of the Rose*
+
 ## Bibliography
 
 - And, Metin. *Karagöz: Turkish Shadow Theatre.* Ankara: Dost Yayınları, 1979.

@@ -38,6 +38,34 @@ Since there is no surviving period recipe for halloum, I used a trusted modern m
 
 To make the cheese, I followed a modern recipe adapted from Fermenting for Foodies. I heated whole milk and added calcium chloride and rennet to set the curd. Once formed, the curd was cut, gently stirred, and heated to help it firm up. The curds were then drained in cheesecloth and pressed to remove excess whey. After pressing, I sliced the cheese into wedges and poached them in the reserved whey which is a key step that gives halloumi its distinctive firm, springy texture. The cheese was then stored in a brine/whey solution and aged in the refrigerator. I made this batch on June 8, 2025, so it has been aging for approximately two months.
 
+![Whole milk heating in a large stockpot with a thermometer clipped to the side](/images/ans/halloum-with-tatbila-2.jpg)
+
+*Heating the milk*
+
+![The set curd cut into pieces in the pot, floating in whey](/images/ans/halloum-with-tatbila-3.jpg)
+
+*The curd, cut and stirred*
+
+![Curds draining in a cheesecloth-lined colander](/images/ans/halloum-with-tatbila-4.jpg)
+
+*Draining the curds in cheesecloth*
+
+![The curds in a round cheese mold under a press, set on a cooling rack](/images/ans/halloum-with-tatbila-5.jpg)
+
+*Pressing out the whey*
+
+![The pressed wheel of cheese cut into four wedges on a cutting board](/images/ans/halloum-with-tatbila-6.jpg)
+
+*The pressed cheese, cut into wedges*
+
+![Cheese wedges poaching in the reserved whey in a pot](/images/ans/halloum-with-tatbila-7.jpg)
+
+*Poaching the wedges in the reserved whey*
+
+![Cheese wedges stored in brine in a container](/images/ans/halloum-with-tatbila-8.jpg)
+
+*Stored in brine to age*
+
 Although we don't have a surviving recipe for making halloumi from the medieval period, it is mentioned by name in several Arabic sources, including Kitāb al-Ṭabīkh by al-Warrāq. This suggests that a firm, brined white cheese was in regular use during the time. The method I used produces a cheese that closely matches the texture and flavor described in historical contexts and allowed me to focus on interpreting the period-accurate seasoned paste (tatbīla) that accompanies it.
 
 ## Tatbīla (Seasoned Paste)

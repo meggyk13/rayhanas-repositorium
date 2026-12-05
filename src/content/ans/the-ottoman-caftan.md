@@ -23,6 +23,10 @@ This image shows the sleeve cut outs
 
 Notice the unique shape hanging from the elbow.
 
+![A white block-printed caftan laid flat, showing the half-length sleeve with its rounded cutout](/images/ans/the-ottoman-caftan-10.jpg)
+
+The rounded sleeve cutout on a block-printed cotton caftan.
+
 ## Gores
 
 A key feature of Ottoman caftans is the use of multiple gores in their construction, which provide both structure and volume. Unlike caftans from other regions, Ottoman caftans often include two front gores in addition to the side gores. These front gores are strategically placed on either side of the opening, running from the neck to the hem or starting lower at the waist or hip. The inclusion of front gores not only enhances the fullness of the caftan but also offers additional coverage in the front of the garment.
@@ -35,11 +39,23 @@ Detail, showing overlapping front gore
 
 Kaftan pattern sketch: the body with front and side gores, the underarm gore, and three sleeve options (ankle length with a slit, wide, and detachable)
 
+![The block-printed caftan laid open, showing the two front gores widening toward the hem](/images/ans/the-ottoman-caftan-11.jpg)
+
+The front gores on either side of the opening, with the green facing along the front and hem.
+
+![Close-up of the underarm, where the small gore joins the sleeve and the side seams](/images/ans/the-ottoman-caftan-12.jpg)
+
+The underarm gore where the sleeve meets the sides.
+
 ## Caprast
 
 The caprast (or kaprast) bands are another hallmark of Ottoman caftans, serving both decorative and functional purposes. These woven trims are typically found along the front edges of the caftan, stabilizing the fabric while also providing a base for button loops. The caprast bands are often tablet woven or braided. They provide a structural element, as well as an additional decorative element.
 
 ![Caftan front edge with caprast bands and button loops](/images/ans/the-ottoman-caftan-5.jpg)
+
+![Braided blue and white bands across the front of the block-printed caftan, with loops closing over round silver buttons](/images/ans/the-ottoman-caftan-13.jpg)
+
+Braided bands with button loops and silver buttons.
 
 ## Facings
 
@@ -53,6 +69,10 @@ This caftan is decorated with silver leaf, including the contrasting orange faci
 
 Facing is tucked up and visible on the woman on the far left.
 
+![Corner of the block-printed caftan's hem turned back to show the wide green facing](/images/ans/the-ottoman-caftan-14.jpg)
+
+A contrasting green facing at the hem corner.
+
 ## Bump gores
 
 The side gores in many Ottoman caftans often feature a distinctive "bump" at the hips, which contributes to the garment’s unique silhouette. This bump creates a wider hip line when the caftan is worn, which was considered fashionable during the period. While this feature is primarily found in caftans from the royal family, it is a notable characteristic that sets Ottoman caftans apart from those of other cultures. It is worth noting however that lower class garments likely had simpler gores.
@@ -60,3 +80,7 @@ The side gores in many Ottoman caftans often feature a distinctive "bump" at the
 ![Caftan with a bump gore at the hip](/images/ans/the-ottoman-caftan-8.jpg)
 
 In conclusion, the Ottoman caftan is defined by several key features that give it its distinctive character and look. As you create Ottoman garb, focusing on elements like the round-cut sleeves, front gores for added fullness, decorative caprast bands, contrasting facings, and bump gores at the hips will help you achieve an authentic look to that specific time period and place.
+
+![Rayhana wearing the white block-printed caftan with braided bands, a green sash and a hat with a feather plume](/images/ans/the-ottoman-caftan-9.jpg)
+
+The block-printed caftan, worn.
