@@ -8,15 +8,29 @@ kind: handout
 pdf: /files/turkish-pants-salvar.pdf
 ---
 
-<!-- Add your figure images to /public/images/ and update the paths below. -->
-
 ## Introduction
+
+![Silk şalvar with a red tree-and-crescent pattern on cream, one leg laid flat, 17th century, Topkapı Palace Museum](/images/ans/turkish-pants-salvar-1.jpg)
+
+*Fig. 1. Silk şalvars, 17th century, Topkapı Palace Museum (Okumura)*
 
 An essential layer to any Ottoman or Persian outfit, salvar (*alt. salwar*) are simple to make and easy to size to each wearer. These garments were nearly identical on men and women, and children, though men's versions tended to be tighter when worn for sport or work, while womens tended to be looser.
 
 Salvar are patterned using rectangular construction, like many of the garments from the Ottomans. They were made from both patterned and plain fabric; both dyed and white fabric; and all colors known at the time. If there was ever any meaning related to which color your salvar was, those meanings have been lost to time like most of the Ottoman sumptuary laws.
 
 This class will cover the basics of making a pattern for salvar. This can be scaled up and down to fit each wearer as needed. They are a very comfortable and practical garment with plenty of movement for a variety of activities.
+
+![Album page with a woman in a mustard caftan over blue patterned şalvar, framed by painted narcissus](/images/ans/turkish-pants-salvar-2.jpg)
+
+*Fig. 2. Portrait of a Woman, 1618 (Norah)*
+
+![Woman in a blue coat and black jacket over orange patterned şalvar, c. 1620](/images/ans/turkish-pants-salvar-3.jpg)
+
+*Fig. 3. c. 1620 (The British Museum)*
+
+![Woman in a white veil and orange skirt over striped şalvar, c. 1620](/images/ans/turkish-pants-salvar-4.jpg)
+
+*Fig. 4. c. 1620 (The British Museum)*
 
 ## Pattern
 
@@ -44,6 +58,10 @@ You can also use the [Şalvar Pattern Calculator](/tools/salvar/) to do this mat
 **Foot**: Measurement around your heel, with your toes pointed, and the measuring tape pulled tight. This ensures that the ankle is both tight enough to not slip off when you walk, but also loose enough that you can get your foot through the hole when putting them on.
 
 **Drawstring note**: I like to insert both a drawstring and elastic. The elastic is not period, however it helps prevent baggy pants from touching dirty or wet privy floors.
+
+![Pattern diagram: the cutting diagram for one leg with measurements A to D and the gore cut 5 inches below the waist, the flat view of each leg sewn with its gores, and the completed pants](/images/ans/turkish-pants-salvar-5.png)
+
+*Cutting diagram, flat view of each leg, and the completed pants*
 
 ## Construction
 

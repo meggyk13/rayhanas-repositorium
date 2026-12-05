@@ -60,6 +60,10 @@ Salvar were worn by both men and women as the main trouser layer. Surviving exam
 - Men's examples tend toward a slightly tighter fit than women's
 - Made from patterned or solid fabrics; lightweight silk and cotton are common
 
+![Silk şalvar with a red tree-and-crescent pattern on cream, one leg laid flat, 17th century, Topkapı Palace Museum](/images/ans/turkish-pants-salvar-1.jpg)
+
+*Silk şalvars, 17th century, Topkapı Palace Museum (Okumura). More in the [Turkish pants handout](/ans/turkish-pants-salvar/).*
+
 > For recreation: the basic salvar pattern is a wide-leg trouser with a drop crotch. Lightweight fabrics drape better. Avoid heavy denim-weight materials. See the [Turkish pants handout](/ans/turkish-pants-salvar/) and the [Şalvar Pattern Generator](/tools/salvar/) for drafting your own.
 
 ## Gömlek – Chemise
@@ -71,6 +75,10 @@ The gömlek is a long shirt or chemise worn as a base layer. No 16th-century exa
 - Sleeves may be full/wide or fitted; some have very long decorative sleeves
 - Often embroidered, particularly at the cuffs, neckline, and hem
 - Worn by both men and women
+
+![A gömlek, front view](/images/ans/gomlek-1.jpg)
+
+*A gömlek, front view. More in [Ottoman Garb Layers: Gomlek](/ans/gomlek/).*
 
 > For recreation: use sheer or semi-sheer linen or cotton. Embroidery at cuffs and hem is historically supported and adds visual interest. The talismanic shirts (tılsımlı gömlek) surviving at Topkapı give some construction clues even though they are specialized objects.
 
@@ -101,6 +109,14 @@ The kaftan is the defining garment of Ottoman dress, worn by everyone regardless
 
 Çaprast are decorative and functional bands, typically tablet-woven or brocaded silk, applied to the front edges and cuffs. They are characteristic of 16th-century Ottoman kaftans and are a strong visual identifier of the style.
 
+![Kaftan of Mehmet III, detail showing the overlapping front gore](/images/ans/the-ottoman-caftan-4.jpg)
+
+*Kaftan of Mehmet III, detail showing the overlapping front gore. More in [The Ottoman Caftan](/ans/the-ottoman-caftan/).*
+
+![Hand-drawn kaftan pattern: the body with front gores cut twice, side gores and the rounded sleeve cutout, a detail of where the underarm gore meets the sleeve and sides, and three sleeve options: ankle length with a slit, wide, and detachable](/images/ans/ottoman-costuming-basics-1.png)
+
+*Kaftan pattern sketch: the body with front and side gores, the underarm gore, and three sleeve options (ankle length with a slit, wide, and detachable)*
+
 > For recreation: the kaftan pattern is relatively straightforward – a T-shaped robe with gores. Finding a good period source such as the Topkapı kaftan collection for reference is strongly recommended. Button loops rather than buttonholes are an important accuracy detail.
 
 ## Ferace – Overcoat
@@ -112,6 +128,10 @@ The ferace is an outer overcoat worn when leaving the home. It is the outermost 
 - The most commonly documented color for women's street wear is black, for modesty; other colors are known
 - Worn for warmth, modesty, and to protect finer garments from dirt and dust
 - A men's version existed as well, though it differed in some details
+
+![Codex Vindobonensis 8615, c. 1585: women in ferace with black peçe veils](/images/ans/pece-1.png)
+
+*Women in ferace for the street, Codex Vindobonensis 8615, c. 1585*
 
 > For recreation: black wool is the safest choice for a historically grounded ferace. The construction is relatively simple – an overrobe with a standing collar.
 
@@ -127,15 +147,31 @@ Headwear differed significantly between men and women, and varied by rank and oc
 - **Pece** – a face veil, typically sheer
 - **Kaşbastı** – an embroidered hatband worn around the base of the hat
 
+![A tarpuş in red cotton velveteen with an embroidered hatband](/images/ans/ottoman-tarpus-1.jpg)
+
+*A tarpuş with an embroidered hatband. More in [Ottoman Style Tarpuş](/ans/ottoman-tarpus/).*
+
+![Türkisches Kostümbuch by Lambert de Vos, c. 1574: woman wearing the yaşmak and lisam](/images/ans/ottoman-face-coverings-3.png)
+
+*Yaşmak and lisam, Türkisches Kostümbuch by Lambert de Vos, c. 1574. More in [Ottoman Face Coverings](/ans/ottoman-face-coverings/).*
+
 ### Men's Headwear
 
 - Turbans in many styles; winding style and color varied by rank and profession
 - **Kulah** – a tall conical undercap worn beneath the turban
 - Various caps and felt hats depending on role
 
+![British Museum, c. 1620: man with an elaborate turban and two feather plumes](/images/ans/turban-and-hat-adornments-3.png)
+
+*A man in an elaborate turban with two feather plumes, British Museum, c. 1620*
+
 ### Sorguç – Hat Ornament
 
 Sorguç are decorative plume holders worn on hats and turbans. They held sprays of feathers – peacock feathers were the most prestigious, but heron, bird of paradise, and other feathers were also used. They were often set with jewels.
+
+![Surviving plume holder, Museum of Turkish and Islamic Arts, c. 16th century](/images/ans/turban-and-hat-adornments-7.png)
+
+*Surviving plume holder, Museum of Turkish and Islamic Arts, c. 16th century. More in [Turban and Hat Adornments](/ans/turban-and-hat-adornments/).*
 
 > For recreation: the talpush and yaşmak combination is the most visually distinctive women's head covering. Kaşbastı embroidery is a rewarding needlework project if you want to add detail.
 
