@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Where it stands
 
-Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 37 pull requests merged.
+Live at rayhanasrepositorium.com. Merging a pull request to `main` deploys. A&S projects, handouts and research, the About and Gallery pages, seven tools and the Ebru marbling tray with its shared gallery are all up. 38 pull requests merged.
 
 ## In progress
 
@@ -25,6 +25,7 @@ Nothing open.
 
 ## Recently done
 
+- 2026-12-05: Peçe page shows the weaving in progress: on the loom, and off the loom before finishing (PR 38).
 - 2026-12-05: Accessible A&S (youth Pentathlon guide) shows Meg and Hammad after his Youth category win, and Hammad with his medals (PR 37).
 - 2026-12-05: About page: Meg in her Lyondemere A&S Champion regalia, and the apprentice ceremony caption names the painting she made for Gorandookht. The other Facebook export photos are skipped, at Meg's call (PR 36).
 - 2026-12-05: Block Printed Sleeves shows how the button loops are made: strips cut along a pulled thread, folded into cord, sewn to the sleeve (PR 35).
@@ -32,4 +33,3 @@ Nothing open.
 - 2026-12-05: Meg's own photos from her Facebook export: halloumi process, sabuniyya, the finished kaşbastı and peçe, gömlek worn and details, crab hat, Karagöz performance, her sorguç, and her block-printed caftan illustrating each section of The Ottoman Caftan. The şalvar diagram now marks the E seams (PR 33).
 - 2026-12-05: The Ottoman Caftan page shows the kaftan pattern sketch too, under Gores (PR 32).
 - 2026-12-05: Photos: the şalvar handout gets its four figures and the pattern diagram; Costuming Basics gets a picture per layer and the kaftan pattern sketch; the gazel page shows the illuminated poem. Took down pece.pdf, which was the source journal article rather than Meg's documentation, and redirected its URL to the entry (PR 31).
-- 2026-12-05: Restored the September edits that never reached `main`: six PDF downloads, şerbet and tarpuş photos, About page photos and the apprenticeship and youth Pentathlon paragraphs. The local backup branch is deleted (PR 30).
