@@ -5,6 +5,7 @@ date: 2022-01-01
 tags: [performance]
 event: "Pentathlon 2022"
 kind: project
+pdf: /files/ottoman-gazel.pdf
 ---
 
 ## Original

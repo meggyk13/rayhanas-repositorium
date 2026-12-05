@@ -4,6 +4,7 @@ summary: "A project recreating detachable Ottoman caftan sleeves, block printed 
 date: 2024-08-31
 tags: [garb, textiles]
 kind: project
+pdf: /files/block-printed-sleeves.pdf
 ---
 
 ## 

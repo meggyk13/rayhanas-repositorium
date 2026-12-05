@@ -8,6 +8,8 @@ description: "A 16th-century Ottoman woman's tarpuş (tarpus, tarpush) hat in re
 kind: project
 ---
 
+![The finished tarpuş, in red cotton velveteen with an embroidered hatband, on display with its documentation](/images/ans/ottoman-tarpus-1.jpg)
+
 *Riddle 2: A stalwart guard, I protect the most precious tool. I greet you first with warm embrace, then I see you off to find your grace. I am with you always in station and task.*
 
 ## Summary
@@ -19,6 +21,8 @@ This piece answers Riddle 2 because a hat is the stalwart guard of my most preci
 ## Historical Background & Process
 
 Small, flat-topped hats appear on Ottoman women across the 16th century in both Ottoman miniatures and European costume albums. The style shows up in a range of sizes, from small hats perched on top of the head to larger ones that cover it, but they are consistently wider than they are tall. Interestingly, the name tarpuş was assigned by later scholars. Period sources do not give distinct names to different styles of women's hats, and from about the middle of the 16th century a woman would most likely have called her hat an arakiyye no matter its shape. These hats were commonly decorated with a çember, a narrow embroidered band or scarf wound around the base, and worn with veils when out in public.
+
+![Detail of the embroidered hatband: red, blue, and gold floral motifs worked in silk and metallic thread](/images/ans/ottoman-tarpus-2.jpg)
 
 My tarpuş is red cotton velveteen over a foundation of canvas and layered brown paper glued together, which is essentially handmade pasteboard. The internal construction of period examples is not well documented, so I chose a stiffening method using materials that were available in period: cloth, paper, and paste. The paper layers give the hat its structure and help it hold its shape, while a layer of cotton batting softens the profile and makes it comfortable to wear. The body is lined for a clean interior finish. Some structural seams were sewn by machine for durability, and all visible finishing was done by hand.
 

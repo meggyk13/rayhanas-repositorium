@@ -5,6 +5,7 @@ date: 2026-07-15
 tags: [garb]
 description: "How to pattern and sew şalvar (salvar), the baggy Turkish pants that are the essential Ottoman lower layer, using rectangular construction."
 kind: handout
+pdf: /files/turkish-pants-salvar.pdf
 ---
 
 <!-- Add your figure images to /public/images/ and update the paths below. -->

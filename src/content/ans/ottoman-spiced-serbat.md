@@ -7,6 +7,8 @@ description: "A spiced pomegranate şerbet (sherbet) syrup built from a 13th-cen
 kind: project
 ---
 
+![A demo table of the spices used in this şerbet: rosebuds, cinnamon, nutmeg, cardamom, long pepper, and cloves, set out for tasting and smelling](/images/ans/ottoman-spiced-serbat-1.jpg)
+
 ## Recipe
 
 **Ingredients**
@@ -16,6 +18,9 @@ kind: project
 **Method**
 
 Heat pomegranate juice to a simmer. Crack the cardamom pods, nutmeg, and long pepper with a mortar and pestle, then wrap all the spices (half the whole nutmeg) together in a cloth bag and simmer. Total simmer time was about 2 hours, with the sugar added after about an hour. At the one hour mark, I also grated in additional nutmeg. Once the infusion of the spices in the juice is to taste, remove the spice bag and reduce. Allow to cool. Add rosewater to taste.
+
+![Cardamom, long pepper, and cloves measured out in a divided box](/images/ans/ottoman-spiced-serbat-2.jpg)
+![Rosebuds, cinnamon sticks, and grated nutmeg](/images/ans/ottoman-spiced-serbat-3.jpg)
 
 ## Historical Background
 

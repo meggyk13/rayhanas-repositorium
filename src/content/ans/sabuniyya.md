@@ -5,6 +5,7 @@ date: 2022-01-01
 tags: [food]
 event: "Pentathlon 2022"
 kind: project
+pdf: /files/sabuniyya.pdf
 ---
 
 ## Introduction
