@@ -15,7 +15,23 @@ This is a pair of sleeves printed with the chintamani motif (Fig 3.), a common m
 
 Despite common use in Persia and in other European cultures at the time, unfortunately there is little evidence that block printed fabrics like this were used in the Ottoman empire. This is likely due to the fact that few garments survived, and the ones that did were court caftans owned by the sultans. Block printing was known in other countries at the time, such as India and Italy, that were in contact with the Ottomans in the medieval period (Phillips, 2009, \#593). There is also evidence of block printed fabrics in Iran in the 10th or 11th centuries (Fig 5.). It is therefore reasonable to conclude that printed textiles would not have been foreign to the Ottomans, despite the lack of direct evidence.
 
-In my reconstruction, I used linen fabric and acrylic craft paint. Linen, because of how common linen fabric was in the time period, and acrylic craft paint for the ease of use, durability, and safety. In period, they would have used a variety of paints, pigments, or inks that would not necessarily be safe to use, so I have made a concession there. I also used my serger to finish the inside seam, however the edges are all hand finished. These would have been lined in period, however in my reconstruction I have chosen not to line them due to weather concerns in Southern California. I used commercial buttons instead of cloth buttons or thread covered buttons. 
+In my reconstruction, I used linen fabric and acrylic craft paint. Linen, because of how common linen fabric was in the time period, and acrylic craft paint for the ease of use, durability, and safety. In period, they would have used a variety of paints, pigments, or inks that would not necessarily be safe to use, so I have made a concession there. I also used my serger to finish the inside seam, however the edges are all hand finished. These would have been lined in period, however in my reconstruction I have chosen not to line them due to weather concerns in Southern California. I used commercial buttons instead of cloth buttons or thread covered buttons.
+
+![Sheer navy linen held up to the light, with two pulled-thread lines circled in red](/images/ans/block-printed-sleeves-8.jpg)
+
+Cutting strips for the button loops: I pull a thread and cut along the line it leaves, so the strip is even all the way down to the warp.
+
+![A strip of navy linen held between the fingers](/images/ans/block-printed-sleeves-9.jpg)
+
+A strip cut along a pulled thread.
+
+![The strip folded and stitched into a narrow cord](/images/ans/block-printed-sleeves-10.jpg)
+
+The strip folded into a narrow cord.
+
+![Three button loops sewn to the edge of a navy sleeve](/images/ans/block-printed-sleeves-11.jpg)
+
+The button loops sewn to the sleeve. 
 
 ### ![Fig 1. The album of Ahmed I, c. 1610](/images/ans/block-printed-sleeves-2.png)
 
