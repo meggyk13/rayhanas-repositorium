@@ -78,6 +78,14 @@ We also talked about how he would be judged using the same standards and rubrics
 
 At the end of the night, Hammad ended up winning the Youth category. I was a little bit worried about his friend's possible reaction, but she was probably just as excited to see her friend win! It turned into a great moment of shared celebration of their collective accomplishments.
 
+![Rayhana and Hammad standing in front of the Caid banner, Hammad wearing his Pentathlon medals](/images/ans/parents-guide-youth-pentathlon-1.jpg)
+
+*Hammad and me at Pentathlon, after he won the Youth category*
+
+![Hammad grinning and pointing at the medals around his neck](/images/ans/parents-guide-youth-pentathlon-2.jpg)
+
+*Showing off his medals*
+
 One thing to look for after the event is the post-event blues. It's a pretty common phenomenon to have a drop in mood following an event that you looked forward to for a long time, and kids are not immune to this feeling. Despite Hammad having a wonderful day, the following day was spent recovering and came with a few emotional meltdowns. Try to have patience with your kid in the days following the event as they process the experience. Sometimes the excitement and energy leading up to the event crashes all at once, and they just need a little grace to reset back into their normal routine.
 
 ## What We Learned: Tips for Parents
