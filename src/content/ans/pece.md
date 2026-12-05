@@ -6,6 +6,7 @@ tags: [accessories, textiles]
 event: "Pentathlon 2022"
 description: "A handwoven wool-and-horsehair peçe (pece, peche), the stiff late 16th-century Ottoman face veil, reconstructed and documented."
 kind: project
+pdf: /files/pece.pdf
 ---
 
 ![The finished peçe: a stiff black woven veil tied over the eyes of a display head, worn with a white lisam and head veil](/images/ans/pece-9.jpg)
