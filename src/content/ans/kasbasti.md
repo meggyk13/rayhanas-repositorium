@@ -8,6 +8,10 @@ description: "A kaşbastı (kasbasti), an embroidered Ottoman court headband or 
 kind: project
 ---
 
+![The finished kaşbastı: a band of silver couching with red and blue flowers and gold vines, edged in gold, laid on a blue cloth](/images/ans/kasbasti-10.jpg)
+
+*The finished kaşbastı*
+
 ## Introduction
 
 A kaşbastı is an embroidered headband worn in the 16th and 17th centuries by members of the Ottoman Turkish court. I have recreated this headband based on an extant tomb find (fig. 1) from Ahmed I, thought to have belonged to one of his daughters (Berker, 1973, 13). Ahmed I ruled from 1603 to 1617.
@@ -33,6 +37,14 @@ Colors were chosen based on other extant pieces from the time period. Ottomans u
 In the picture of the original piece it is possible to see that the silverwork covers most of the background, and that the spaces between the flower motifs are left empty with just the background fabric showing. This is commonly seen in other contemporaneous pieces where the design tends to run all in one direction and parts of the background fabric are left visible (Fig. 5). For the stitch directions for the flowers, I chose to rely on the tracing of the pattern, which includes lines that indicate the direction of the stitches for these portions of the design. I also decided to outline the entire band in gold couching around the edge. In the picture of the piece, you can see there is some sort of edge decoration applied and I believe that gold edging was likely used on this piece. Other extant kashbasti have gold edging as well.
 
 The source does not mention how the end of the piece is finished, so I looked at other extant pieces and decided to end in a point with ties. Some extant pieces show wear holes near the ends, which indicates that these headbands were sometimes pinned at the back of the head (Atıl, 1987, 202, Fig. 7), however most show remnants of ties which indicate that most were tied behind the head.
+
+![One end of the kaşbastı, finished in a point with a tie](/images/ans/kasbasti-11.jpg)
+
+*The pointed end, with its tie*
+
+![The full kaşbastı laid out beside its bound documentation](/images/ans/kasbasti-12.jpg)
+
+*On display with its documentation*
 
 ## Bibliography
 

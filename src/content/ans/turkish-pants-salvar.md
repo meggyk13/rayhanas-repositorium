@@ -61,7 +61,7 @@ You can also use the [Şalvar Pattern Calculator](/tools/salvar/) to do this mat
 
 ![Pattern diagram: the cutting diagram for one leg with measurements A to D and the gore cut 5 inches below the waist, the flat view of each leg sewn with its gores, and the completed pants](/images/ans/turkish-pants-salvar-5.png)
 
-*Cutting diagram, flat view of each leg, and the completed pants*
+*Cutting diagram, flat view of each leg, and the completed pants. E marks the gore edges stitched together in Step 2.*
 
 ## Construction
 

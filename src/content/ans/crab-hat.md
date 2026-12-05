@@ -24,6 +24,18 @@ There are three pattern pieces used for this. A band for the front and back of t
 
 The band portion of the hat has a small point in the center front and four long "tails" that hang down. This part of the hat was very tricky to sew, and much of it is sewn by hand. It was particularly hard to turn the ends of the tails. Once the main sewing was completed, the inside looked unfinished, so I stitched a hat band inside to finish it, and provide a bit more stability to the band portion.
 
+![The red crab hat seen from behind, showing the pleated crown and the long tails hanging from the band](/images/ans/crab-hat-9.jpg)
+
+*From the back, showing the tails*
+
+![The crab hat from above, showing the body pleated into the top circle](/images/ans/crab-hat-10.jpg)
+
+*From above, the body pleated into the top circle*
+
+![The crab hat from the side, with a tail hanging past the ear](/images/ans/crab-hat-11.jpg)
+
+*From the side*
+
 ![Paper pattern pieces: the tailed band and the top circle](/images/ans/crab-hat-2.jpg)
 
 *Band and circle pattern pieces*

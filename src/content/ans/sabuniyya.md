@@ -8,6 +8,10 @@ kind: project
 pdf: /files/sabuniyya.pdf
 ---
 
+![Sabuniyya cut into diamonds on a round platter, with a cloth napkin and serving tongs](/images/ans/sabuniyya-1.jpg)
+
+*The finished sabuniyya, cut and served on a platter*
+
 ## Introduction
 
 Sabuniyya is a sesame and rosewater flavored nougat candy. One of the most popular Egyptian sweets. This sweet was so well loved in fact, that it was served with much fanfare and carried through the hall after a feast on a large serving platter after being cut into triangles or squares (Salloum et al., 2013, 173). There were some who took this sweet with them to the grave. Sabuniyya translates directly to "soap-like", referring to it's waxy texture (Ibn al-Karīm, 2005).
@@ -19,6 +23,10 @@ Two copies of Familiar Foods are held at the Topkapi museum. This book features 
 There are minor differences between the recipes. Kanz adds the sesame oil in a later step than Familiar Foods. Kanz also calls for dissolving the rice starch, presumably in water, before adding it to the pot. Lastly, Familiar Foods calls only for almonds, but Kanz also calls for pistachios. Familiar Foods mentions covering it with "pounded" (powdered) sugar, while Kanz does not specify the type of sugar. Both of these recipes are clearly based on the al-Baghdadi version, though that version is simpler and does not call for rosewater.
 
 I decided for the recreation to use both almonds and pistachios, as in Kanz, and I processed these by hand in a mortar. I also reduced the amount of rosewater slightly, to account for differences in rosewater strength between modern purchased rosewater and homemade rosewater done in period. I adjusted the amount of rosewater to taste. Additionally, I used a candy thermometer for consistent results, however you can also use the "glass of water" method of testing candy doneness. I have presented it here with tongs for serving for sanitary reasons, however typically this would have been eaten with bare hands.
+
+![The platter of sabuniyya on display, with serving tongs on a folded napkin in front](/images/ans/sabuniyya-2.jpg)
+
+*Presented with tongs for serving*
 
 ## Original Recipes
 

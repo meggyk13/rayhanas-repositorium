@@ -49,3 +49,11 @@ Surviving plume holder.
 ![Plume holder, Museum of Turkish and Islamic Arts, c. 16th century](/images/ans/turban-and-hat-adornments-8.png)
 
 Museum of Turkish and Islamic Arts, c. 16th century
+
+![A peacock feather sorguç laid flat, with a fine chain attached](/images/ans/turban-and-hat-adornments-9.jpg)
+
+A peacock feather sorguç with a fine chain.
+
+![Two block-printed women's hats, one blue and one red and yellow, the blue one with a peacock feather sorguç](/images/ans/turban-and-hat-adornments-10.jpg)
+
+The sorguç worn on a hat.
